@@ -54,36 +54,36 @@ module.exports = {
  noResult: "Không tìm thấy kết quả nào phù hợp"
  },
  en: {
- panelTitle: "🛠 | Bot Configuration Panel | 🛠",
- settingsTitle: "=== Settings Management ===",
- activityTitle: "=== Activity Management ===",
- option1: "[1] Prefix",
- option2: "[2] Bot name",
- option3: "[3] Admin list",
- option4: "[4] Language",
- option5: "[5] Auto-restart",
- option6: "[6] Check updates",
- option7: "[7] Banned users list",
- option8: "[8] Banned groups list",
- option9: "[9] Send announcement to all groups",
- option10: "[10] Find UID by username",
- option11: "[11] Find group ID by name",
- option12: "[12] Change group emoji",
- option13: "[13] Change group name",
- option14: "[14] View group info",
- selectPrompt: "-> To select, reply to this message with a number <-",
- autoRestart: "[⚜️] Bot will auto-restart at 12:00 PM",
- currentVersion: "[⚜️] Current bot version: ",
- bannedUsers: "[⚜️] Currently %1 banned users\n\n%2",
- bannedThreads: "[⚜️] Currently %1 banned groups\n\n%2",
- announcementPrompt: "[⚜️] Reply with the message you want to send to all groups",
- findUidPrompt: "[⚜️] Reply with the username to find UID",
- findThreadPrompt: "[⚜️] Reply with the group name to find ID",
- emojiPrompt: "[⚜️] Reply with the emoji to change",
- namePrompt: "[⚜️] Reply with the new group name",
- announcementSent: "[⚜️] Successfully sent to: %1 groups\n\n[⚜️] Failed: %2 groups",
- threadInfo: "✨ Name: %1\n🤖 Group ID: %2\n👀 Approval: %3\n🧠 Emoji: %4\n👉 Info: %5 members\n👦 Male: %6 members\n👩‍🦰 Female: %7 members\nWith %8 admins\n🕵️‍♀️ Total messages: %9\n",
- noResult: "There is no result with your input"
+ panelTitle: "🛠 | لوحة إعدادات البوت | 🛠",
+ settingsTitle: "=== إدارة الإعدادات ===",
+ activityTitle: "=== إدارة النشاط ===",
+ option1: "[1] البادئة",
+ option2: "[2] اسم البوت",
+ option3: "[3] قائمة المشرفين",
+ option4: "[4] اللغة",
+ option5: "[5] إعادة التشغيل التلقائي",
+ option6: "[6] التحقق من التحديثات",
+ option7: "[7] المستخدمون المحظورون",
+ option8: "[8] المجموعات المحظورة",
+ option9: "[9] إرسال إعلان لكل المجموعات",
+ option10: "[10] البحث عن UID بالاسم",
+ option11: "[11] البحث عن معرّف مجموعة بالاسم",
+ option12: "[12] تغيير إيموجي المجموعة",
+ option13: "[13] تغيير اسم المجموعة",
+ option14: "[14] معلومات المجموعة",
+ selectPrompt: "-> للاختيار رد على هذه الرسالة برقم <-",
+ autoRestart: "[⚜️] سيعاد تشغيل البوت تلقائيًا على الساعة 12:00 ظهرًا",
+ currentVersion: "[⚜️] الإصدار الحالي: ",
+ bannedUsers: "[⚜️] المستخدمون المحظورون: %1\n\n%2",
+ bannedThreads: "[⚜️] المجموعات المحظورة: %1\n\n%2",
+ announcementPrompt: "[⚜️] رد بالرسالة التي تريد إرسالها لكل المجموعات",
+ findUidPrompt: "[⚜️] رد باسم المستخدم للبحث عن UID",
+ findThreadPrompt: "[⚜️] رد باسم المجموعة للبحث عن معرّفها",
+ emojiPrompt: "[⚜️] رد بالإيموجي الجديد",
+ namePrompt: "[⚜️] رد باسم المجموعة الجديد",
+ announcementSent: "[⚜️] تم الإرسال إلى: %1 مجموعة\n\n[⚜️] فشل: %2 مجموعة",
+ threadInfo: "✨ الاسم: %1\n🤖 معرّف المجموعة: %2\n👀 الموافقة: %3\n🧠 الإيموجي: %4\n👉 الأعضاء: %5\n👦 ذكور: %6\n👩‍🦰 إناث: %7\nالمشرفون: %8\n🕵️‍♀️ مجموع الرسائل: %9\n",
+ noResult: "لا توجد نتيجة لما أدخلته"
  }
  },
 
@@ -129,9 +129,9 @@ module.exports = {
  const choice = event.body;
  switch (choice) {
  case "1":
- return message.reply(`Bot prefix: ${global.GoatBot.config.prefix}`);
+ return message.reply(`بادئة البوت: ${global.GoatBot.config.prefix}`);
  case "2":
- return message.reply(`Bot name: ${global.GoatBot.config.botName}`);
+ return message.reply(`اسم البوت: ${global.GoatBot.config.botName}`);
  case "3": {
  const admins = global.GoatBot.config.adminBot;
  let adminList = [];
@@ -139,10 +139,10 @@ module.exports = {
  const name = await usersData.getName(adminID);
  adminList.push(`${name} - ${adminID}`);
  }
- return message.reply(`[⚜️] Admin List [⚜️]\n\n${adminList.join("\n")}`);
+ return message.reply(`[⚜️] قائمة المشرفين [⚜️]\n\n${adminList.join("\n")}`);
  }
  case "4":
- return message.reply(`Language: ${global.GoatBot.config.language}`);
+ return message.reply(`اللغة: ${global.GoatBot.config.language}`);
  case "5":
  return message.reply(getLang("autoRestart"));
  case "6":
@@ -153,7 +153,7 @@ module.exports = {
  let count = 1;
  for (const [id, reason] of bannedUsers) {
  const name = await usersData.getName(id);
- bannedList.push(`${count++}. ${name}\n[⚜️] UID: ${id}\nReason: ${reason}`);
+ bannedList.push(`${count++}. ${name}\n[⚜️] UID: ${id}\nالسبب: ${reason}`);
  }
  return message.reply(getLang("bannedUsers", bannedUsers.size, bannedList.join("\n\n")));
  }
@@ -163,7 +163,7 @@ module.exports = {
  let count = 1;
  for (const [id, reason] of bannedThreads) {
  const threadInfo = await threadsData.get(id);
- bannedList.push(`${count++}. ${threadInfo.threadName}\n[⚜️] TID: ${id}\nReason: ${reason}`);
+ bannedList.push(`${count++}. ${threadInfo.threadName}\n[⚜️] TID: ${id}\nالسبب: ${reason}`);
  }
  return message.reply(getLang("bannedThreads", bannedThreads.size, bannedList.join("\n\n")));
  }

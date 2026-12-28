@@ -29,7 +29,7 @@ module.exports = {
     try {
       const query = encodeURIComponent(args.join(' '));
       message.reply("✅ SUCCESSFULLY SEND MSG\n\n🔰 PLEASE CK YOUR INBOX OR MSG REQUEST BOX", event.threadID);
-      api.sendMessage("✅ SUCCESSFULLY ALLOW\n🔰 NOW YOU CAN USE🫠 HI I' AM SAIF-BOT🫠 HERE", event.senderID);
+      api.sendMessage("✅ SUCCESSFULLY ALLOW\n🔰 NOW YOU CAN USE🫠 HI I' AM ORVEN-BOT🫠 HERE", event.senderID);
     } catch (error) {
       console.error("Error bro: " + error);
     }

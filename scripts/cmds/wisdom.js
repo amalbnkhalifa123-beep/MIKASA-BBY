@@ -52,11 +52,9 @@ module.exports = {
  // Schedule hourly messages
  const task = cron.schedule('0 * * * *', () => {
 				const now = new Date();
-// Convert to Bangladesh Time (UTC+6)
-					const bdTime = new Date(now.getTime() + (6 * 60 * 60 * 1000)); 
-// Format time in BD style
-					const timeString = bdTime.toLocaleTimeString('en-BD', { hour: '2-digit', minute: '2-digit' });
-					const dateString = bdTime.toLocaleDateString('en-BD', { weekday: 'long', month: 'long', day: 'numeric' });
+// Tunisia local time
+					const timeString = now.toLocaleTimeString('en-GB', { timeZone: 'Africa/Tunis', hour: '2-digit', minute: '2-digit' });
+					const dateString = now.toLocaleDateString('en-GB', { timeZone: 'Africa/Tunis', weekday: 'long', month: 'long', day: 'numeric' });
  // Select random wisdom
  const category = Object.keys(wisdomBank)[Math.floor(Math.random() * Object.keys(wisdomBank).length)];
  const message = wisdomBank[category][Math.floor(Math.random() * wisdomBank[category].length)];

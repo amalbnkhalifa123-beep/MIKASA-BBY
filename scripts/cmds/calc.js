@@ -40,7 +40,7 @@ module.exports = {
 
  steps.push(`✅ Result:\n➤ ${finalResult}`);
  steps.push("━━━━━━━━━━━━━━━━━━━━");
- steps.push("🤖 Powered by your Mikasa Baby 🎀");
+ steps.push("🤖 Powered by ORVEN 🎀");
 
  message.reply(steps.join("\n\n"));
  } catch (err) {

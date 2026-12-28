@@ -14,7 +14,7 @@ onChat: function({ api, event }) {
 		var aid = ["61567256940629"];
 		for (const id of aid) {
 		if ( Object.keys(event.mentions) == id) {
-			var msg = ["সাইফুল বস এখন  বিজি জা বলার আমাকে বলতে পারেন_!!😼🥰","এতো মিনশন নাহ দিয়া সিংগেল সাইফুল রে একটা গফ দে 😒 😏","Mantion_না দিয়ে সিরিয়াস প্রেম করতে চাইলে ইনবক্স","মেনশন দিসনা পারলে একটা গফ দে","Mantion_দিস না বাঁলপাঁক্না সাইফ প্রচুর বিজি 🥵🥀🤐"];
+			var msg = ["ORVEN বস এখন  বিজি জা বলার আমাকে বলতে পারেন_!!😼🥰","এতো মিনশন নাহ দিয়া সিংগেল ORVEN রে একটা গফ দে 😒 😏","Mantion_না দিয়ে সিরিয়াস প্রেম করতে চাইলে ইনবক্স","মেনশন দিসনা পারলে একটা গফ দে","Mantion_দিস না বাঁলপাঁক্না ORVEN প্রচুর বিজি 🥵🥀🤐"];
 			return api.sendMessage({body: msg[Math.floor(Math.random()*msg.length)]}, event.threadID, event.messageID);
 		}
 		}}

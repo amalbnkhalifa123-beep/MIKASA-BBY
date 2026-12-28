@@ -356,7 +356,7 @@ ${text}`
         historyText += "━━━━━━━━━━━━━━━\n";
         
         userBank.transactionHistory.slice(0, 10).forEach((t, i) => {
-            const date = new Date(t.time).toLocaleTimeString();
+            const date = new Date(t.time).toLocaleTimeString("en-US", { timeZone: "Africa/Tunis" });
             let symbol = "📝";
             if (t.type === "deposit") symbol = "💛";
             else if (t.type === "withdraw") symbol = "💵";
@@ -443,19 +443,19 @@ ${text}`
 
       default:
         return reply(
-`𝐀𝐯𝐚𝐢𝐥𝐚𝐛𝐥𝐞 𝐂𝐨𝐦𝐦𝐚𝐧𝐝𝐬:
+`الأوامر المتاحة:
 ━━━━━━━━━━━━━━━
-💳 𝐝𝐞𝐩𝐨𝐬𝐢𝐭 <𝐚𝐦𝐨𝐮𝐧𝐭>
-💵 𝐰𝐢𝐭𝐡𝐝𝐫𝐚𝐰 <𝐚𝐦𝐨𝐮𝐧𝐭>
-📊 𝐛𝐚𝐥𝐚𝐧𝐜𝐞 / 𝐛𝐚𝐥
-💎 𝐢𝐧𝐭𝐞𝐫𝐞𝐬𝐭
-💰 𝐥𝐨𝐚𝐧 <𝐚𝐦𝐨𝐮𝐧𝐭> (𝐌𝐚𝐱 𝟏𝟎𝐌)
-💸 𝐥𝐨𝐚𝐧 𝐩𝐚𝐲 <𝐚𝐦𝐨𝐮𝐧𝐭>
-📜 𝐡𝐢𝐬𝐭𝐨𝐫𝐲 / 𝐥𝐨𝐠
-👥 𝐭𝐫𝐚𝐧𝐬𝐟𝐞𝐫 <𝐚𝐦𝐨𝐮𝐧𝐭> @𝐭𝐚𝐠
-🏆 𝐭𝐨𝐩 / 𝐫𝐢𝐜𝐡𝐥𝐢𝐬𝐭
+💳 deposit <المبلغ> : إيداع
+💵 withdraw <المبلغ> : سحب
+📊 balance / bal : الرصيد
+💎 interest : الفائدة اليومية
+💰 loan <المبلغ> : قرض (الأقصى 10M)
+💸 loan pay <المبلغ> : سداد القرض
+📜 history / log : سجل العمليات
+👥 transfer <المبلغ> @tag : تحويل
+🏆 top / richlist : أغنى المستخدمين
 
-✨ 𝐄𝐱𝐚𝐦𝐩𝐥𝐞: 𝐛𝐚𝐧𝐤 𝐥𝐨𝐚𝐧 𝟓𝐌`
+✨ مثال: bank loan 5M`
         );
     }
   }

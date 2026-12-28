@@ -76,9 +76,9 @@ module.exports = {
             return message.reply(msg);
         }
 
-        const dateTime = moment.tz("Asia/Dhaka").format("DD/MM/YYYY");
+        const dateTime = moment.tz("Africa/Tunis").format("DD/MM/YYYY");
         const date = new Date();
-        const currentDay = date.getDay(); // 0: Sunday, 1: Monday...
+        const currentDay = moment.tz("Africa/Tunis").day(); // 0: Sunday, 1: Monday...
         const dayIndex = currentDay === 0 ? 7 : currentDay;
 
         const userData = await usersData.get(senderID);

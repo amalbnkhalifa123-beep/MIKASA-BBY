@@ -14,11 +14,11 @@ module.exports = {
     countDown: 5,
     role: 0,
     category: "islamic",
-    guide: "{pn} <city>\nExample: {pn} Dhaka"
+    guide: "{pn} <city>\nExample: {pn} Tunis"
   },
 
   onStart: async function ({ message, args }) {
-    const city = args.join(" ") || "Dhaka";
+    const city = args.join(" ") || "Tunis";
     const apiUrl = `${await baseApiUrl()}/api/namaz/font3/${encodeURIComponent(city)}`;
 
     try {

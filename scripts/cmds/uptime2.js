@@ -5,7 +5,7 @@ module.exports = {
     name: "uptime2",
     aliases: ["upt2", "stats", "up2"],
     version: "7.1",
-    author: "—͟͞͞𝐒𝐀𝐈𝐅",
+    author: "ORVEN",
     role: 0,
     category: "utility",
     shortDescription: {
@@ -99,7 +99,7 @@ module.exports = {
         if (ipAddress !== "N/A") break;
       }
 
-      const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Dhaka" }));
+      const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Africa/Tunis" }));
       const dateStr = now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "2-digit", year: "numeric" });
       const timeStr = now.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true });
 
@@ -131,7 +131,7 @@ module.exports = {
         `👥 𝐓𝐨𝐭𝐚𝐥 𝐔𝐬𝐞𝐫𝐬   : ${allUsers.length} 𝐔𝐬𝐞𝐫𝐬\n` +
         `💬 𝐓𝐨𝐭𝐚𝐥 𝐆𝐫𝐨𝐮𝐩𝐬  : ${groups.length} 𝐆𝐫𝐨𝐮𝐩𝐬\n` +
         `✅ 𝐀𝐜𝐭𝐢𝐯𝐞 𝐆𝐫𝐨𝐮𝐩𝐬 : ${activeGroups.length} 𝐆𝐫𝐨𝐮𝐩𝐬\n\n` +
-        `👤 𝐃𝐄𝐕𝐄𝐋𝐎𝐏𝐄𝐑 : —͟͞͞𝐒𝐀𝐈𝐅\n` +
+        `👤 𝐃𝐄𝐕𝐄𝐋𝐎𝐏𝐄𝐑 : ORVEN\n` +
         `━━━━━━━━━━━━━━━━━━━━━━`;
 
       await new Promise(r => setTimeout(r, 400));

@@ -7,7 +7,7 @@ module.exports = {
     author: 'Vex_Kshitiz',
     role: 0,
     shortDescription: 'store of cmds',
-    longDescription: 'store of cmds all  made by kshitiz',
+    longDescription: 'store of cmds',
     category: 'utility',
     guide: {
       en: 'To view commands: {p}cmdstore2\nTo paginate: {p}cmdstore2 {page}\nTo search: {p}cmdstore2 {search}'
@@ -45,12 +45,12 @@ module.exports = {
         𝗜𝗗:${cmd.id}
         𝗖𝗠𝗗:${cmd.cmdName}
         𝗖𝗢𝗗𝗘:${cmd.codeLink}
-        𝗜𝗡𝗙𝗢:${cmd.description}
+        الوصف:${cmd.description}
       ----------------------------------------------`;
       });
 
       if (replyMessage === "") {
-        replyMessage = "No commands found.";
+        replyMessage = "لم يتم العثور على أوامر.";
       }
 
       message.reply(replyMessage, (err, info) => {

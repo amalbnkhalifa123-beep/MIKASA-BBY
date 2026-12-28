@@ -80,7 +80,7 @@ module.exports = {
     } catch (error) {
       console.error(error);
       api.sendMessage(
-        "🥹error, contact MahMUD",
+        "🥹error, contact ORVEN",
         event.threadID,
         event.messageID
       );

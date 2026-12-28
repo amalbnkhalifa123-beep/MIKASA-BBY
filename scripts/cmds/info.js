@@ -16,23 +16,10 @@ module.exports = {
   },
 
   onStart: async function ({ message }) {
-    const authorName = "SAIF";
-    const ownAge = "21+";
-    const messenger = "https://m.me/61567256940629";
-    const authorFB = "https://www.facebook.com/61567256940629";
-    const authorNumber = "01823772045";
-    const status = "Broken";
+    const authorName = "ORVEN";
 
-    const urls = [
-      "https://files.catbox.moe/3dq5a2.mp4",
-      "https://files.catbox.moe/3dq5a2.mp4",
-      "https://files.catbox.moe/3dq5a2.mp4",
-      "https://files.catbox.moe/ree9su.mp4"
-    ];
-    const link = urls[Math.floor(Math.random() * urls.length)];
-
-    const now = moment().tz('Asia/Jakarta');
-    const date = now.format('MMMM Do YYYY');
+    const now = moment().tz('Africa/Tunis');
+    const date = now.format('DD/MM/YYYY');
     const time = now.format('h:mm:ss A');
 
     const uptime = process.uptime();
@@ -40,29 +27,18 @@ module.exports = {
     const minutes = Math.floor((uptime / 60) % 60);
     const hours = Math.floor((uptime / (60 * 60)) % 24);
     const days = Math.floor(uptime / (60 * 60 * 24));
-    const uptimeString = `${days} days ${hours} hours ${minutes} minutes ${seconds} seconds`;
+    const uptimeString = `${days} يوم ${hours} ساعة ${minutes} دقيقة ${seconds} ثانية`;
 
     message.reply({
-      body: `=== Bot and Owner Information ===
+      body: `=== معلومات البوت والمطور ===
 
-Bot Name       : ${global.GoatBot.config.nickNameBot}
-Bot Prefix     : ${global.GoatBot.config.prefix}
-Owner Name     : ${authorName}
-Age            : ${ownAge}
-Relationship   : ${status}
-WhatsApp       : ${authorNumber}
-Facebook       : ${authorFB}
-Date           : ${date}
-Current Time   : ${time}
-Messenger Link : ${messenger}
-Bot Uptime     : ${uptimeString}
-
-Telegram       : https://t.me/@S41FUL0
-Instagram      : https://www.instagram.com/saiful-404-st
-CapCut         : sorry>³
-TikTok         : heartless_saif1
-YouTube        : unpossible     ===============================`,
-      attachment: await global.utils.getStreamFromURL(link)
+اسم البوت : ${global.GoatBot.config.nickNameBot}
+البادئة : ${global.GoatBot.config.prefix}
+المطور : ${authorName}
+التاريخ : ${date}
+الوقت الحالي : ${time}
+مدة التشغيل : ${uptimeString}
+===============================`
     });
   },
 
