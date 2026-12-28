@@ -37,7 +37,7 @@ module.exports = {
           const caption = `
 ✨ 𝓒𝓾𝓽𝓮 𝓗𝓮𝓷𝓽𝓪𝓲 𝓑𝓪𝓫𝔂 ✨
 
-🌸 𝐀𝐩𝐢 𝐂𝐫𝐞𝐝𝐢𝐭: saif
+🌸 𝐃𝐞𝐯𝐞𝐥𝐨𝐩𝐞𝐫: ORVEN
           `;
           message.reply({
             body: caption.trim(),

@@ -90,7 +90,7 @@ module.exports = {
       );
     } catch {
       try { fs.existsSync(tempPath) && fs.unlinkSync(tempPath); } catch {}
-      api.sendMessage("🥹error, contact MahMUD", threadID, messageID);
+      api.sendMessage("🥹error, contact ORVEN", threadID, messageID);
     }
   }
 };

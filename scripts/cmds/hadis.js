@@ -18,7 +18,7 @@ module.exports = {
       en: "Random Bangla Hadis"
     },
     longDescription: {
-      en: "Sends a random Bangla Hadis with source from Mahmud's global API"
+      en: "Sends a random Bangla Hadis with source "
     },
     guide: {
       en: "{pn}"
@@ -44,7 +44,7 @@ module.exports = {
         `${hadis.text}\n\n- ${hadis.source} 🖤`
       );
     } catch (err) {
-      message.reply("🥹error, contact MahMUD");
+      message.reply("🥹error, contact ORVEN");
     }
   }
 };

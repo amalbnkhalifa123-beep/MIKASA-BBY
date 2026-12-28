@@ -35,7 +35,7 @@ const PET_NAMES = {
 function unix(ts) {
   if (!ts) return "N/A";
   return new Date(Number(ts) * 1000).toLocaleString("en-IN", {
-    timeZone: "Asia/Kolkata"
+    timeZone: "Africa/Tunis"
   });
 }
 

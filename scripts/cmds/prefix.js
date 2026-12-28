@@ -71,35 +71,24 @@ module.exports = {
 
 		if (event.body && event.body.toLowerCase() === "prefix") {
 
-			const adminName = " 𝐒𝐀𝐈𝐅 ";
-			const adminUID = "100081317798618";
+			const adminName = "ORVEN";
 
 			const globalPrefix = global.GoatBot.config.prefix;
 			const groupPrefix = utils.getPrefix(event.threadID);
-			const timeNow = new Date().toLocaleString("en-US", { timeZone: "Asia/Dhaka" });
+			const timeNow = new Date().toLocaleString("en-GB", { timeZone: "Africa/Tunis" });
 
-			// get avatar using GoatBot system
-			const avatar = await usersData.getAvatarUrl(adminUID);
+			return message.reply(
+`🌎 البادئة العامة: ${globalPrefix}
+📚 بادئة مجموعتك: ${groupPrefix}
 
-			return message.reply({
-				body:
-`🌎 𝐆𝐋𝐎𝐁𝐀𝐋 𝐏𝐑𝐄𝐅𝐈𝐗: ${globalPrefix}
-📚 𝐘𝐎𝐔𝐑 𝐆𝐑𝐎𝐔𝐏 𝐏𝐑𝐄𝐅𝐈𝐗: ${groupPrefix}
-
-╭‣ 𝐀𝐃𝐌𝐈𝐍 👑
+╭‣ المطور 👑
 ╰‣ ${adminName}
 
-╭‣ 𝐅𝐀𝐂𝐄𝐁𝐎𝐎𝐊 ⓕ
-╰‣ https://facebook.com/${adminUID}
-
-╭‣ 🕒 𝐓𝐈𝐌𝐄
+╭‣ 🕒 الوقت
 ╰‣ ${timeNow}
 
 ━━━━━━━━━━━━━━━
-🪄 𝐏𝐎𝐖𝐄𝐑𝐄𝐃 𝐁𝐘 𝐌𝐈𝐊𝐀𝐒𝐀 🎀`,
-
-				attachment: await global.utils.getStreamFromURL(avatar)
-			});
+🪄 تطوير ORVEN 🎀`);
 		}
 	}
 };

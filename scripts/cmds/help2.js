@@ -12,6 +12,10 @@ const boldFont = (text) => {
   return text.split("").map(c => map[c] || c).join("");
 };
 
+const categoriesAr = require("../../languages/categories.ar.json");
+const categoryTitle = (name) => categoriesAr[name.toLowerCase()] || name.toUpperCase();
+const matchCategory = (list, text) => list.find(c => c.toLowerCase() === text || categoryTitle(c) === text);
+
 module.exports = {
   config: {
     name: "help2",
@@ -40,27 +44,27 @@ module.exports = {
 
     // সরাসরি নাম দিলে রেজাল্ট দেখাবে বেবি
     if (input) {
-      const categoryName = sortedCats.find(c => c.toLowerCase() === input);
+      const categoryName = matchCategory(sortedCats, input);
       if (categoryName) {
-        let msg = `╭───✦ ${boldFont(categoryName.toUpperCase())} ✦───╮\n`;
+        let msg = `╭───✦ ${categoryTitle(categoryName)} ✦───╮\n`;
         const cmds = categories[categoryName].sort();
         for (let i = 0; i < cmds.length; i += 2) {
           const row = cmds.slice(i, i + 2).map(x => `⭔ ${boldFont(x)}`).join("   ");
           msg += `│ ${row}\n`;
         }
         msg += "╰────────────────────╯\n";
-        msg += `💖 ${boldFont("Powered by Mikasa")}`;
+        msg += `💖 تطوير: ${boldFont("ORVEN")}`;
         return api.sendMessage(msg, threadID, messageID);
       }
     }
 
-    let helpMsg = `╭───✦ ${boldFont("HELP CATEGORIES")} ✦───╮\n`;
+    let helpMsg = `╭───✦ أقسام الأوامر ✦───╮\n`;
     sortedCats.forEach((cat, index) => {
-      helpMsg += `│ ${index + 1}． ${boldFont(cat.toUpperCase())}\n`;
+      helpMsg += `│ ${index + 1}． ${categoryTitle(cat)}\n`;
     });
     helpMsg += "╰────────────────────╯\n";
-    helpMsg += `📝 ${boldFont("Reply with serial or category name")}\n`;
-    helpMsg += `⏳ ${boldFont("Auto unsend after 2 minutes")}`;
+    helpMsg += `📝 رد برقم القسم أو اسمه\n`;
+    helpMsg += `⏳ تُحذف القائمة تلقائيًا بعد دقيقتين`;
 
     return api.sendMessage(helpMsg, threadID, (err, info) => {
       if (err) return;
@@ -87,20 +91,20 @@ module.exports = {
     if (!isNaN(num) && num > 0 && num <= Reply.sortedCats.length) {
       categoryName = Reply.sortedCats[num - 1];
     } else {
-      categoryName = Reply.sortedCats.find(c => c.toLowerCase() === body.toLowerCase());
+      categoryName = matchCategory(Reply.sortedCats, body.trim().toLowerCase());
     }
 
     if (!categoryName) return;
 
     const cmds = Reply.categories[categoryName].sort();
-    let msg = `╭───✦ ${boldFont(categoryName.toUpperCase())} ✦───╮\n`;
+    let msg = `╭───✦ ${categoryTitle(categoryName)} ✦───╮\n`;
     for (let i = 0; i < cmds.length; i += 2) {
       const row = cmds.slice(i, i + 2).map(x => `⭔ ${boldFont(x)}`).join("   ");
       msg += `│ ${row}\n`;
     }
     msg += "╰────────────────────╯\n";
-    msg += `✨ ${boldFont("Total Commands")}： ${cmds.length}\n`;
-    msg += `💖 ${boldFont("Powered by Mikasa")}`;
+    msg += `✨ عدد الأوامر: ${cmds.length}\n`;
+    msg += `💖 تطوير: ${boldFont("ORVEN")}`;
 
     // বেবি, তোমার বলা ফরম্যাট অনুযায়ী রিটার্ন করছি
     api.unsendMessage(messageID);

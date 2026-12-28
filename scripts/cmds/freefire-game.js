@@ -97,7 +97,7 @@ module.exports = {
       );
     } catch (error) {
       api.sendMessage(
-        "🥹error, contact MahMUD.",
+        "🥹error, contact ORVEN.",
         event.threadID,
         event.messageID
       );

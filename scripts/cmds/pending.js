@@ -84,7 +84,7 @@ module.exports = {
         );
 
         await api.changeNickname(
-          formatText(`${global.GoatBot.config.nickNameBot || "🦋SAIF✨"}`),
+          formatText(`${global.GoatBot.config.nickNameBot || "ORVEN"}`),
           group.threadID,
           api.getCurrentUserID()
         );

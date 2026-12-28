@@ -12,6 +12,10 @@ const boldFont = (text) => {
   return text.split("").map(c => map[c] || c).join("");
 };
 
+const commandsAr = require("../../languages/commands.ar.json");
+const categoriesAr = require("../../languages/categories.ar.json");
+const categoryTitle = (name) => categoriesAr[name.toLowerCase()] || name.toUpperCase();
+
 const { getPrefix } = global.utils;
 const { commands, aliases } = global.GoatBot;
 
@@ -22,8 +26,8 @@ module.exports = {
     author: "Saif",
     countDown: 5,
     role: 0,
-    shortDescription: { en: "Display commands or details." },
-    longDescription: { en: "Shows all commands categorized or details for one." },
+    shortDescription: { en: "عرض الأوامر أو تفاصيلها." },
+    longDescription: { en: "عرض جميع الأوامر حسب الأقسام أو تفاصيل أمر محدد." },
     category: "box chat",
     guide: { en: "{pn} [command name]" },
     priority: 1,
@@ -33,27 +37,20 @@ module.exports = {
     const { threadID } = event;
     const prefix = getPrefix(threadID);
 
-    // Enhanced Admin information
-    const adminInfo = {
-      name: "Saif",
-      facebook: "https://www.facebook.com/61567256940629",
-      github: "https://github.com/saiful-404-st",
-      website: "http://saif-portfilo.onrender.com",
-      email: "saifmorse04@gmail.com",
+    const botInfo = {
+      developer: "ORVEN",
       botVersion: "2.5.1",
-      lastUpdate: "February,  2026",
-      supportGroup: "https://m.me/j/AbYhrDx5QWRQ54or/",
-      donate: "Fokinni vag"
+      lastUpdate: "02/2026"
     };
 
     if (!args || args.length === 0) {
       const categories = {};
       let msg = "";
 
-      // Header (bold)
-      msg += `╭───✦ ${boldFont("HELP MENU")} ✦───╮\n`;
-      msg += `│ ${boldFont("Current Prefix")}: ${prefix}\n`;
-      msg += `│ ${boldFont("Bot Version")}: ${adminInfo.botVersion}\n`;
+      // Header
+      msg += `╭───✦ قائمة الأوامر ✦───╮\n`;
+      msg += `│ البادئة الحالية: ${prefix}\n`;
+      msg += `│ إصدار البوت: ${botInfo.botVersion}\n`;
       msg += "╰────────────────────╯\n\n";
 
       // Categorize commands
@@ -68,7 +65,7 @@ module.exports = {
       for (const categoryName of Object.keys(categories).sort()) {
         if (categoryName === "info") continue;
         const cmds = categories[categoryName].sort();
-        msg += `╭─  ${boldFont(categoryName.toUpperCase())}  ─╮\n`;
+        msg += `╭─  ${categoryTitle(categoryName)}  ─╮\n`;
         for (let i = 0; i < cmds.length; i += 3) {
           const row = cmds.slice(i, i + 3).map(x => `⭔ ${boldFont(x)}`).join("   ");
           msg += `│ ${row}\n`;
@@ -76,31 +73,21 @@ module.exports = {
         msg += "╰────────────────────╯\n\n";
       }
 
-      // Footer / status (bold titles)
+      // Footer / status
       const totalCommands = commands.size || 0;
-      msg += `╭─────✰[ ${boldFont("BOT STATS")} ]\n`;
-      msg += `│ ${boldFont("Total Commands")}: [${totalCommands}]\n`;
-      msg += `│ ${boldFont("Use")}: ${prefix}help [command]\n`;
-      msg += `│ ${boldFont("Last Update")}: ${adminInfo.lastUpdate}\n`;
+      msg += `╭─────✰[ إحصائيات البوت ]\n`;
+      msg += `│ عدد الأوامر: [${totalCommands}]\n`;
+      msg += `│ الاستخدام: ${prefix}help [command]\n`;
+      msg += `│ آخر تحديث: ${botInfo.lastUpdate}\n`;
       msg += "╰────────────✰\n\n";
 
-      // Enhanced Admin Section (normal text for info)
-      msg += `╭───✦ ${boldFont("ADMIN INFO")} ✦───╮\n`;
-      msg += `│ ${boldFont("Developer")}: ${adminInfo.name}\n`;
-      msg += `│ ${boldFont("Facebook")}: ${adminInfo.facebook}\n`;
-      msg += `│ ${boldFont("GitHub")}: ${adminInfo.github}\n`;
-      msg += `│ ${boldFont("Website")}: ${adminInfo.website}\n`;
-      msg += `│ ${boldFont("Email")}: ${adminInfo.email}\n`;
-      msg += `│ ${boldFont("Support Group")}: ${adminInfo.supportGroup}\n`;
-      msg += `│ ${boldFont("Donate")}: ${adminInfo.donate}\n`;
+      msg += `╭───✦ معلومات المطور ✦───╮\n`;
+      msg += `│ المطور: ${botInfo.developer}\n`;
       msg += "╰────────────✰\n\n";
 
-      // Quick Tips Section (bold titles, normal text for tips)
-      msg += `╭───✦ ${boldFont("QUICK TIPS")} ✦───╮\n`;
-      msg += `│ • Use ${prefix}help [cmd] for details\n`;
-      msg += `│ • Report bugs in support group\n`;
-      msg += `│ • Bot auto-updates regularly\n`;
-      msg += `│ • Join group for latest updates\n`;
+      msg += `╭───✦ نصائح سريعة ✦───╮\n`;
+      msg += `│ • اكتب ${prefix}help [cmd] لعرض التفاصيل\n`;
+      msg += `│ • البوت يتحدّث بشكل دوري\n`;
       msg += "╰────────────✰";
 
       // Send message and schedule unsend (2 minutes = 120000 ms)
@@ -120,25 +107,29 @@ module.exports = {
     // ─── Specific command info ───
     const commandName = args[0].toLowerCase();
     const command = commands.get(commandName) || commands.get(aliases.get(commandName));
-    if (!command) return message.reply(`⚠️ Command "${commandName}" not found.`);
+    if (!command) return message.reply(`⚠️ الأمر "${commandName}" غير موجود.`);
 
     const c = command.config;
-    const desc = c.longDescription?.en || "No description available.";
-    const guide = c.guide?.en ? c.guide.en.replace(/{pn}/g, `${prefix}${c.name}`) : "No guide provided.";
+    const ar = commandsAr[c.name] || {};
+    const desc = ar.d || c.longDescription?.en || "لا يوجد وصف.";
+    const rawGuide = ar.g || c.guide?.en;
+    const guide = typeof rawGuide === "string"
+      ? rawGuide.replace(/{pn}|{p}{n}/g, `${prefix}${c.name}`).replace(/{p}|{prefix}/g, prefix).replace(/{n}/g, c.name)
+      : "لا يوجد دليل استخدام.";
     const roleText = convertRole(c.role);
 
     // Command info box with bot version
     const response = [
-      `╭───✦ ${boldFont("COMMAND INFO")} ✦───╮`,
-      `│ ${boldFont("Name")}: ${boldFont(c.name)}`,
-      "├── INFO",
-      `│ ${boldFont("Description")}: ${desc}`,
-      `│ ${boldFont("Author")}: ${c.author || "Unknown"}`,
-      `│ ${boldFont("Guide")}: ${guide}`,
-      "├── DETAILS",
-      `│ ${boldFont("Version")}: ${c.version || "1.0"}`,
-      `│ ${boldFont("Role")}: ${roleText}`,
-      `│ ${boldFont("Bot Version")}: ${adminInfo.botVersion}`,
+      `╭───✦ معلومات الأمر ✦───╮`,
+      `│ الاسم: ${boldFont(c.name)}`,
+      "├── معلومات",
+      `│ الوصف: ${desc}`,
+      `│ المطور: ${botInfo.developer}`,
+      `│ طريقة الاستخدام:\n${guide}`,
+      "├── التفاصيل",
+      `│ الإصدار: ${c.version || "1.0"}`,
+      `│ الصلاحية: ${roleText}`,
+      `│ إصدار البوت: ${botInfo.botVersion}`,
       "╰────────────✦"
     ].join("\n");
 
@@ -157,9 +148,9 @@ module.exports = {
 
 function convertRole(role) {
   switch (role) {
-    case 0: return "0 (All Users)";
-    case 1: return "1 (Group Admins)";
-    case 2: return "2 (Bot Admins)";
-    default: return "Unknown";
+    case 0: return "0 (جميع المستخدمين)";
+    case 1: return "1 (مشرفو المجموعة)";
+    case 2: return "2 (مشرفو البوت)";
+    default: return "غير معروف";
   }
 }

@@ -56,22 +56,22 @@ module.exports = {
 
     // ----------------- 1. HELP & DASHBOARD -----------------
     if (!sub || sub === "help") {
-      let help = `🏙️ ${fancy("𝑼𝑳𝑻𝑰𝑴𝑨𝑻𝑬 𝑳𝑰𝑭𝑬 𝑺𝑰𝑴𝑼𝑳𝑨𝑻𝑰𝑶𝑵 𝑴𝑨𝑹𝑲𝑬𝑻")} 🏙️\n━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
-      help += `📊 ${fancy("market profile")} - View your stats\n`;
-      help += `🏪 ${fancy("market shop")} - Buy items\n`;
-      help += `📈 ${fancy("market stock")} - Stock market\n`;
-      help += `🏢 ${fancy("market business")} - Manage businesses\n`;
-      help += `📦 ${fancy("market sell [item] [price]")} - List item\n`;
-      help += `🛒 ${fancy("market buy [ID]")} - Buy item\n`;
-      help += `💼 ${fancy("market invest [amount]")} - Invest money\n`;
-      help += `📋 ${fancy("market list")} - View all listings\n`;
-      help += `⚡ ${fancy("market hunt")} - Find rare items\n`;
-      help += `👥 ${fancy("market partner @mention")} - Business partnership\n`;
-      help += `🔨 ${fancy("market produce")} - Produce goods\n`;
+      let help = `🏙️ سوق محاكاة الحياة 🏙️\n━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+      help += `📊 ${fancy("market profile")} - عرض إحصائياتك\n`;
+      help += `🏪 ${fancy("market shop")} - شراء الأغراض\n`;
+      help += `📈 ${fancy("market stock")} - سوق الأسهم\n`;
+      help += `🏢 ${fancy("market business")} - إدارة المشاريع\n`;
+      help += `📦 ${fancy("market sell [item] [price]")} - عرض غرض للبيع\n`;
+      help += `🛒 ${fancy("market buy [ID]")} - شراء غرض\n`;
+      help += `💼 ${fancy("market invest [amount]")} - استثمار المال\n`;
+      help += `📋 ${fancy("market list")} - عرض كل المعروضات\n`;
+      help += `⚡ ${fancy("market hunt")} - البحث عن أغراض نادرة\n`;
+      help += `👥 ${fancy("market partner @mention")} - شراكة تجارية\n`;
+      help += `🔨 ${fancy("market produce")} - إنتاج السلع\n`;
       help += `━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
-      help += `🏆 ${fancy("𝑳𝒆𝒗𝒆𝒍:")} ${userStats.level} | ${fancy("𝑹𝒆𝒑:")} ${userStats.reputation}\n`;
-      help += `💰 ${fancy("𝑩𝒂𝒍𝒂𝒏𝒄𝒆:")} ${user.money?.toLocaleString() || 0}\n`;
-      help += `📊 ${fancy("𝑻𝒐𝒕𝒂𝒍 𝑻𝒓𝒂𝒅𝒆𝒔:")} ${userStats.totalTrades}`;
+      help += `🏆 المستوى: ${userStats.level} | السمعة: ${userStats.reputation}\n`;
+      help += `💰 الرصيد: ${user.money?.toLocaleString() || 0}\n`;
+      help += `📊 عدد الصفقات: ${userStats.totalTrades}`;
       
       return api.sendMessage(help, threadID, messageID);
     }
@@ -120,15 +120,15 @@ module.exports = {
     // ----------------- 4. SHOP SYSTEM -----------------
     if (sub === "shop") {
       const category = args[1]?.toLowerCase();
-      let shopMsg = `🛍️ ${fancy("𝑺𝑯𝑶𝑷")} 🛍️\n━━━━━━━━━━━━━━━━━━\n`;
+      let shopMsg = `🛍️ المتجر 🛍️\n━━━━━━━━━━━━━━━━━━\n`;
       
       if (!category) {
-        shopMsg += `${fancy("𝑪𝒂𝒕𝒆𝒈𝒐𝒓𝒊𝒆𝒔:")}\n`;
-        shopMsg += `🛒 ${fancy("market shop common")} - Daily items\n`;
-        shopMsg += `📱 ${fancy("market shop electronics")} - Electronics\n`;
-        shopMsg += `💎 ${fancy("market shop luxury")} - Luxury goods\n`;
+        shopMsg += `الأقسام:\n`;
+        shopMsg += `🛒 ${fancy("market shop common")} - أغراض يومية\n`;
+        shopMsg += `📱 ${fancy("market shop electronics")} - إلكترونيات\n`;
+        shopMsg += `💎 ${fancy("market shop luxury")} - سلع فاخرة\n`;
         shopMsg += `━━━━━━━━━━━━━━━━━━\n`;
-        shopMsg += `${fancy("𝑼𝒔𝒆: market buyitem [number]")}`;
+        shopMsg += `الاستخدام: ${fancy("market buyitem [number]")}`;
         
         return api.sendMessage(shopMsg, threadID, messageID);
       }
