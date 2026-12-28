@@ -22,7 +22,7 @@ module.exports = {
     try {
 
       // ===================== BALANCE SYSTEM =====================
-      const COST = 500;
+      const COST = 0;
       const sender = event.senderID;
 
       let user = await usersData.get(sender);
@@ -69,7 +69,7 @@ module.exports = {
 
       api.sendMessage(
         {
-          body: `🎧 Video converted to Audio!\n💳 500 coins deducted!\n💰 Remaining: ${remaining} coins`,
+          body: `🎧 Video converted to Audio!\n💰 Remaining: ${remaining} coins`,
           attachment: [audioReadStream]
         },
         event.threadID,

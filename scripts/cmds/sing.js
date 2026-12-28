@@ -27,7 +27,7 @@ module.exports = {
   onStart: async function ({ api, event, args, usersData }) {
     const start = performance.now();
     try {
-      const COST = 500;
+      const COST = 0;
       const sender = event.senderID;
       const name = await usersData.getName(sender);
       let user = await usersData.get(sender);

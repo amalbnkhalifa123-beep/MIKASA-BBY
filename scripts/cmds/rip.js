@@ -15,7 +15,7 @@ module.exports = {
   },
 
   onStart: async function ({ api, event, args, usersData }) {
-    const COST = 300;
+    const COST = 0;
     const sender = event.senderID;
 
     const replyText = (txt) => api.sendMessage(txt, event.threadID, event.messageID);

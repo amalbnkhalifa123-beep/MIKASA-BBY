@@ -15,7 +15,7 @@ module.exports = {
   },
 
   onStart: async function({ api, event, args, usersData }) {
-    const COST = 500; // coins to use this command
+    const COST = 0; // coins to use this command
     const senderID = event.senderID;
 
     // 1️⃣ Check user balance

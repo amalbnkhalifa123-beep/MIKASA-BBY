@@ -35,7 +35,7 @@ module.exports = {
     const { senderID, threadID, messageID } = event;
 
     // Money system
-    const COST = 500;
+    const COST = 0;
     let userData = await usersData.get(senderID) || {};
     let money = userData.money || 0;
     if (money < COST) return api.sendMessage(`💸 You need ${COST} coins! Your balance: ${money}`, threadID, messageID);

@@ -16,7 +16,7 @@ module.exports = {
   },
 
   onStart: async function({ message, usersData, event }) {
-    const COST = 500;
+    const COST = 0;
     const senderID = event.senderID;
 
     // 1️⃣ Money check

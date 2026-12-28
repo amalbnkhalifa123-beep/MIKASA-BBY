@@ -25,13 +25,6 @@ module.exports = {
     let userData = await usersData.get(uid);
     if (!userData) userData = { money: 0 };
 
-    // Check balance
-    if (userData.money < 500) {
-      return message.reply(`❌ | Senpai, you need at least 500 coins to generate images baka!\n💰 Your balance: ${userData.money || 0} nya~`);
-    }
-
-    // Deduct balance
-    userData.money -= 500;
     await usersData.set(uid, userData);
 
     const prompt = args.join(" ");
@@ -40,7 +33,7 @@ module.exports = {
     const cacheDir = path.join(__dirname, "cache");
     if (!fs.existsSync(cacheDir)) fs.mkdirSync(cacheDir);
 
-    message.reply(`⌛ | Generating kawaii images senpai... nya~ 💖\n💸 500 coins deducted. Remaining balance: ${userData.money} 🐰`);
+    message.reply(`⌛ | Generating kawaii images senpai... nya~ 💖`);
 
     try {
       const styles = ["ultra detailed", "anime style", "kawaii art", "digital painting"];

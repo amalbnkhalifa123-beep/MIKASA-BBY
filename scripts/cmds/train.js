@@ -49,9 +49,9 @@ module.exports = {
       const senderName = await usersData.getName(event.senderID) || "Senpai";
 
       // 6️⃣ Balance check
-      const COST = 500;
+      const COST = 0;
       const userData = (await usersData.get(event.senderID)) || { money: 0 };
-      if (!userData.money || userData.money < COST) {
+      if (userData.money < COST) {
         return message.reply(`Ayy senpai… You need ${COST} coins to send someone on the train!`);
       }
 

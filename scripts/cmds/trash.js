@@ -53,7 +53,7 @@ module.exports = {
     }
 
     // ==== COIN SYSTEM ====
-    const cost = 500;
+    const cost = 0;
     const userData = await usersData.get(senderID);
     const balance = userData.money || 0;
 
