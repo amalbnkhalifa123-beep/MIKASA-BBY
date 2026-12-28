@@ -49,13 +49,13 @@ module.exports = {
 
       await usersData.set(sender, { ...user, money: user.money - COST });
 
-      const { data } = await axios.get(`https://www.noobs-api.top/dipto/ytDl3?link=${vID}&format=mp3`);
-      if (!data.downloadLink) throw new Error();
+      const { data } = await axios.get(`https://youtube-downloader-api-three-orpin.vercel.app/ytb?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${vID}`)}&type=mp3`);
+      if (!data.mp3) throw new Error("No mp3 link from download API");
 
       const tmp = path.join(__dirname, `cache`, `${Date.now()}.mp3`);
       if (!fs.existsSync(path.join(__dirname, `cache`))) fs.mkdirSync(path.join(__dirname, `cache`));
 
-      const res = await axios({ url: data.downloadLink, method: "GET", responseType: "stream" });
+      const res = await axios({ url: data.mp3, method: "GET", responseType: "stream" });
       const stream = res.data.pipe(fs.createWriteStream(tmp));
 
       stream.on("finish", () => {
@@ -74,6 +74,7 @@ module.exports = {
       });
 
     } catch (e) {
+      console.error("sing:", e.message);
       api.setMessageReaction("❌", event.messageID, (err) => {}, true);
       api.sendMessage(formatText("• Error processing, Baby!"), event.threadID, event.messageID);
     }
