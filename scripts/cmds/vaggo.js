@@ -14,7 +14,7 @@ module.exports = {
   onStart: async function ({ api, event, args, usersData }) {
     try {
       // ================= BALANCE SYSTEM =================
-      const COST = 500;
+      const COST = 0;
       const sender = event.senderID;
 
       let u = await usersData.get(sender);

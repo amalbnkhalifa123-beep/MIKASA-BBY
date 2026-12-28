@@ -69,7 +69,7 @@ module.exports = {
 
   onStart: async function({ api, event, usersData }) {
     try {
-      const COST = 500;
+      const COST = 0;
       const sender = event.senderID;
       let user = (await usersData.get(sender)) || { money: 0 };
 

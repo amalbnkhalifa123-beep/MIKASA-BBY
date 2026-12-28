@@ -46,10 +46,10 @@ module.exports = {
     const name = await usersData.getName(targetUID);
 
     // Balance
-    const cost = 300;
+    const cost = 0;
     const userData = await usersData.get(event.senderID);
 
-    if (!userData.money || userData.money < cost) {
+    if (userData.money < cost) {
       return message.reply(`Senpai… 😿 You need ${cost} coins for toilet flush!`);
     }
 

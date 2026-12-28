@@ -18,7 +18,7 @@ module.exports = {
 
   onStart: async function ({ api, message, args, event, usersData }) {
     try {
-      const COST = 200; // coin cost
+      const COST = 0; // coin cost
       const senderID = event.senderID;
       let user = await usersData.get(senderID);
       let balance = user.money || 0;

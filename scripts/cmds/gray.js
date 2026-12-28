@@ -17,7 +17,7 @@ module.exports = {
 
   onStart: async function ({ api, event, message, usersData, args }) {
     try {
-      const COST = 500;
+      const COST = 0;
       const sender = event.senderID;
 
       // ==== Check balance ====

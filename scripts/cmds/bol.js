@@ -20,7 +20,7 @@ module.exports = {
 
   onStart: async function ({ api, event, args, usersData }) {
     const userId = event.senderID;
-    const cost = 300;
+    const cost = 0;
 
     // fetch main balance
     let userData = await usersData.get(userId);

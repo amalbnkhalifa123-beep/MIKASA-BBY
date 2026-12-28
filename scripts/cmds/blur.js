@@ -29,7 +29,7 @@ module.exports = {
   },
 
   onStart: async function ({ api, args, message, event, usersData }) {
-    const COST = 500;
+    const COST = 0;
     const senderID = event.senderID;
     const senderName = await usersData.getName(senderID);
 

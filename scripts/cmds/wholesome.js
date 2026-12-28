@@ -18,7 +18,7 @@ module.exports = {
 
   onStart: async function ({ api, event, args, message, usersData }) {
 
-    const COST = 500;
+    const COST = 0;
     const sender = event.senderID;
 
     // ==== Balance check ====
@@ -100,7 +100,7 @@ module.exports = {
       const msg = replyLines[Math.floor(Math.random() * replyLines.length)];
 
       await message.reply({
-        body: `${msg}\n\n💸 500 coins deducted!\n💳 Remaining: ${remaining} coins`,
+        body: `${msg}\n\n💳 Remaining: ${remaining} coins`,
         attachment: fs.createReadStream(imagePath)
       });
 

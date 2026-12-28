@@ -8,12 +8,12 @@ module.exports = {
     category: "love",
     guide: "{prefix}pair",
     envConfig: {
-      cost: 500
+      cost: 0
     }
   },
 
   onStart: async function ({ event, threadsData, message, usersData, api }) {
-    const COST = module.exports.config.envConfig.cost || 500;
+    const COST = 0;
     const senderID = event.senderID;
 
     try {
