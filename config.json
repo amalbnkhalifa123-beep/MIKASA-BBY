@@ -131,6 +131,12 @@
 		"typ": false,
 		"presence": false
 	},
+	"protection": {
+		"enable": true,
+		"flood": { "maxCommands": 5, "windowMs": 10000, "blockMs": 60000 },
+		"spam": { "maxRepeats": 3, "windowMs": 30000 },
+		"send": { "threadGapMs": 1000, "globalGapMs": 300, "maxQueuePerThread": 30, "maxIdentical": 3, "identicalWindowMs": 30000 }
+	},
 	"optionsFca": {
 		"forceLogin": true,
 		"listenEvents": true,
