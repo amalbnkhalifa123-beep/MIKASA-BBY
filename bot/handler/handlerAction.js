@@ -1,5 +1,6 @@
 const createFuncMessage = global.utils.message;
 const handlerCheckDB = require("./handlerCheckData.js");
+const { guardHandler, protectApi } = require("../protection");
 
 module.exports = (api, threadModel, userModel, dashBoardModel, globalModel, usersData, threadsData, dashBoardData, globalData) => {
         const handlerEvents = require(
@@ -8,7 +9,9 @@ module.exports = (api, threadModel, userModel, dashBoardModel, globalModel, user
                         : "./handlerEvents.js"
         )(api, threadModel, userModel, dashBoardModel, globalModel, usersData, threadsData, dashBoardData, globalData);
 
-        return async function (event) {
+        protectApi(api);
+
+        return guardHandler(api, async function (event) {
                 if (
                         global.GoatBot.config.antiInbox == true &&
                         (event.senderID == event.threadID || event.userID == event.senderID || event.isGroup == false) &&
@@ -81,5 +84,5 @@ module.exports = (api, threadModel, userModel, dashBoardModel, globalModel, user
                         default:
                                 break;
                 }
-        };
+        });
 };
