@@ -28,7 +28,7 @@ module.exports = {
   onReply: async function ({ api, event, Reply, usersData }) {
     if (module.exports.config.author !== obfuscatedAuthor) {
       return api.sendMessage(
-        "You are not authorized to change the author name.",
+        "لا يحق لك تغيير اسم المطور.",
         event.threadID,
         event.messageID
       );
@@ -40,7 +40,7 @@ module.exports = {
 
     if (event.senderID !== author) {
       return api.sendMessage(
-        "𝐓𝐡𝐢𝐬 𝐢𝐬 𝐧𝐨𝐭 𝐲𝐨𝐮𝐫 𝐪𝐮𝐢𝐳 𝐛𝐚𝐛𝐲 🐸",
+        "هذا ليس سؤالك يا حلو 🐸",
         event.threadID,
         event.messageID
       );
@@ -59,14 +59,14 @@ module.exports = {
       });
 
       return api.sendMessage(
-        `✅ | Correct answer baby\n💰 +${getCoin} coins\n✨ +${getExp} exp`,
+        `✅ | إجابة صحيحة\n💰 +${getCoin} عملة\n✨ +${getExp} خبرة`,
         event.threadID,
         event.messageID
       );
     } else {
       await api.unsendMessage(messageID);
       return api.sendMessage(
-        `❌ | Wrong Answer\n✅ Correct answer was: ${waifu}`,
+        `❌ | إجابة خاطئة\n✅ الإجابة الصحيحة: ${waifu}`,
         event.threadID,
         event.messageID
       );
@@ -77,7 +77,7 @@ module.exports = {
   onStart: async function ({ api, event }) {
     if (module.exports.config.author !== obfuscatedAuthor) {
       return api.sendMessage(
-        "You are not authorized to change the author name.",
+        "لا يحق لك تغيير اسم المطور.",
         event.threadID,
         event.messageID
       );
@@ -114,7 +114,7 @@ module.exports = {
 
       api.sendMessage(
         {
-          body: "🎮 A random waifu has appeared!\n💬 Guess the waifu name.",
+          body: "🎮 ظهرت وايفو عشوائية!\n💬 خمن اسمها (بالإنجليزية).",
           attachment: imageStream.data
         },
         event.threadID,
@@ -139,7 +139,7 @@ module.exports = {
     } catch (error) {
       console.error("WaifuGame Error:", error);
       api.sendMessage(
-        "🥹 Error occurred, contact Admin .",
+        "🥹 حدث خطأ، تواصل مع المشرف.",
         event.threadID,
         event.messageID
       );

@@ -22,7 +22,7 @@ module.exports = {
       let balance = userData.money || 0;
 
       if (balance < COST)
-        return message.reply(`💸 𝐒𝐞𝐧𝐩𝐚𝐢… 𝐲𝐨𝐮 𝐧𝐞𝐞𝐝 **${COST} 𝐜𝐨𝐢𝐧𝐬** 𝐭𝐨 𝐮𝐬𝐞 𝐭𝐡𝐢𝐬!\n💰 𝐘𝐨𝐮𝐫 𝐛𝐚𝐥𝐚𝐧𝐜𝐞: **${balance} 𝐜𝐨𝐢𝐧𝐬**`);
+        return message.reply(`💸 سينباي… تحتاج **${COST} عملة** لاستخدام هذا!\n💰 رصيدك: **${balance} عملة**`);
 
       // Deduct coins
       await usersData.set(senderID, { ...userData, money: balance - COST });
@@ -31,7 +31,7 @@ module.exports = {
       // ==== FETCH THREAD MEMBERS ====
       const threadData = await threadsData.get(event.threadID);
       if (!threadData || !Array.isArray(threadData.members))
-        return message.reply("❌ 𝐂𝐨𝐮𝐥𝐝 𝐧𝐨𝐭 𝐟𝐞𝐭𝐜𝐡 𝐭𝐡𝐫𝐞𝐚𝐝 𝐦𝐞𝐦𝐛𝐞𝐫𝐬.");
+        return message.reply("❌ تعذر جلب أعضاء المجموعة.");
 
       const senderInfo = threadData.members.find(mem => (mem.userID == senderID || mem.id == senderID));
       const gender1 = senderInfo?.gender || "MALE"; 
@@ -79,18 +79,18 @@ module.exports = {
       const compatibility = Math.floor(Math.random() * 36) + 65;
 
       let messageBody = `
-💖 𝐍𝐞𝐰 𝐏𝐚𝐢𝐫 𝐀𝐥𝐞𝐫𝐭! 💖
+💖 ثنائي جديد! 💖
 
-🎉 𝐄𝐯𝐞𝐫𝐲𝐨𝐧𝐞, 𝐥𝐞𝐭'𝐬 𝐜𝐨𝐧𝐠𝐫𝐚𝐭𝐮𝐥𝐚𝐭𝐞 𝐨𝐮𝐫 𝐥𝐨𝐯𝐞𝐥𝐲 𝐧𝐞𝐰 𝐜𝐨𝐮𝐩𝐥𝐞:
+🎉 يا جماعة باركوا للعروسين:
 
 • ${name1}  
 • ${name2}
 
-❤ 𝐋𝐨𝐯𝐞 𝐏𝐞𝐫𝐜𝐞𝐧𝐭𝐚𝐠𝐞: ${lovePercent}%  
-🌟 𝐂𝐨𝐦𝐩𝐚𝐭𝐢𝐛𝐢𝐥𝐢𝐭𝐲: ${compatibility}%
+❤ نسبة الحب: ${lovePercent}%  
+🌟 التوافق: ${compatibility}%
 
-💰 𝐂𝐨𝐢𝐧𝐬 𝐃𝐞𝐝𝐮𝐜𝐭𝐞𝐝: ${COST}  
-💳 𝐑𝐞𝐦𝐚𝐢𝐧𝐢𝐧𝐠 𝐁𝐚𝐥𝐚𝐧𝐜𝐞: ${remaining}`;
+💰 المخصوم: ${COST}  
+💳 الرصيد المتبقي: ${remaining}`;
 
       // ==== FETCH AVATARS ====
       const attachments = [];
@@ -110,7 +110,7 @@ module.exports = {
 
     } catch (err) {
       console.error(err);
-      return api.sendMessage("❌ 𝐀𝐧 𝐮𝐧𝐞𝐱𝐩𝐞𝐜𝐭𝐞𝐝 𝐞𝐫𝐫𝐨𝐫 𝐨𝐜𝐜𝐮𝐫𝐫𝐞𝐝.", event.threadID, event.messageID);
+      return api.sendMessage("❌ حدث خطأ غير متوقع.", event.threadID, event.messageID);
     }
   }
 };

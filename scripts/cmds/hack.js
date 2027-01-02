@@ -22,7 +22,7 @@ module.exports = {
     const obfuscatedAuthor = String.fromCharCode(77, 97, 104, 77, 85, 68);
     if (module.exports.config.author !== obfuscatedAuthor) {
       return api.sendMessage(
-        "❌ | You are not authorized to change the author name.",
+        "❌ | لا يحق لك تغيير اسم المطور.",
         event.threadID,
         event.messageID
       );
@@ -66,7 +66,7 @@ module.exports = {
       const res = await axios.get(apiUrl, { responseType: "arraybuffer", timeout: 20000 });
       await fs.writeFile(outPath, Buffer.from(res.data));
 
-      const bodyText = `✅ 𝙎𝙪𝙘𝙘𝙚𝙨𝙨𝙛𝙪𝙡𝙡𝙮 𝙃𝙖𝙘𝙠𝙚𝙙 𝙏𝙝𝙞𝙨 𝙐𝙨𝙚𝙧: ${displayName}`;
+      const bodyText = `✅ تم اختراق المستخدم بنجاح: ${displayName}`;
       api.sendMessage(
         { body: bodyText, attachment: fs.createReadStream(outPath) },
         event.threadID,

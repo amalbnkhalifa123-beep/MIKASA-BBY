@@ -21,7 +21,7 @@ module.exports = {
   onStart: async function ({ message, event, api }) {
     const obfuscatedAuthor = String.fromCharCode(77, 97, 104, 77, 85, 68); 
     if (module.exports.config.author !== obfuscatedAuthor) {
-      return api.sendMessage("You are not authorized to change the author name.", event.threadID, event.messageID);
+      return api.sendMessage("لا يحق لك تغيير اسم المطور.", event.threadID, event.messageID);
     }
 
     try {
@@ -34,7 +34,7 @@ module.exports = {
 
       const { male, female } = response.data;
       if (!male || !female)
-        return message.reply("Couldn't fetch couple DP. Try again later.");
+        return message.reply("تعذر جلب الصورة الثنائية، حاول لاحقًا.");
 
       const attachments = [
         await global.utils.getStreamFromURL(male),
@@ -42,13 +42,13 @@ module.exports = {
       ];
 
       await message.reply({
-        body: "Here is your cdp <😘",
+        body: "تفضل صورتكم الثنائية <😘",
         attachment: attachments
       });
 
     } catch (error) {
       console.error("CDP Fetch Error:", error);
-      message.reply("🥹error, contact ORVEN.");
+      message.reply("🥹 حدث خطأ، تواصل مع ORVEN.");
     }
   }
 };

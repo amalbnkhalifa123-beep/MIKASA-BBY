@@ -81,17 +81,17 @@ module.exports = {
         {
           body:
 `⋆˚✿˖°────୨🪽୧────°˖✿˚⋆
-🐾🪄 𝓟𝓻𝓸𝓯𝓲𝓵𝓮 𝓥𝓲𝓮𝔀𝓮𝓻 🪄🐾
+🐾🪄 عارض الملف الشخصي 🪄🐾
 
-🎀 𝐍𝐚𝐦𝐞 : ${name}
-🦋 𝐔𝐬𝐞𝐫 𝐈𝐃 : ${uid}
-🪻 𝐋𝐢𝐧𝐤 : https://facebook.com/${uid}
+🎀 الاسم : ${name}
+🦋 المعرف : ${uid}
+🪻 الرابط : https://facebook.com/${uid}
 
-✨ 𝐀𝐯𝐚𝐭𝐚𝐫 & 𝐂𝐨𝐯𝐞𝐫 𝐑𝐞𝐚𝐝𝐲 💕
+✨ الصورة والغلاف جاهزان 💕
 
 🍬 
 
-❤️‍🔥 Enjoy the cuteness!
+❤️‍🔥 استمتع!
 ⋆˚✿˖°────୨🫧୧────°˖✿˚⋆`,
           attachment: attachments
         },
@@ -106,9 +106,9 @@ module.exports = {
     } catch (err) {
       console.error(err);
       api.sendMessage(
-`🐾🫧 Oopsie Cutie!
-✨ Something went wrong 💔
-🍬 Please try again later`,
+`🐾🫧 عفوًا!
+✨ حدث خطأ 💔
+🍬 حاول لاحقًا`,
         event.threadID,
         event.messageID
       );

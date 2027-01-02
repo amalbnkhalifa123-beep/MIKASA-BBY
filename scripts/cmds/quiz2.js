@@ -39,7 +39,7 @@ module.exports = {
     }
 
     if (user.data.quiz2Stats.dailyUsage >= 20 && args[0] !== "stats" && args[0] !== "rank") {
-      return api.sendMessage(`⚠️ 𝑳𝒊𝒎𝒊𝒕 𝑬𝒙𝒉𝒂𝒖𝒔𝒕𝒆𝒅\n━━━━━━━━━━━━━━━━━━\n𝑩𝒂𝒃𝒚, 𝒚𝒐𝒖'𝒗𝒆 𝒇𝒊𝒏𝒊𝒔𝒉𝒆𝒅 𝒚𝒐𝒖𝒓 𝟐𝟎 𝒕𝒖𝒓𝒏𝒔 𝒇𝒐𝒓 𝒕𝒐𝒅𝒂𝒚!`, threadID, messageID);
+      return api.sendMessage(`⚠️ انتهت محاولاتك\n━━━━━━━━━━━━━━━━━━\nأنهيت محاولاتك العشرين لليوم!`, threadID, messageID);
     }
 
     if (args[0] === "rank") {
@@ -49,7 +49,7 @@ module.exports = {
         .sort((a, b) => (b.data.quiz2Stats.won || 0) - (a.data.quiz2Stats.won || 0))
         .slice(0, 10);
 
-      let rankMsg = `🏆 𝑸𝑼𝑰𝒁 𝑳𝑬𝑨𝑫𝑬𝑹𝑩𝑶𝑨𝑹𝑫\n━━━━━━━━━━━━━━━━━━\n`;
+      let rankMsg = `🏆 متصدرو المسابقة\n━━━━━━━━━━━━━━━━━━\n`;
       rankList.forEach((u, i) => {
         rankMsg += ` ${i + 1}. ${u.name} — ${fancy(u.data.quiz2Stats.won)}\n`;
       });
@@ -58,7 +58,7 @@ module.exports = {
 
     if (args[0] === "stats") {
       const s = user.data.quiz2Stats;
-      const statsMsg = `👤 𝑷𝑳𝑨𝒀𝑬𝑹 𝑰𝑵𝑭𝑶\n━━━━━━━━━━━━━━━━━━\n𝑵𝒂𝒎𝒆: ${user.name}\n𝑾𝒊𝒏𝒔: ${fancy(s.won)}\n𝑷𝒍𝒂𝒚𝒆𝒅: ${fancy(s.played)}\n𝑬𝑿𝑷: ${fancy(s.exp || 0)}\n𝑼𝒔𝒂𝒈𝒆: ${fancy(s.dailyUsage)}/𝟐𝟎\n━━━━━━━━━━━━━━━━━━`;
+      const statsMsg = `👤 معلومات اللاعب\n━━━━━━━━━━━━━━━━━━\nالاسم: ${user.name}\nالفوز: ${fancy(s.won)}\nالمشاركات: ${fancy(s.played)}\nالخبرة: ${fancy(s.exp || 0)}\nالاستخدام: ${fancy(s.dailyUsage)}/20\n━━━━━━━━━━━━━━━━━━`;
       return api.sendMessage(statsMsg, threadID, messageID);
     }
 
@@ -72,7 +72,7 @@ module.exports = {
         if (q.options[l]) optionsMsg += `  ${fancy(l.toUpperCase())} ❯ ${q.options[l]}\n`;
       });
 
-      const quizContent = `╭───━━━━🌟━━━━───╮\n  ${q.text}\n━━━━━━━━━━━━━━━━━━\n${optionsMsg}╰───━━━━🌟━━━━───╯\n𝑩𝒂𝒃𝒚, 𝒓𝒆𝒑𝒍𝒚 𝒘𝒊𝒕𝒉 𝒕𝒉𝒆 𝒄𝒐𝒓𝒓𝒆𝒄𝒕 𝒐𝒑𝒕𝒊𝒐𝒏!`;
+      const quizContent = `╭───━━━━🌟━━━━───╮\n  ${q.text}\n━━━━━━━━━━━━━━━━━━\n${optionsMsg}╰───━━━━🌟━━━━───╯\nرد بالخيار الصحيح!`;
 
       api.sendMessage(quizContent, threadID, (err, info) => {
         if (err) return;
@@ -82,14 +82,14 @@ module.exports = {
         const timeoutId = setTimeout(() => {
           if (sessions.has(info.messageID)) {
             sessions.delete(info.messageID);
-            api.editMessage(`⌛ 𝑻𝒊𝒎𝒆'𝒔 𝑼𝒑 𝑩𝒂𝒃𝒚!\n━━━━━━━━━━━━━━━━━━\n𝑻𝒉𝒆 𝒄𝒐𝒓𝒓𝒆𝒄𝒕 𝒐𝒏𝒆 𝒘𝒂𝒔: ${fancy(q.answer.toUpperCase())}`, info.messageID);
+            api.editMessage(`⌛ انتهى الوقت!\n━━━━━━━━━━━━━━━━━━\nالإجابة الصحيحة: ${fancy(q.answer.toUpperCase())}`, info.messageID);
           }
         }, 60000);
 
         sessions.set(info.messageID, { answer: q.answer, author: senderID, timeoutId });
         global.GoatBot.onReply.set(info.messageID, { commandName: this.config.name, author: senderID, sessionId: info.messageID });
       }, messageID);
-    } catch (e) { return api.sendMessage("❌ 𝑬𝒓𝒓𝒐𝒓 𝒍𝒐𝒂𝒅𝒊𝒏𝒈 𝒒𝒖𝒆𝒔𝒕𝒊𝒐𝒏, 𝑩𝒂𝒃𝒚!", threadID, messageID); }
+    } catch (e) { return api.sendMessage("❌ خطأ في تحميل السؤال!", threadID, messageID); }
   },
 
   onReply: async function ({ event, api, Reply, usersData }) {
@@ -99,7 +99,7 @@ module.exports = {
 
     // Baby, check if the person replying is the actual player
     if (senderID !== session.author) {
-      return api.sendMessage(`🐸 𝑵𝒐𝒕 𝒚𝒐𝒖𝒓 𝒒𝒖𝒊𝒛 𝑩𝒂𝒃𝒚! 𝑷𝒍𝒆𝒂𝒔𝒆 𝒔𝒕𝒂𝒓𝒕 𝒚𝒐𝒖𝒓 𝒐𝒘𝒏.`, threadID, messageID);
+      return api.sendMessage(`🐸 هذا ليس سؤالك! ابدأ سؤالك.`, threadID, messageID);
     }
 
     clearTimeout(session.timeoutId);
@@ -124,15 +124,15 @@ module.exports = {
         data: { ...userData.data, quiz2Stats: quizStats } 
       });
 
-      status = `✨ 𝒀𝒐𝒖'𝒓𝒆 𝑩𝒓𝒊𝒍𝒍𝒊𝒂𝒏𝒕 𝑩𝒂𝒃𝒚! ✨\n━━━━━━━━━━━━━━━━━━\n💰 𝑪𝒐𝒊𝒏𝒔: +${fancy(coinGain)}\n🔥 𝑬𝑿𝑷: +${fancy(expGain)}\n🏆 𝑻𝒐𝒕𝒂𝒍 𝑾𝒊𝒏𝒔: ${fancy(quizStats.won)}`;
+      status = `✨ أنت عبقري! ✨\n━━━━━━━━━━━━━━━━━━\n💰 العملات: +${fancy(coinGain)}\n🔥 الخبرة: +${fancy(expGain)}\n🏆 مجموع الفوز: ${fancy(quizStats.won)}`;
     } else {
       await usersData.set(senderID, { 
         data: { ...userData.data, quiz2Stats: quizStats } 
       });
-      status = `💔 𝑶𝒐𝒑𝒔, 𝑾𝒓𝒐𝒏𝒈 𝑩𝒂𝒃𝒚! 💔\n━━━━━━━━━━━━━━━━━━\n✅ 𝑨𝒏𝒔𝒘𝒆𝒓: ${fancy(session.answer.toUpperCase())}\n🏆 𝑾𝒊𝒏𝒔: ${fancy(quizStats.won)}\n𝑩𝒆𝒕𝒕𝒆𝒓 𝒍𝒖𝒄𝒌 𝒏𝒆𝒙𝒕 𝒕𝒊𝒎𝒆!`;
+      status = `💔 إجابة خاطئة! 💔\n━━━━━━━━━━━━━━━━━━\n✅ الإجابة: ${fancy(session.answer.toUpperCase())}\n🏆 الفوز: ${fancy(quizStats.won)}\nحظًا أوفر المرة القادمة!`;
     }
 
-    const resultMsg = `╭───━━━━🌟━━━━───╮\n      𝑸𝑼𝑰𝒁 𝑹𝑬𝑺𝑼𝑳𝑻\n━━━━━━━━━━━━━━━━━━\n${status}\n╰───━━━━🌟━━━━───╯`;
+    const resultMsg = `╭───━━━━🌟━━━━───╮\n      نتيجة المسابقة\n━━━━━━━━━━━━━━━━━━\n${status}\n╰───━━━━🌟━━━━───╯`;
     return api.editMessage(resultMsg, Reply.sessionId);
   }
 };

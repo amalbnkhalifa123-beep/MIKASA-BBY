@@ -36,14 +36,14 @@ module.exports = {
       userData.exp += getExp;
       await usersData.set(event.senderID, userData);
       api.sendMessage(
-        `✅ | Correct answer, baby.\nYou have earned ${getCoin} coins and ${getExp} exp.`,
+        `✅ | إجابة صحيحة.\nربحت ${getCoin} عملة و ${getExp} خبرة.`,
         event.threadID,
         event.messageID
       );
     } else {
       await api.unsendMessage(Reply.messageID);
       api.sendMessage(
-        `❌ | Wrong Answer baby\nThe Correct answer was: ${character}`,
+        `❌ | إجابة خاطئة\nالصحيح: ${character}`,
         event.threadID,
         event.messageID
       );
@@ -76,7 +76,7 @@ module.exports = {
 
       api.sendMessage(
         {
-          body: "A random Free Fire character has appeared! Guess the character name.",
+          body: "ظهرت شخصية فري فاير عشوائية! خمن اسمها (بالإنجليزية).",
           attachment: imageStream.data
         },
         event.threadID,
@@ -97,7 +97,7 @@ module.exports = {
       );
     } catch (error) {
       api.sendMessage(
-        "🥹error, contact ORVEN.",
+        "🥹 خطأ، تواصل مع ORVEN.",
         event.threadID,
         event.messageID
       );

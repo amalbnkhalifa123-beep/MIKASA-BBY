@@ -75,6 +75,6 @@ module.exports = {
 		}
 
 		await threadsData.set(event.threadID, langCode, "data.lang");
-		return message.reply((global.GoatBot.commands.get("setlang")?.langs[langCode]?.setLangForCurrent || "Set default language for current chat: %1").replace("%1", langCode));
+		return message.reply((global.GoatBot.commands.get("setlang")?.langs[langCode]?.setLangForCurrent || "تم ضبط لغة هذه المحادثة: %1").replace("%1", langCode));
 	}
 };

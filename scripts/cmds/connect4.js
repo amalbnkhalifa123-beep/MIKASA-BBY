@@ -25,10 +25,10 @@ module.exports = {
 
  // Validate input
  if (!betAmount || isNaN(betAmount)) {
- return message.reply(`🌀 𝗜𝗻𝘃𝗮𝗹𝗶𝗱 𝗕𝗲𝘁\n━━━━━━━━━━━━\n❌ Please specify bet amount\n💸 Minimum: ${minBet} coins\n\n🔹 Usage: connect4 [bet] @player`);
+ return message.reply(`🌀 رهان غير صالح\n━━━━━━━━━━━━\n❌ حدد مبلغ الرهان\n💸 الأدنى: ${minBet} عملة\n\n🔹 الاستخدام: اربعة [المبلغ] @لاعب`);
  }
  if (betAmount < minBet) {
- return message.reply(`⚠️ 𝗠𝗶𝗻𝗶𝗺𝘂𝗺 𝗕𝗲𝘁\n━━━━━━━━━━━━\n💰 You need to bet at least ${minBet} coins!`);
+ return message.reply(`⚠️ أقل رهان\n━━━━━━━━━━━━\n💰 يجب أن تراهن بـ ${minBet} عملة على الأقل!`);
  }
 
  const player1 = event.senderID;
@@ -44,10 +44,10 @@ module.exports = {
  player2 = mentioned[0];
  
  if (player1 === player2) {
- return message.reply("❌ 𝗜𝗻𝘃𝗮𝗹𝗶𝗱 𝗢𝗽𝗽𝗼𝗻𝗲𝗻𝘁\n━━━━━━━━━━━━\nYou can't play against yourself!");
+ return message.reply("❌ خصم غير صالح\n━━━━━━━━━━━━\nلا يمكنك اللعب ضد نفسك!");
  }
  } else {
- return message.reply("⚠️ 𝗜𝗻𝘃𝗮𝗹𝗶𝗱 𝗜𝗻𝗽𝘂𝘁\n━━━━━━━━━━━━\n🔹 PvE: connect4 [bet]\n🔹 PvP: connect4 [bet] @player");
+ return message.reply("⚠️ إدخال غير صالح\n━━━━━━━━━━━━\n🔹 ضد البوت: اربعة [المبلغ]\n🔹 ضد لاعب: اربعة [المبلغ] @لاعب");
  }
 
  // Check balances
@@ -57,10 +57,10 @@ module.exports = {
  ]);
 
  if (player1Data.money < betAmount) {
- return message.reply(`💸 𝗜𝗻𝘀𝘂𝗳𝗳𝗶𝗰𝗶𝗲𝗻𝘁 𝗙𝘂𝗻𝗱𝘀\n━━━━━━━━━━━━\n❌ You only have ${player1Data.money} coins\n💰 Needed: ${betAmount} coins`);
+ return message.reply(`💸 رصيد غير كافٍ\n━━━━━━━━━━━━\n❌ لديك ${player1Data.money} عملة فقط\n💰 المطلوب: ${betAmount} عملة`);
  }
  if (gameType === "pvp" && player2Data.money < betAmount) {
- return message.reply(`💸 𝗢𝗽𝗽𝗼𝗻𝗲𝗻𝘁'𝘀 𝗙𝘂𝗻𝗱𝘀\n━━━━━━━━━━━━\n❌ Opponent needs ${betAmount} coins to play`);
+ return message.reply(`💸 رصيد الخصم\n━━━━━━━━━━━━\n❌ يحتاج الخصم ${betAmount} عملة`);
  }
 
  // Deduct coins
@@ -85,13 +85,13 @@ module.exports = {
  };
 
  const displayText = gameType === "pve" 
- ? `🤖 𝗣𝗹𝗮𝘆𝗲𝗿 𝘃𝘀 𝗕𝗼𝘁\n💰 Bet: ${betAmount} coins`
- : `👥 𝗣𝗹𝗮𝘆𝗲𝗿 𝘃𝘀 𝗣𝗹𝗮𝘆𝗲𝗿\n💰 Pot: ${betAmount * 2} coins`;
+ ? `🤖 لاعب ضد البوت\n💰 الرهان: ${betAmount} عملة`
+ : `👥 لاعب ضد لاعب\n💰 الجائزة: ${betAmount * 2} عملة`;
 
  const msg = await message.reply(
- `🎮 𝗖𝗢𝗡𝗡𝗘𝗖𝗧 𝟰 🎮\n━━━━━━━━━━━━\n${displayText}\n\n${this.getBoardDisplay(board)}\n\n` +
- `🔹 Current Turn: ${await this.getPlayerName(api, player1)}\n` +
- "💬 Reply with column (1-6) to play!"
+ `🎮 أربعة في صف 🎮\n━━━━━━━━━━━━\n${displayText}\n\n${this.getBoardDisplay(board)}\n\n` +
+ `🔹 الدور على: ${await this.getPlayerName(api, player1)}\n` +
+ "💬 رد برقم العمود (1-6) للعب!"
  );
 
  gameState.messageID = msg.messageID;
@@ -115,7 +115,7 @@ module.exports = {
  // Human player move
  const row = this.makeMove(game.board, column, game.currentPlayer + 1);
  if (row === -1) {
- return message.reply("⚠️ 𝗜𝗻𝘃𝗮𝗹𝗶𝗱 𝗠𝗼𝘃𝗲\n━━━━━━━━━━━━\n❌ Column is full!\n🔹 Choose another (1-6)");
+ return message.reply("⚠️ حركة غير صالحة\n━━━━━━━━━━━━\n❌ العمود ممتلئ!\n🔹 اختر غيره (1-6)");
  }
 
  // Check for win
@@ -128,11 +128,11 @@ module.exports = {
  });
 
  const resultText = winner === "bot" 
- ? "🤖 𝗕𝗼𝘁 𝗪𝗶𝗻𝘀!\n━━━━━━━━━━━━\n❌ Better luck next time!"
- : `🎉 𝗩𝗶𝗰𝘁𝗼𝗿𝘆!\n━━━━━━━━━━━━\n💰 ${await this.getPlayerName(api, winner)} wins ${winnings} coins!`;
+ ? "🤖 فاز البوت!\n━━━━━━━━━━━━\n❌ حظًا أوفر!"
+ : `🎉 فوز!\n━━━━━━━━━━━━\n💰 ${await this.getPlayerName(api, winner)} ربح ${winnings} عملة!`;
 
  message.reply(
- `🎯 𝗚𝗮𝗺𝗲 𝗢𝘃𝗲𝗿 🎯\n━━━━━━━━━━━━\n${resultText}\n\n${this.getBoardDisplay(game.board)}`
+ `🎯 انتهت اللعبة 🎯\n━━━━━━━━━━━━\n${resultText}\n\n${this.getBoardDisplay(game.board)}`
  );
  delete global.connect4Games[messageID];
  return;
@@ -151,7 +151,7 @@ module.exports = {
  }
 
  message.reply(
- "🤝 𝗗𝗿𝗮𝘄!\n━━━━━━━━━━━━\n💰 Both players get their coins back\n\n" +
+ "🤝 تعادل!\n━━━━━━━━━━━━\n💰 استرد اللاعبان عملاتهما\n\n" +
  this.getBoardDisplay(game.board)
  );
  delete global.connect4Games[messageID];
@@ -168,7 +168,7 @@ module.exports = {
  
  if (this.checkWin(game.board, botRow, botColumn)) {
  message.reply(
- `🎯 𝗚𝗮𝗺𝗲 𝗢𝘃𝗲𝗿 🎯\n━━━━━━━━━━━━\n🤖 𝗕𝗼𝘁 𝗪𝗶𝗻𝘀!\n\n${this.getBoardDisplay(game.board)}`
+ `🎯 انتهت اللعبة 🎯\n━━━━━━━━━━━━\n🤖 فاز البوت!\n\n${this.getBoardDisplay(game.board)}`
  );
  delete global.connect4Games[messageID];
  return;
@@ -179,11 +179,11 @@ module.exports = {
 
  // Update game board
  await message.reply(
- `🎮 𝗖𝗢𝗡𝗡𝗘𝗖𝗧 𝟰 🎮\n━━━━━━━━━━━━\n` +
- `${game.gameType === "pve" ? "🤖 PvE" : "👥 PvP"} | 💰 Pot: ${game.betAmount * 2} coins\n\n` +
+ `🎮 أربعة في صف 🎮\n━━━━━━━━━━━━\n` +
+ `${game.gameType === "pve" ? "🤖 ضد البوت" : "👥 ضد لاعب"} | 💰 الجائزة: ${game.betAmount * 2} عملة\n\n` +
  `${this.getBoardDisplay(game.board)}\n\n` +
- `🔹 Current Turn: ${await this.getPlayerName(api, game.players[game.currentPlayer])}\n` +
- "💬 Reply with column (1-6)"
+ `🔹 الدور على: ${await this.getPlayerName(api, game.players[game.currentPlayer])}\n` +
+ "💬 رد برقم العمود (1-6)"
  );
  api.unsendMessage(messageID);
  },
@@ -277,7 +277,7 @@ module.exports = {
 
  getPlayerName: async function(api, userID) {
  try {
- if (userID === "bot") return "🤖 Bot";
+ if (userID === "bot") return "🤖 البوت";
  const userInfo = await api.getUserInfo(userID);
  return userInfo[userID].name || `Player ${userID}`;
  } catch {

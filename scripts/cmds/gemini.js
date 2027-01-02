@@ -24,7 +24,7 @@ module.exports = {
 
     if (!prompt) {
       return api.sendMessage(
-        "Please provide a question to answer.\n\nExample:\n{pn} What is AI?",
+        "اكتب سؤالًا للإجابة عنه.\n\nمثال:\n{pn} ما هو الذكاء الاصطناعي؟",
         event.threadID,
         event.messageID
       );
@@ -51,7 +51,7 @@ module.exports = {
         return api.sendMessage(response.data.error, event.threadID, event.messageID);
       }
 
-      const replyText = response.data.response || "No response received.";
+      const replyText = response.data.response || "لم يصل أي رد.";
 
       api.sendMessage({ body: replyText }, event.threadID, (error, info) => {
         if (!error) {
@@ -66,7 +66,7 @@ module.exports = {
       }, event.messageID);
     } catch (error) {
       console.error("Error:", error);
-      api.sendMessage("An error occurred. Please try again later.", event.threadID, event.messageID);
+      api.sendMessage("حدث خطأ، حاول لاحقًا.", event.threadID, event.messageID);
     }
   },
 
@@ -90,7 +90,7 @@ module.exports = {
         return api.sendMessage(response.data.error, event.threadID, event.messageID);
       }
 
-      const replyText = response.data.response || "No response received.";
+      const replyText = response.data.response || "لم يصل أي رد.";
 
       api.sendMessage({ body: replyText }, event.threadID, (error, info) => {
         if (!error) {
@@ -105,7 +105,7 @@ module.exports = {
       }, event.messageID);
     } catch (error) {
       console.error("Error:", error);
-      api.sendMessage("error janu, Please try again later 🥹", event.threadID, event.messageID);
+      api.sendMessage("خطأ يا روحي، حاول لاحقًا 🥹", event.threadID, event.messageID);
     }
   }
 };

@@ -70,7 +70,7 @@ module.exports = {
       .trim();
 
     if (!prompt || !/^[\x00-\x7F]*$/.test(prompt)) {
-      return message.reply("❌ Please provide a valid English prompt.");
+      return message.reply("❌ أدخل وصفًا صحيحًا بالإنجليزية.");
     }
 
     const presets = {
@@ -199,7 +199,7 @@ module.exports = {
         }
       }
 
-      if (!imageURL) return message.reply("⚠️ Image not ready yet. Try again later.");
+      if (!imageURL) return message.reply("⚠️ الصورة ليست جاهزة بعد، حاول لاحقًا.");
 
       const imgRes = await axios.get(imageURL, { responseType: "stream" });
       const cachePath = path.join(__dirname, "cache");
@@ -209,13 +209,13 @@ module.exports = {
       await pipeline(imgRes.data, fs.createWriteStream(imgPath));
 
       message.reply({
-        body: `Style: ${styleIndex} | 🧩 Preset: ${presetIndex} | 📐 AR: ${aspectRatio}\n🧪 Seed: ${randomSeed}`,
+        body: `النمط: ${styleIndex} | 🧩 الإعداد: ${presetIndex} | 📐 الأبعاد: ${aspectRatio}\n🧪 البذرة: ${randomSeed}`,
         attachment: fs.createReadStream(imgPath)
       }, () => fs.unlinkSync(imgPath));
 
     } catch (err) {
       console.error(err);
-      message.reply("❌ Failed to generate image. Try again later.");
+      message.reply("❌ فشل توليد الصورة، حاول لاحقًا.");
     }
   }
 };

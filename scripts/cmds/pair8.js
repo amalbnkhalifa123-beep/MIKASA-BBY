@@ -45,7 +45,7 @@ module.exports = {
     imglove.push(fs.createReadStream(__dirname + "/cache/avt2.png"));
 
     var msg = {
-      body: `🥰Successful pairing!\n💌Wish you two hundred years of happiness\n💕Double ratio: ${tle}%\n${namee} 💓 ${name}`,
+      body: `🥰تم التزويج!\n💌 نتمنى لكما مئتي سنة من السعادة\n💕 النسبة: ${tle}%\n${namee} 💓 ${name}`,
       mentions: arraytag,
       attachment: imglove
     };

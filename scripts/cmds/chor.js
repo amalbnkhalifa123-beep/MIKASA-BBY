@@ -61,13 +61,13 @@ module.exports = {
       fs.writeFileSync(outputPath, buffer);
 
       await message.reply({
-        body: "মুরগির ডিম চুরি করতে গিয়ে ধরা খাইছে 🐸😂",
+        body: "راح يسرق بيض الدجاج وانمسك 🐸😂",
         attachment: fs.createReadStream(outputPath)
       });
 
     } catch (e) {
       console.error(e);
-      message.reply("❌ Error generating meme. Please try again!");
+      message.reply("❌ خطأ في إنشاء الميم، حاول مجددًا!");
     } finally {
       // Cleanup
       if (fs.existsSync(outputPath)) {

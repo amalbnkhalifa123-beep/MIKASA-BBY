@@ -55,7 +55,7 @@ module.exports = {
 			return message.reply(getLang('noImage'));
 		const { image, name, caption, url } = data;
 		const getImage = await getStreamFromURL('https://imagine.gsfc.nasa.gov/hst_bday/images/' + image);
-		const msg = `📅 Date: ${dateText}\n🌀 Name: ${name}\n📖 Caption: ${caption}\n🔗 Source: ${url}`;
+		const msg = `📅 التاريخ: ${dateText}\n🌀 الاسم: ${name}\n📖 الشرح: ${caption}\n🔗 المصدر: ${url}`;
 		message.reply({
 			body: msg,
 			attachment: getImage

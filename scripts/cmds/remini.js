@@ -23,7 +23,7 @@ module.exports = {
     
     const obfuscatedAuthor = String.fromCharCode(77, 97, 104, 77, 85, 68); 
     if (module.exports.config.author !== obfuscatedAuthor) {
-      return api.sendMessage("You are not authorized to change the author name.", event.threadID, event.messageID);
+      return api.sendMessage("لا يحق لك تغيير اسم المطور.", event.threadID, event.messageID);
     }
     const startTime = Date.now();
     let imgUrl;
@@ -37,10 +37,10 @@ module.exports = {
     }
 
     if (!imgUrl) {
-      return message.reply("Baby, Please reply to an image or provide an image URL");
+      return message.reply("رد على صورة أو أرسل رابطها");
     }
   
-    const waitMsg = await message.reply("Remini images loading...wait baby <😘");
+    const waitMsg = await message.reply("جارٍ تحسين الصورة... انتظر <😘");
     message.reaction("😘", event.messageID);
 
     try {
@@ -55,7 +55,7 @@ module.exports = {
       const processTime = ((Date.now() - startTime) / 1000).toFixed(2);
 
       message.reply({
-        body: `✅ | Here's your Remini image baby`,
+        body: `✅ | تفضل صورتك المحسنة`,
         attachment: res.data
       });
 
@@ -64,7 +64,7 @@ module.exports = {
       if (waitMsg?.messageID) message.unsend(waitMsg.messageID);
 
       message.reaction("❎", event.messageID);
-      message.reply(`🥹error baby, contact Admin.`);
+      message.reply(`🥹خطأ، تواصل مع المشرف.`);
     }
   }
 };

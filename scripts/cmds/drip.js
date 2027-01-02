@@ -32,7 +32,7 @@ module.exports = {
 
       // BROKE CHECK Baby
       if (balance < COST) {
-        return message.reply(`‎🎀\n > ${senderName}\n\n` + fancy(`• Baby, You need ${COST} coins to show off your richness! Use /quiz to earn more, Baby!`));
+        return message.reply(`‎🎀\n > ${senderName}\n\n` + fancy(`• تحتاج ${COST} عملة لتستعرض ثراءك! العب المسابقات لتكسب المزيد!`));
       }
 
       // Determine target Baby
@@ -59,9 +59,9 @@ module.exports = {
       await usersData.set(senderID, { ...userData, money: remaining });
 
       const successMsg = `‎🎀\n > ${senderName}\n\n` +
-        `• ` + fancy(`Baby, you can't handle @${targetName}'s richness!`) + `\n` +
-        `• ` + fancy(`Deducted: ${COST} Coins`) + `\n` +
-        `• ` + fancy(`Balance: ${remaining} Baby`);
+        `• ` + fancy(`لا تتحمل ثراء @${targetName}!`) + `\n` +
+        `• ` + fancy(`المخصوم: ${COST} عملة`) + `\n` +
+        `• ` + fancy(`الرصيد: ${remaining}`);
 
       await message.reply({
         body: successMsg,
@@ -71,7 +71,7 @@ module.exports = {
 
     } catch (err) {
       console.error(err);
-      api.sendMessage(fancy("• Failed to get the drip, Baby!"), event.threadID);
+      api.sendMessage(fancy("• تعذر إنشاء الصورة!"), event.threadID);
     }
   }
 };

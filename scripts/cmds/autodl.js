@@ -11,7 +11,7 @@ const config = {
   version: "2.0",
   author: "Dipto",
   credits: "Dipto",
-  description: "Auto download video from tiktok, facebook, Instagram, YouTube, and more",
+  description: "تحميل تلقائي للفيديو من تيكتوك وفيسبوك وإنستغرام ويوتيوب وغيرها",
   category: "media",
   commandCategory: "media",
   usePrefix: true,
@@ -41,20 +41,20 @@ const onChat = async ({ api, event }) => {
       dipto.startsWith("https://fb.watch")
     ) {
       api.setMessageReaction("⌛", event.messageID, {}, true);
-      const w = await api.sendMessage("Wait Bby <😘", event.threadID);
+      const w = await api.sendMessage("انتظر يا حلو <😘", event.threadID);
       const apiUrl = await baseApiUrl();
       const response = await axios.get(`${apiUrl}/alldl?url=${encodeURIComponent(dipto)}`);
       const d = response.data;
       
       if (d.result.includes(".jpg")) {
         ex = ".jpg";
-        cp = "Here's your Photo <😘";
+        cp = "تفضل صورتك <😘";
       } else if (d.result.includes(".png")) {
         ex = ".png";
-        cp = "Here's your Photo <😘";
+        cp = "تفضل صورتك <😘";
       } else if (d.result.includes(".jpeg")) {
         ex = ".jpeg";
-        cp = "Here's your Photo <😘";
+        cp = "تفضل صورتك <😘";
       } else {
         ex = ".mp4";
         cp = d.cp;
@@ -70,7 +70,7 @@ const onChat = async ({ api, event }) => {
       api.unsendMessage(w.messageID);
       
       await api.sendMessage({
-          body: `${d.cp || ""}\n✅ | Link: ${tinyUrlResponse.data || ""}`,
+          body: `${d.cp || ""}\n✅ | الرابط: ${tinyUrlResponse.data || ""}`,
           attachment: fs.createReadStream(path),
         }, event.threadID, () => {
           if (fs.existsSync(path)) fs.unlinkSync(path);
@@ -80,7 +80,7 @@ const onChat = async ({ api, event }) => {
   } catch (err) {
     api.setMessageReaction("❌", event.messageID, {}, true);
     console.log(err);
-    api.sendMessage(`Error: ${err.message}`, event.threadID, event.messageID);
+    api.sendMessage(`خطأ: ${err.message}`, event.threadID, event.messageID);
   }
 };
 

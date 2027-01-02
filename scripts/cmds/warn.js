@@ -134,16 +134,16 @@ module.exports = {
 					if (isNaN(uid))
 						return null;
 					const dataWarnOfUser = warnList.find(user => user.uid == uid);
-					let msg = `Uid: ${uid}`;
+					let msg = `المعرف: ${uid}`;
 					const userName = await usersData.getName(uid);
 
 					if (!dataWarnOfUser || dataWarnOfUser.list.length == 0)
-						msg += `\n  Name: ${userName}\n  ${getLang("noData")}`;
+						msg += `\n  الاسم: ${userName}\n  ${getLang("noData")}`;
 					else {
-						msg += `\nName: ${userName}`
-							+ `\nWarn list:` + dataWarnOfUser.list.reduce((acc, warn) => {
+						msg += `\nالاسم: ${userName}`
+							+ `\nقائمة التحذيرات:` + dataWarnOfUser.list.reduce((acc, warn) => {
 								const { dateTime, reason } = warn;
-								return acc + `\n  - Reason: ${reason}\n    Time: ${dateTime}`;
+								return acc + `\n  - السبب: ${reason}\n    الوقت: ${dateTime}`;
 							}, "");
 					}
 					return msg;
@@ -238,7 +238,7 @@ module.exports = {
 					return message.reply(getLang("invalidUid4"));
 				}
 				if (!reason)
-					reason = "No reason";
+					reason = "لا يوجد سبب";
 				const dataWarnOfUser = warnList.find(item => item.uid == uid);
 				const dateTime = getTime("DD/MM/YYYY hh:mm:ss");
 				if (!dataWarnOfUser)

@@ -51,7 +51,7 @@ module.exports = {
     let { threadID, messageID } = event;
 
     const text = args.join(" ");
-    if (!text) return api.sendMessage("Enter text!", threadID, messageID);
+    if (!text) return api.sendMessage("اكتب نصًا!", threadID, messageID);
 
     const imageURL = "https://i.ibb.co/4gDpt4Tx/img-1765026096438.jpg";
     const pathImg = __dirname + "/cache/mia.png";
@@ -60,7 +60,7 @@ module.exports = {
       const res = await axios.get(imageURL, { responseType: "arraybuffer" });
       fs.writeFileSync(pathImg, Buffer.from(res.data));
     } catch (err) {
-      return api.sendMessage("❌ Failed to download image!", threadID, messageID);
+      return api.sendMessage("❌ تعذر تحميل الصورة!", threadID, messageID);
     }
 
     const baseImage = await loadImage(pathImg);

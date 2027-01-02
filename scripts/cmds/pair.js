@@ -25,7 +25,7 @@ module.exports = {
     // ---- Check balance ----
     let user = await usersData.get(senderID);
     let balance = user?.money || 0;
-    if (balance < COST) return message.reply(`🌸 Senpai… you need **${COST} coins** to use this command!\n💰 Your balance: ${balance} coins`);
+    if (balance < COST) return message.reply(`🌸 سينباي… تحتاج **${COST} عملة** لاستخدام هذا الأمر!\n💰 رصيدك: ${balance} عملة`);
 
     // Deduct coins
     await usersData.set(senderID, { ...user, money: balance - COST });
@@ -40,7 +40,7 @@ module.exports = {
     let name1;
     try {
       name1 = await usersData.getName(id1);
-      if (!name1) throw new Error("No name found");
+      if (!name1) throw new Error("بلا اسم");
     } catch {
       const info = await api.getUserInfo(id1);
       name1 = info?.[id1]?.name || "Unknown";
@@ -64,14 +64,14 @@ module.exports = {
     }
 
     if (candidates.length === 0)
-      return api.sendMessage("❌ No suitable partner found.", event.threadID, event.messageID);
+      return api.sendMessage("❌ لم أجد شريكًا مناسبًا.", event.threadID, event.messageID);
 
     const id2 = candidates[Math.floor(Math.random() * candidates.length)];
 
     let name2;
     try {
       name2 = await usersData.getName(id2);
-      if (!name2) throw new Error("No name found");
+      if (!name2) throw new Error("بلا اسم");
     } catch {
       const info = await api.getUserInfo(id2);
       name2 = info?.[id2]?.name || "Unknown";
@@ -86,16 +86,16 @@ module.exports = {
 
     // Random note
     const loveNotes = [
-      "𝐘𝐨𝐮𝐫 𝐥𝐨𝐯𝐞 𝐬𝐭𝐨𝐫𝐲 𝐣𝐮𝐬𝐭 𝐛𝐞𝐠𝐚𝐧, 𝐚𝐧𝐝 𝐢𝐭'𝐬 𝐛𝐞𝐚𝐮𝐭𝐢𝐟𝐮𝐥. 🌹",
-      "𝐃𝐞𝐬𝐭𝐢𝐧𝐲 𝐜𝐡𝐨𝐬𝐞 𝐲𝐨𝐮 𝐭𝐰𝐨 𝐭𝐨 𝐛𝐞 𝐭𝐨𝐠𝐞𝐭𝐡𝐞𝐫. 💞",
-      "𝐘𝐨𝐮𝐫 𝐡𝐞𝐚𝐫𝐭𝐬 𝐟𝐨𝐮𝐧𝐝 𝐭𝐡𝐞𝐢𝐫 𝐦𝐢𝐫𝐫𝐨𝐫 𝐢𝐧 𝐞𝐚𝐜𝐡 𝐨𝐭𝐡𝐞𝐫. 💖",
-      "𝐓𝐰𝐨 𝐬𝐨𝐮𝐥𝐬, 𝐨𝐧𝐞 𝐩𝐚𝐭𝐡. ✨",
-      "𝐋𝐨𝐯𝐞 𝐟𝐢𝐧𝐝𝐬 𝐢𝐭𝐬 𝐰𝐚𝐲—𝐚𝐧𝐝 𝐢𝐭 𝐣𝐮𝐬𝐭 𝐝𝐢𝐝. 🔗",
-      "𝐘𝐨𝐮𝐫 𝐥𝐨𝐯𝐞 𝐬𝐩𝐚𝐫𝐤𝐬 𝐥𝐢𝐤𝐞 𝐬𝐭𝐚𝐫𝐬 𝐢𝐧 𝐭𝐡𝐞 𝐧𝐢𝐠𝐡𝐭. 🌟",
-      "𝐓𝐡𝐞 𝐮𝐧𝐢𝐯𝐞𝐫𝐬𝐞 𝐜𝐨𝐧𝐬𝐩𝐢𝐫𝐞𝐝 𝐭𝐨 𝐛𝐫𝐢𝐧𝐠 𝐲𝐨𝐮 𝐭𝐨𝐠𝐞𝐭𝐡𝐞𝐫. 🌌",
-      "𝐋𝐨𝐯𝐞 𝐢𝐬 𝐧𝐨𝐭 𝐫𝐚𝐧𝐝𝐨𝐦—𝐢𝐭'𝐬 𝐲𝐨𝐮. 💘",
-      "𝐓𝐰𝐨 𝐡𝐞𝐚𝐫𝐭𝐛𝐞𝐚𝐭𝐬, 𝐨𝐧𝐞 𝐫𝐡𝐲𝐭𝐡𝐦. 🫀",
-      "𝐓𝐨𝐠𝐞𝐭𝐡𝐞𝐫, 𝐲𝐨𝐮 𝐦𝐚𝐤𝐞 𝐚 𝐦𝐚𝐠𝐢𝐜𝐚𝐥 𝐰𝐡𝐨𝐥𝐞. ✨"
+      "قصة حبكما بدأت للتو، وهي جميلة. 🌹",
+      "القدر اختاركما لتكونا معًا. 💞",
+      "قلباكما وجدا مرآتهما في بعض. 💖",
+      "روحان وطريق واحد. ✨",
+      "الحب يجد طريقه، وقد وجده الآن. 🔗",
+      "حبكما يلمع كالنجوم في الليل. 🌟",
+      "الكون تآمر ليجمعكما. 🌌",
+      "الحب ليس عشوائيًا، إنه أنتما. 💘",
+      "نبضتان بإيقاع واحد. 🫀",
+      "معًا تصنعان كمالًا ساحرًا. ✨"
     ];
     const note = loveNotes[Math.floor(Math.random() * loveNotes.length)];
 
@@ -141,11 +141,11 @@ module.exports = {
     const mention2 = { tag: `@${name2}`, id: id2 };
 
     const bodyText =
-      `💞 𝐋𝐨𝐯𝐞 𝐏𝐚𝐢𝐫 𝐀𝐥𝐞𝐫𝐭 💞\n\n` +
-      `💑 Congratulations ${mention1.tag} & ${mention2.tag}\n` +
+      `💞 تنبيه ثنائي الحب 💞\n\n` +
+      `💑 مبروك ${mention1.tag} و ${mention2.tag}\n` +
       `💌 ${note}\n` +
-      `🔗 Love Connection: ${percentage}% 💖\n\n` +
-      `💸 Coins Deducted: ${COST}\n💰 Remaining Balance: ${remaining}`;
+      `🔗 نسبة الحب: ${percentage}% 💖\n\n` +
+      `💸 المخصوم: ${COST}\n💰 الرصيد المتبقي: ${remaining}`;
 
     // Send message with attachment
     return api.sendMessage(

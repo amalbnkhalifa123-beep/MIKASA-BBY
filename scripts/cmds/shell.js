@@ -21,7 +21,7 @@ module.exports = {
   },
   onStart: async function ({ api, args, message, event }) {
     if (args.length === 0) {
-      message.reply('Usage: {pn} [command]');
+      message.reply("الاستخدام: {pn} [الأمر]");
       return;
     }
 
@@ -37,7 +37,7 @@ module.exports = {
       }
     } catch (error) {
       console.error(error);
-      message.reply(`Error: ${error.message}`); // Fixed string interpolation
+      message.reply(`خطأ: ${error.message}`); // Fixed string interpolation
     }
   },
 };

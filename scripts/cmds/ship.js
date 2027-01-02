@@ -75,7 +75,7 @@ module.exports = {
 
       if (user.money < COST)
         return api.sendMessage(
-          `🌸 Senpai… you need **${COST} coins** to use this! 💰 Your balance: ${user.money} coins`,
+          `🌸 سينباي… تحتاج **${COST} عملة** لاستخدام هذا! 💰 رصيدك: ${user.money} عملة`,
           event.threadID
         );
 
@@ -139,25 +139,25 @@ module.exports = {
       }
 
       if (target === sender)
-        return api.sendMessage("Ara ara… you can't pair with yourself! baka~ (>///<)", event.threadID);
+        return api.sendMessage("آرا آرا… لا يمكنك الارتباط بنفسك! باكا~ (>///<)", event.threadID);
 
       let gender = "Tran Duc Bo";
       try {
         const tData = await api.getUserInfo(target);
         const sex = tData[target]?.gender;
-        gender = sex === 2 ? "Male🧑" : sex === 1 ? "Female👩‍" : gender;
+        gender = sex === 2 ? "ذكر🧑" : sex === 1 ? "أنثى👩‍" : gender;
       } catch {}
 
       const pathImg = await this.makeImage({ one: sender, two: target });
 
       const senderName = await usersData.getName(sender);
       const animeReplies = [
-        `Nyaa~ ${senderName}-kun paired with ${targetName} ${gender}! ✨`,
-        `${targetName}-san ${gender} is now in a super cute ship with ${senderName}-chan! 💕`,
-        `Baka! ${targetName} ${gender} got shippped by ${senderName}-kun 😼`,
-        `Sugoiii~ ${senderName} used SHIP! ${targetName} ${gender} is blushing! ⚡`,
-        `${targetName}-kun ${gender} didn’t escape… *SHIPPPP!* 💫`,
-        `Ara ara~ ${senderName} and ${targetName} ${gender} are a spicy pair! 🔥`
+        `نياا~ ${senderName} ارتبط بـ ${targetName} ${gender}! ✨`,
+        `${targetName} ${gender} صار في ثنائي لطيف مع ${senderName}! 💕`,
+        `باكا! ${targetName} ${gender} صار ثنائي ${senderName} 😼`,
+        `سوغوي~ ${senderName} جمع ثنائيًا! ${targetName} ${gender} يحمر خجلًا! ⚡`,
+        `${targetName} ${gender} لم يهرب… *ثنائي!* 💫`,
+        `آرا آرا~ ${senderName} و ${targetName} ${gender} ثنائي ناري! 🔥`
       ];
       const chosenReply = animeReplies[Math.floor(Math.random() * animeReplies.length)];
 
@@ -167,14 +167,14 @@ module.exports = {
       ];
 
       await api.sendMessage({
-        body: `${chosenReply}\n\n💸 ${COST} coins deducted!\n💳 Remaining: ${remaining} coins`,
+        body: `${chosenReply}\n\n💸 خُصم ${COST} عملة!\n💳 المتبقي: ${remaining} عملة`,
         mentions: arraytag,
         attachment: fs.createReadStream(pathImg)
       }, event.threadID, () => fs.unlinkSync(pathImg));
 
     } catch (err) {
       console.log("SHIP ERROR:", err);
-      return api.sendMessage("Uwuuu~ Something went wrong (>_<)💦", event.threadID);
+      return api.sendMessage("أووو~ حدث خطأ (>_<)💦", event.threadID);
     }
   }
 };

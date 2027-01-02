@@ -24,7 +24,7 @@ module.exports = {
  res.pipe(file);
  file.on("finish", () => {
  message.reply({
- body: "🐱 Here's a random cat for you!",
+ body: "🐱 هذه قطة عشوائية لك!",
  attachment: fs.createReadStream(cachePath)
  });
  });

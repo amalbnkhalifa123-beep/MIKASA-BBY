@@ -12,6 +12,7 @@ const boldFont = (text) => {
   return text.split("").map(c => map[c] || c).join("");
 };
 
+const { arabicName } = require("../../languages/arabic");
 const categoriesAr = require("../../languages/categories.ar.json");
 const categoryTitle = (name) => categoriesAr[name.toLowerCase()] || name.toUpperCase();
 const matchCategory = (list, text) => list.find(c => c.toLowerCase() === text || categoryTitle(c) === text);
@@ -49,7 +50,7 @@ module.exports = {
         let msg = `╭───✦ ${categoryTitle(categoryName)} ✦───╮\n`;
         const cmds = categories[categoryName].sort();
         for (let i = 0; i < cmds.length; i += 2) {
-          const row = cmds.slice(i, i + 2).map(x => `⭔ ${boldFont(x)}`).join("   ");
+          const row = cmds.slice(i, i + 2).map(x => `⭔ ${arabicName(x)}`).join("   ");
           msg += `│ ${row}\n`;
         }
         msg += "╰────────────────────╯\n";
@@ -99,7 +100,7 @@ module.exports = {
     const cmds = Reply.categories[categoryName].sort();
     let msg = `╭───✦ ${categoryTitle(categoryName)} ✦───╮\n`;
     for (let i = 0; i < cmds.length; i += 2) {
-      const row = cmds.slice(i, i + 2).map(x => `⭔ ${boldFont(x)}`).join("   ");
+      const row = cmds.slice(i, i + 2).map(x => `⭔ ${arabicName(x)}`).join("   ");
       msg += `│ ${row}\n`;
     }
     msg += "╰────────────────────╯\n";

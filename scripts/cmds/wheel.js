@@ -83,12 +83,12 @@ module.exports = {
     // 🔄 Admin Refresh Logic Baby
     if (args[0] === "refresh" && role >= 2) {
       let targetID = messageReply ? messageReply.senderID : (Object.keys(mentions).length > 0 ? Object.keys(mentions)[0] : args[1]);
-      if (!targetID) return api.sendMessage(fancy("❌ 𝐔𝐬𝐚𝐠𝐞: 𝐰𝐡𝐞𝐞𝐥 𝐫𝐞𝐟𝐫𝐞𝐬𝐡 @𝐭𝐚𝐠 𝐛𝐚𝐛𝐲"), threadID, messageID);
+      if (!targetID) return api.sendMessage(fancy("❌ الاستخدام: العجلة refresh @منشن"), threadID, messageID);
       let tData = await usersData.get(targetID);
       if (!tData.data) tData.data = {};
       tData.data.gameLimit = { lastReset: now, wheel: 0 };
       await usersData.set(targetID, { data: tData.data });
-      return api.sendMessage(fancy("✅ 𝐋𝐈𝐌𝐈𝐓 𝐑𝐄𝐅𝐑𝐄𝐒𝐇𝐄𝐃 𝐁𝐀𝐁𝐘! 🎀"), threadID, messageID);
+      return api.sendMessage(fancy("✅ تم تجديد الحد! 🎀"), threadID, messageID);
     }
 
     // 🕐 12 Hours Reset System Baby
@@ -113,17 +113,17 @@ module.exports = {
       const minutesLeft = Math.floor((timeLeft % (60 * 60 * 1000)) / (60 * 1000));
       
       return api.sendMessage(
-        fancy(`🚫 𝐃𝐀𝐈𝐋𝐘 𝐋𝐈𝐌𝐈𝐓 (𝟐𝟎/𝟐𝟎) 𝐑𝐄𝐀𝐂𝐇𝐄𝐃!\n⏰ 𝐑𝐞𝐬𝐞𝐭 𝐢𝐧: ${hoursLeft}𝐡 ${minutesLeft}𝐦`),
+        fancy(`🚫 وصلت الحد اليومي (20/20)!\n⏰ يتجدد بعد: ${hoursLeft} ساعة ${minutesLeft} دقيقة`),
         threadID,
         messageID
       );
     }
 
     let betAmount = parseAmount(args[0]);
-    if (isNaN(betAmount) || betAmount <= 0) return api.sendMessage(fancy("❌ 𝐈𝐧𝐯𝐚𝐥𝐢𝐝 𝐛𝐞𝐭 𝐚𝐦𝐨𝐮𝐧𝐭 𝐛𝐚𝐛𝐲!"), threadID, messageID);
-    if (user.money < betAmount) return api.sendMessage(fancy("💰 𝐈𝐧𝐬𝐮𝐟𝐟𝐢𝐜𝐢𝐞𝐧𝐭 𝐛𝐚𝐥𝐚𝐧𝐜𝐞!"), threadID, messageID);
+    if (isNaN(betAmount) || betAmount <= 0) return api.sendMessage(fancy("❌ مبلغ رهان غير صالح!"), threadID, messageID);
+    if (user.money < betAmount) return api.sendMessage(fancy("💰 رصيدك لا يكفي!"), threadID, messageID);
 
-    const loadingMsg = await api.sendMessage(fancy("🎰 𝐒𝐩𝐢𝐧𝐧𝐢𝐧𝐠... 𝐛𝐚𝐛𝐲 🎀"), threadID, messageID);
+    const loadingMsg = await api.sendMessage(fancy("🎰 العجلة تدور... 🎀"), threadID, messageID);
     
     // 🎯 50/50 Win Rate Implementation Baby!
     const winChance = Math.random();
@@ -175,7 +175,7 @@ module.exports = {
 
     await usersData.set(senderID, { money: user.money + profit, data: user.data });
 
-    const status = profit >= 0 ? fancy(`𝐁𝐚𝐛𝐲, 𝐘𝐨𝐮 𝐖𝐨𝐧 `) + formatMoney(Math.abs(profit)) + "!" : fancy(`𝐁𝐚𝐛𝐲, 𝐘𝐨𝐮 𝐋𝐨𝐬𝐭 `) + formatMoney(Math.abs(profit)) + "!";
+    const status = profit >= 0 ? fancy(`ربحت `) + formatMoney(Math.abs(profit)) + "!" : fancy(`خسرت `) + formatMoney(Math.abs(profit)) + "!";
     
     const resultMsg = `
 🎀

@@ -22,7 +22,7 @@ module.exports = {
     // ---- Check balance ----
     let user = await usersData.get(senderID);
     let balance = user.money || 0;
-    if (balance < COST) return message.reply(`❌ Senpai, you need **${COST} coins** to use this command! 💸\nYour balance: ${balance} coins`);
+    if (balance < COST) return message.reply(`❌ سينباي، تحتاج **${COST} عملة** لاستخدام هذا الأمر! 💸\nرصيدك: ${balance} عملة`);
 
     // Deduct coins
     await usersData.set(senderID, { ...user, money: balance - COST });
@@ -34,7 +34,7 @@ module.exports = {
     if (args[0] && ["r", "rnd", "random"].includes(args[0].toLowerCase())) {
       const allUsers = await api.getThreadInfo(event.threadID)
         .then(res => res.participantIDs.filter(id => id != senderID && id != api.getCurrentUserID()));
-      if (!allUsers.length) return message.reply("Nyaa~ No one to add pet paw! 🐾");
+      if (!allUsers.length) return message.reply("نياا~ لا يوجد أحد لنربت عليه! 🐾");
       uid = allUsers[Math.floor(Math.random() * allUsers.length)];
     } else if (mention.length > 0) {
       uid = mention[0];
@@ -56,13 +56,13 @@ module.exports = {
       const targetName = (await usersData.get(uid)).name || "Bby";
 
       message.reply({
-        body: `🐾 Nyaa~ ${senderName} added a pet paw effect to ${targetName}! 🐰🦋\n💸 Coins deducted: ${COST}\n💳 Remaining: ${remaining}`,
+        body: `🐾 نياا~ ${senderName} ربّت على ${targetName}! 🐰🦋\n💸 المخصوم: ${COST}\n💳 المتبقي: ${remaining}`,
         attachment: fs.createReadStream(filePath)
       }, () => fs.unlinkSync(filePath));
 
     } catch (err) {
       console.error(err);
-      message.reply("❌ Failed to generate pet paw image!");
+      message.reply("❌ تعذر إنشاء صورة التربيت!");
     }
   }
 };

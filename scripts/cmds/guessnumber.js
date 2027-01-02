@@ -129,7 +129,7 @@ module.exports = {
 			const medals = ["🥇", "🥈", "🥉"];
 			const rankGuessNumberText = rankGuessNumberHandle.map((item, index) => {
 				const medal = medals[index] || index + 1;
-				return `${medal} ${item.userName} - ${item.winNumber} wins - ${item.lossNumber} losses`;
+				return `${medal} ${item.userName} - ${item.winNumber} فوز - ${item.lossNumber} خسارة`;
 			}).join("\n");
 
 			return message.reply(getLang("charts", rankGuessNumberText || getLang("noScore")) + "\n" + getLang("pageInfo", page, Math.ceil(rankGuessNumber.length / maxUserOnePage)));
@@ -626,7 +626,7 @@ function guessNumberGame(options) {
 			ctx.textAlign = 'center';
 			ctx.textBaseline = 'middle';
 			ctx.rotate(-45 * Math.PI / 180);
-			ctx.fillText(isWin ? 'YOU WIN' : answer.split('').join(' '), 0, 0);
+			ctx.fillText(isWin ? "فزت" : answer.split('').join(' '), 0, 0);
 			ctx.restore();
 		}
 		else {

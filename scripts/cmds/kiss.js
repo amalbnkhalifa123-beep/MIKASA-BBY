@@ -28,7 +28,7 @@ module.exports = {
     if (args[0] && ["rnd", "random", "r"].includes(args[0].toLowerCase())) {
       const threadInfo = await api.getThreadInfo(event.threadID);
       const members = (threadInfo.userInfo || []).filter(u => u.id !== senderID);
-      if (!members.length) return message.reply("No one found to kiss 😅");
+      if (!members.length) return message.reply("لا يوجد أحد لتقبيله 😅");
       receiverID = members[Math.floor(Math.random() * members.length)].id;
     } 
     else if (event.type === "message_reply") {
@@ -38,7 +38,7 @@ module.exports = {
       receiverID = mention[0];
     } 
     else {
-      return message.reply("Please reply, mention, or use `rnd`");
+      return message.reply("رد أو منشن أو استخدم `rnd`");
     }
 
     /* 2️⃣ Get names & genders */
@@ -49,10 +49,10 @@ module.exports = {
     const receiverGender = String((await safeGet(usersData, receiverID)).gender || "female").toLowerCase();
 
     /* 3️⃣ Countdown */
-    let msg = await message.reply("⏳ Kissing in 3…");
-    await wait(1000); await api.editMessage("⏳ Kissing in 2…", msg.messageID);
-    await wait(1000); await api.editMessage("⏳ Kissing in 1…", msg.messageID);
-    await wait(1000); await api.editMessage("💋 Sending kiss…", msg.messageID);
+    let msg = await message.reply("⏳ القبلة بعد 3…");
+    await wait(1000); await api.editMessage("⏳ القبلة بعد 2…", msg.messageID);
+    await wait(1000); await api.editMessage("⏳ القبلة بعد 1…", msg.messageID);
+    await wait(1000); await api.editMessage("💋 إرسال القبلة…", msg.messageID);
 
     /* 4️⃣ Facebook avatar → BUFFER */
     let avatarSender, avatarReceiver;
@@ -60,7 +60,7 @@ module.exports = {
       avatarSender = await getFbAvatarBuffer(senderID);
       avatarReceiver = await getFbAvatarBuffer(receiverID);
     } catch {
-      return message.reply("Failed to load profile pictures");
+      return message.reply("تعذر تحميل صور الحسابات");
     }
 
     /* 5️⃣ Generate image */
@@ -71,7 +71,7 @@ module.exports = {
       imgBuffer = await new DIG.Kiss().getImage(avatarReceiver, avatarSender);
     }
 
-    if (!imgBuffer) return message.reply("Failed to generate kiss image");
+    if (!imgBuffer) return message.reply("تعذر إنشاء صورة القبلة");
 
     /* 6️⃣ Save image */
     const filePath = path.join(tmpDir, `kiss_${senderID}_${receiverID}.png`);
@@ -79,11 +79,11 @@ module.exports = {
 
     /* 7️⃣ Anime-style lines */
     const animeLines = [
-      `Nyaa~ ${senderName} kissed ${receiverName}! 😘`,
-      `${receiverName}-san received a sweet kiss from ${senderName} 💖`,
-      `Ara ara… ${senderName}-chan sneaked a kiss on ${receiverName}! ✨`,
-      `${senderName} planted a gentle kiss on ${receiverName}'s cheek 💋`,
-      `Baka! ${receiverName}-kun couldn't resist 😳`
+      `نياا~ ${senderName} قبّل ${receiverName}! 😘`,
+      `${receiverName} تلقى قبلة لطيفة من ${senderName} 💖`,
+      `آرا آرا… ${senderName} سرق قبلة من ${receiverName}! ✨`,
+      `${senderName} طبع قبلة رقيقة على خد ${receiverName} 💋`,
+      `باكا! ${receiverName} لم يستطع المقاومة 😳`
     ];
     const line = animeLines[Math.floor(Math.random() * animeLines.length)];
 

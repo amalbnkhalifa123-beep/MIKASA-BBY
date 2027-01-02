@@ -47,11 +47,11 @@ module.exports = {
         .sort((a, b) => (b.data.aniqzStats.won || 0) - (a.data.aniqzStats.won || 0))
         .slice(0, 10);
 
-      if (!rankList.length) return api.sendMessage(formatText("• No ranking data yet, Baby!"), threadID, messageID);
+      if (!rankList.length) return api.sendMessage(formatText("• لا توجد بيانات ترتيب بعد!"), threadID, messageID);
 
       let msg = `‎🎀\n > ${formatText("𝐀𝐍𝐈𝐐𝐙 𝐋𝐄𝐀𝐃𝐄𝐑𝐁𝐎𝐀𝐑𝐃")}\n\n`;
       rankList.forEach((u, i) => {
-        msg += ` ${i + 1}. ${u.name} — ${u.data.aniqzStats.won} wins\n`;
+        msg += ` ${i + 1}. ${u.name} — ${u.data.aniqzStats.won} فوز\n`;
       });
       return api.sendMessage(msg, threadID, messageID);
     }
@@ -70,13 +70,13 @@ module.exports = {
       const quizText = `‎🎀\n > ${name}\n\n` +
         `• ${formatText(question)}\n\n` +
         `𝐀) ${options.a}\n𝐁) ${options.b}\n𝐂) ${options.c}\n𝐃) ${options.d}\n\n` +
-        formatText("• Reply with your answer, Baby!");
+        formatText("• رد بإجابتك!");
 
       api.sendMessage(quizText, threadID, (err, info) => {
         const timeoutId = setTimeout(() => {
           if (sessions.has(info.messageID)) {
             sessions.delete(info.messageID);
-            api.editMessage(`‎🎀\n` + formatText(`⌛ Time's up Baby! Correct answer: ${correctAnswer}`), info.messageID);
+            api.editMessage(`‎🎀\n` + formatText(`⌛ انتهى الوقت! الإجابة الصحيحة: ${correctAnswer}`), info.messageID);
           }
         }, 60000);
 
@@ -85,7 +85,7 @@ module.exports = {
       }, messageID);
 
     } catch (e) {
-      api.sendMessage(formatText("• API Error, try again Baby!"), threadID, messageID);
+      api.sendMessage(formatText("• خطأ في الخدمة، حاول مجددًا!"), threadID, messageID);
     }
   },
 
@@ -117,11 +117,11 @@ module.exports = {
       });
 
       api.setMessageReaction("✅", event.messageID, (err) => {}, true);
-      return api.editMessage(`‎🎀\n > ${name}\n\n` + formatText(`• Correct Answer Baby!`) + `\n` + formatText(`• Reward: ${rewardCoins} coins`) + `\n` + formatText(`• Total Wins: ${stats.won} Baby`), Reply.messageID);
+      return api.editMessage(`‎🎀\n > ${name}\n\n` + formatText(`• إجابة صحيحة!`) + `\n` + formatText(`• الجائزة: ${rewardCoins} عملة`) + `\n` + formatText(`• مجموع الفوز: ${stats.won}`), Reply.messageID);
     } else {
       await usersData.set(senderID, { data: { ...userData.data, aniqzStats: stats } });
       api.setMessageReaction("❌", event.messageID, (err) => {}, true);
-      return api.editMessage(`‎🎀\n > ${name}\n\n` + formatText(`• Wrong Answer Baby!`) + `\n` + formatText(`• Correct: ${session.answer.toUpperCase()}`) + `\n` + formatText(`• Total Wins: ${stats.won} Baby`), Reply.messageID);
+      return api.editMessage(`‎🎀\n > ${name}\n\n` + formatText(`• إجابة خاطئة!`) + `\n` + formatText(`• الصحيح: ${session.answer.toUpperCase()}`) + `\n` + formatText(`• مجموع الفوز: ${stats.won}`), Reply.messageID);
     }
   }
 };

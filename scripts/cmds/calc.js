@@ -22,7 +22,7 @@ module.exports = {
  onStart: async function ({ message, args }) {
  const expression = args.join(" ");
  if (!expression)
- return message.reply("❌ Please provide a math expression.\n📌 Example: `+calc sin(30 deg) + sqrt(16)`");
+ return message.reply("❌ اكتب عملية حسابية.\n📌 مثال: !احسب sin(30 deg) + sqrt(16)");
 
  try {
  const steps = [];
@@ -30,21 +30,21 @@ module.exports = {
  const simplified = math.simplify(expression, scope);
  const finalResult = simplified.evaluate(scope);
 
- steps.push("📐 𝗠𝗔𝗧𝗛 𝗖𝗔𝗟𝗖𝗨𝗟𝗔𝗧𝗢𝗥");
+ steps.push("📐 الآلة الحاسبة");
  steps.push("━━━━━━━━━━━━━━━━━━━━");
- steps.push(`📥 Expression:\n➤ ${expression}`);
+ steps.push(`📥 العملية:\n➤ ${expression}`);
 
  if (simplified.toString() !== expression) {
- steps.push(`🧮 Simplified:\n➤ ${simplified.toString()}`);
+ steps.push(`🧮 المبسطة:\n➤ ${simplified.toString()}`);
  }
 
- steps.push(`✅ Result:\n➤ ${finalResult}`);
+ steps.push(`✅ النتيجة:\n➤ ${finalResult}`);
  steps.push("━━━━━━━━━━━━━━━━━━━━");
- steps.push("🤖 Powered by ORVEN 🎀");
+ steps.push("🤖 بواسطة ORVEN 🎀");
 
  message.reply(steps.join("\n\n"));
  } catch (err) {
- message.reply("❌ Invalid expression. Please check your syntax or use supported math functions.");
+ message.reply("❌ عملية غير صالحة، راجع الصيغة.");
  }
  }
 };

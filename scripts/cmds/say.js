@@ -25,7 +25,7 @@ module.exports = {
 
       if (balance < COST) {
         return api.sendMessage(
-          `🌸 Senpai… you need **${COST} coins** to use this!\n💰 Your balance: ${balance} coins`,
+          `🌸 سينباي… تحتاج **${COST} عملة** لاستخدام هذا!\n💰 رصيدك: ${balance} عملة`,
           event.threadID, event.messageID
         );
       }
@@ -40,7 +40,7 @@ module.exports = {
         text = event.messageReply.body;
       }
       if (!text) {
-        return message.reply("⚠️ দয়া করে কিছু লিখুন বা একটি মেসেজে রিপ্লাই দিন!");
+        return message.reply("⚠️ اكتب شيئًا أو رد على رسالة!");
       }
 
       // API call
@@ -53,21 +53,21 @@ module.exports = {
 
       // Anime-style reply messages
       const animeReplies = [
-        `Senpai~ ${text} uwu~ ✨`,
-        `Baka! Look, Senpai says: "${text}" 😳`,
-        `Nyaa~ Senpai whispers: "${text}" 💫`,
-        `Sugoi~ ${text} 💖 just for you!`,
+        `سينباي~ ${text} أووو~ ✨`,
+        `باكا! السينباي يقول: "${text}" 😳`,
+        `نياا~ السينباي يهمس: "${text}" 💫`,
+        `سوغوي~ ${text} 💖 لك وحدك!`,
       ];
       const chosenReply = animeReplies[Math.floor(Math.random() * animeReplies.length)];
 
       message.reply({
-        body: `${chosenReply}\n💸 Coins spent: ${COST}\n💳 Remaining balance: ${remaining} coins`,
+        body: `${chosenReply}\n💸 المصروف: ${COST}\n💳 الرصيد المتبقي: ${remaining} عملة`,
         attachment: response.data
       });
 
     } catch (e) {
       console.error("TTS Error:", e.response?.data || e.message);
-      message.reply("🥹 Uwuuu~ TTS generation failed!");
+      message.reply("🥹 أووو~ فشل تحويل النص إلى صوت!");
     }
   }
 };

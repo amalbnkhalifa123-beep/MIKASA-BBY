@@ -20,10 +20,10 @@ module.exports = {
       antiout = true;
     }
     if (!["on", "off"].includes(args[0])) {
-      return message.reply("Please use 'on' or 'off' as an argument");
+      return message.reply("استخدم \"تشغيل\" أو \"إيقاف\"");
     }
     await threadsData.set(event.threadID, args[0] === "on", "settings.antiout");
-    return message.reply(`Antiout has been ${args[0] === "on" ? "enabled" : "disabled"}.`);
+    return message.reply(`تم ${args[0] === "on" ? "تشغيل" : "إيقاف"} منع الخروج.`);
   },
   onEvent: async function({ api, event, threadsData }) {
     const antiout = await threadsData.get(event.threadID, "settings.antiout");

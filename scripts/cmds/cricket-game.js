@@ -31,7 +31,7 @@ module.exports = {
     const REWARD = 1000;
 
     if (event.senderID !== author) {
-      return api.sendMessage(fancy("• This is not your game, Baby! >🐸"), event.threadID, event.messageID);
+      return api.sendMessage(fancy("• هذه ليست لعبتك! >🐸"), event.threadID, event.messageID);
     }
 
     const reply = event.body.trim().toLowerCase();
@@ -52,19 +52,19 @@ module.exports = {
 
       return api.sendMessage(
         `‎🎀\n > ${senderName}\n\n` +
-        `• ` + fancy(`Correct Answer Baby!`) + `\n` +
-        `• ` + fancy(`Reward: +${REWARD} Coins`) + `\n` +
-        `• ` + fancy(`Wins: ${userData.data.cricketStats.won}`) + `\n` +
-        `• ` + fancy(`Balance: ${newBalance.toLocaleString()} Baby`),
+        `• ` + fancy(`إجابة صحيحة!`) + `\n` +
+        `• ` + fancy(`الجائزة: +${REWARD} عملة`) + `\n` +
+        `• ` + fancy(`الفوز: ${userData.data.cricketStats.won}`) + `\n` +
+        `• ` + fancy(`الرصيد: ${newBalance.toLocaleString()}`),
         event.threadID, event.messageID
       );
     } else {
       await usersData.set(event.senderID, { ...userData });
       return api.sendMessage(
         `‎🎀\n > ${senderName}\n\n` +
-        `• ` + fancy(`Wrong Answer Baby!`) + `\n` +
-        `• ` + fancy(`Answer: ${cricketNames[0]}`) + `\n` +
-        `• ` + fancy(`Total Wins: ${userData.data.cricketStats.won}`),
+        `• ` + fancy(`إجابة خاطئة!`) + `\n` +
+        `• ` + fancy(`الإجابة: ${cricketNames[0]}`) + `\n` +
+        `• ` + fancy(`مجموع الفوز: ${userData.data.cricketStats.won}`),
         event.threadID, event.messageID
       );
     }
@@ -80,13 +80,13 @@ module.exports = {
         .filter(u => u.data && u.data.cricketStats && u.data.cricketStats.played > 0)
         .sort((a, b) => (b.data.cricketStats.won || 0) - (a.data.cricketStats.won || 0));
 
-      if (rankList.length === 0) return api.sendMessage(fancy("• No one has played yet, Baby!"), threadID, messageID);
+      if (rankList.length === 0) return api.sendMessage(fancy("• لم يلعب أحد بعد!"), threadID, messageID);
 
       let rankMsg = `‎🎀 ${fancy("𝐀𝐋𝐋 𝐏𝐋𝐀𝐘𝐄𝐑 𝐑𝐀𝐍𝐊𝐈𝐍𝐆")} 🎀\n\n`;
       rankList.slice(0, 15).forEach((u, i) => {
         rankMsg += `${i + 1}. ${fancy(u.name)} — ${fancy(u.data.cricketStats.won)} ${fancy("𝐖𝐢𝐧𝐬")}\n`;
       });
-      rankMsg += `\n• ` + fancy(`Total Players: ${rankList.length} Baby`);
+      rankMsg += `\n• ` + fancy(`عدد اللاعبين: ${rankList.length}`);
       return api.sendMessage(rankMsg, threadID, messageID);
     }
 
@@ -105,7 +105,7 @@ module.exports = {
 
       api.sendMessage(
         {
-          body: `‎🎀\n > ${senderName}\n\n` + fancy(`• A famous cricketer has appeared! Guess their name to win 1000 coins, Baby!`),
+          body: `‎🎀\n > ${senderName}\n\n` + fancy(`• ظهر لاعب كريكت مشهور! خمن اسمه (بالإنجليزية) لتربح 1000 عملة!`),
           attachment: imageStream.data
         },
         threadID,
@@ -124,7 +124,7 @@ module.exports = {
         messageID
       );
     } catch (error) {
-      api.sendMessage(fancy("• API error, try again later Baby!"), threadID, messageID);
+      api.sendMessage(fancy("• خطأ في الخدمة، حاول لاحقًا!"), threadID, messageID);
     }
   }
 };

@@ -35,7 +35,7 @@ module.exports = {
     // ---- Check balance ----
     let user = await usersData.get(senderID);
     let balance = user.money || 0;
-    if (balance < COST) return message.reply(`❌ Senpai, you need **${COST} coins** to generate a Pikachu image! 💸\nYour balance: ${balance}`);
+    if (balance < COST) return message.reply(`❌ سينباي، تحتاج **${COST} عملة** لإنشاء صورة بيكاتشو! 💸\nرصيدك: ${balance}`);
 
     // ---- Deduct coins ----
     await usersData.set(senderID, { ...user, money: balance - COST });
@@ -54,7 +54,7 @@ module.exports = {
       fs.writeFileSync(filePath, res.data);
 
       message.reply({
-        body: `⚡ Nyaa~ Here's your Pikachu image!\n💸 Coins deducted: ${COST}\n💳 Remaining: ${remaining}`,
+        body: `⚡ نياا~ تفضل صورة بيكاتشو!\n💸 المخصوم: ${COST}\n💳 المتبقي: ${remaining}`,
         attachment: fs.createReadStream(filePath)
       }, () => fs.unlinkSync(filePath));
     } catch (err) {

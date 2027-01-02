@@ -27,7 +27,7 @@ module.exports = {
 
     // Check balance
     if (userData.money < 500) {
-      return message.reply(`❌ | Senpai, you need at least 500 coins to generate images baka!\n💰 Your balance: ${userData.money || 0} nya~`);
+      return message.reply(`❌ | سينباي، تحتاج 500 عملة على الأقل لتوليد الصور يا باكا!\n💰 رصيدك: ${userData.money || 0}`);
     }
 
     // Deduct balance
@@ -35,12 +35,12 @@ module.exports = {
     await usersData.set(uid, userData);
 
     const prompt = args.join(" ");
-    if (!prompt) return message.reply("❌ | Onii-chan! You forgot to give a prompt baka~ 💦");
+    if (!prompt) return message.reply("❌ | نسيت كتابة الوصف يا باكا~ 💦");
 
     const cacheDir = path.join(__dirname, "cache");
     if (!fs.existsSync(cacheDir)) fs.mkdirSync(cacheDir);
 
-    message.reply(`⌛ | Generating kawaii images senpai... nya~ 💖\n💸 500 coins deducted. Remaining balance: ${userData.money} 🐰`);
+    message.reply(`⌛ | جارٍ توليد صور لطيفة... نيا~ 💖\n💸 خُصم 500 عملة. المتبقي: ${userData.money} 🐰`);
 
     try {
       const styles = ["ultra detailed", "anime style", "kawaii art", "digital painting"];
@@ -60,13 +60,13 @@ module.exports = {
 
       const attachments = imagePaths.map(p => fs.createReadStream(p));
       message.reply({
-        body: `✅ | Senpai, here are 4 kawaii images generated from: "${prompt}" baka~ 💕`,
+        body: `✅ | هذه 4 صور لطيفة من: "${prompt}" 💕`,
         attachment: attachments
       }, () => imagePaths.forEach(p => fs.unlinkSync(p)));
 
     } catch (err) {
       console.error(err);
-      message.reply("❌ | Nyaa~ Couldn't generate images senpai. Try again later baka 💦");
+      message.reply("❌ | نياا~ تعذر توليد الصور، حاول لاحقًا 💦");
     }
   }
 };

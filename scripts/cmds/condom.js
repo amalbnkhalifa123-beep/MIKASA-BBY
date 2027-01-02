@@ -34,7 +34,7 @@ module.exports = {
 
       // UPDATED BROKE CHECK Baby
       if (balance < COST) {
-        return message.reply(`‎🎀\n > ${senderName}\n\n` + formatText(`• Baby, You need ${COST} coins to use this command! Use daily /quiz and other games to earn more and come back, Baby!`));
+        return message.reply(`‎🎀\n > ${senderName}\n\n` + formatText(`• تحتاج ${COST} عملة لاستخدام هذا الأمر! العب المسابقات لتكسب المزيد!`));
       }
 
       // Determine target Baby
@@ -47,7 +47,7 @@ module.exports = {
         // AUTO RANDOM if blank Baby
         const threadInfo = await api.getThreadInfo(event.threadID);
         const participants = threadInfo.participantIDs.filter(id => id != senderID && id != api.getCurrentUserID());
-        if (participants.length === 0) return message.reply(formatText("• No one else is here for the prank, Baby!"));
+        if (participants.length === 0) return message.reply(formatText("• لا يوجد أحد للمقلب!"));
         uid = participants[Math.floor(Math.random() * participants.length)];
       }
 
@@ -73,9 +73,9 @@ module.exports = {
       api.setMessageReaction("✅", event.messageID, (err) => {}, true);
 
       const styledMsg = `‎🎀\n > ${senderName}\n\n` +
-        `• ` + formatText(`Baby, Look at this condom fail: @${targetName}!`) + `\n` +
-        `• ` + formatText(`Deducted: ${COST}`) + `\n` +
-        `• ` + formatText(`Balance: ${remaining} Baby`);
+        `• ` + formatText(`شوفوا الفشل: @${targetName}!`) + `\n` +
+        `• ` + formatText(`المخصوم: ${COST}`) + `\n` +
+        `• ` + formatText(`الرصيد: ${remaining}`);
 
       await message.reply({
         body: styledMsg,
@@ -88,7 +88,7 @@ module.exports = {
     } catch (err) {
       api.setMessageReaction("❌", event.messageID, (err) => {}, true);
       console.error(err);
-      message.reply(formatText("• Failed to create the meme, Baby!"));
+      message.reply(formatText("• تعذر إنشاء الميم!"));
     }
   }
 };

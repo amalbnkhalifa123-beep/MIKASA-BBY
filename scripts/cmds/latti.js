@@ -27,7 +27,7 @@ module.exports = {
       } else if (event.messageReply) {
         targetID = event.messageReply.senderID;
       } else {
-        return api.sendMessage("- Please mention or reply whom should i kick..!", event.threadID, event.messageID);
+        return api.sendMessage("- منشن أو رد على من تريد أن أركله..!", event.threadID, event.messageID);
       }
 
       const senderID = event.senderID;
@@ -77,14 +77,14 @@ module.exports = {
       fs.writeFileSync(outPath, canvas.toBuffer());
 
       api.sendMessage(
-        { body: "- Bombolaaa shuuuuuu🦵⚽", attachment: fs.createReadStream(outPath) },
+        { body: "- بومبااا شووووو🦵⚽", attachment: fs.createReadStream(outPath) },
         event.threadID,
         () => fs.unlinkSync(outPath),
         event.messageID
       );
     } catch (e) {
       console.error(e);
-      return api.sendMessage("❌ Error generating image.", event.threadID, event.messageID);
+      return api.sendMessage("❌ خطأ في إنشاء الصورة.", event.threadID, event.messageID);
     }
   }
 };

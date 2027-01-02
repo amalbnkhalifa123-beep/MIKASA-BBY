@@ -22,7 +22,7 @@ module.exports = {
     // 1️⃣ Money check
     const userData = await usersData.get(senderID) || {};
     const money = userData.money || 0;
-    if (money < COST) return message.reply(`💸 Baka! You need ${COST} coins to get a neko 😅\nYour balance: ${money}`);
+    if (money < COST) return message.reply(`💸 باكا! تحتاج ${COST} عملة للحصول على صورة نيكو 😅\nرصيدك: ${money}`);
 
     // Deduct coins
     await usersData.set(senderID, { ...userData, money: money - COST });
@@ -31,7 +31,7 @@ module.exports = {
     try {
       // 2️⃣ Fetch neko image
       const res = await axios.get("https://api.waifu.pics/sfw/neko");
-      if (!res.data || !res.data.url) throw new Error("Failed to fetch neko image");
+      if (!res.data || !res.data.url) throw new Error("تعذر جلب صورة النيكو");
 
       const imgUrl = res.data.url;
 
@@ -44,23 +44,23 @@ module.exports = {
 
       // 4️⃣ Anime-style text lines
       const animeLines = [
-        `Nyaa~ Senpai, a cute neko appeared! 😸`,
-        `Baka! ${money} coins spent for this neko 💥`,
-        `Ara ara~ Enjoy your neko, senpai! 🐱`,
-        `Senpai noticed your neko request 💫`,
-        `Nya~ Look at this neko, baka! 💌`
+        `نياا~ ظهر نيكو لطيف! 😸`,
+        `باكا! صرفت ${money} عملة على هذا النيكو 💥`,
+        `آرا آرا~ استمتع بالنيكو! 🐱`,
+        `السينباي لاحظ طلبك 💫`,
+        `نيا~ انظر إلى هذا النيكو! 💌`
       ];
       const finalLine = animeLines[Math.floor(Math.random() * animeLines.length)];
 
       // 5️⃣ Send message
       await message.reply({
-        body: `${finalLine}\n💳 Coins deducted: ${COST}\n💰 Remaining: ${remaining}`,
+        body: `${finalLine}\n💳 المخصوم: ${COST}\n💰 المتبقي: ${remaining}`,
         attachment: fs.createReadStream(filePath)
       }, () => fs.unlinkSync(filePath));
 
     } catch (err) {
       console.error("NEKO CMD ERROR:", err.stack || err.message);
-      message.reply("Oops! Something went wrong fetching the neko 😅");
+      message.reply("عفوًا! خطأ في جلب النيكو 😅");
     }
   }
 };

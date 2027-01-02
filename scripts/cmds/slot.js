@@ -80,13 +80,13 @@ module.exports = {
     // 🔄 Admin Refresh Logic Baby
     if (args[0] === "refresh" && role >= 2) {
       let targetID = messageReply ? messageReply.senderID : (Object.keys(mentions).length > 0 ? Object.keys(mentions)[0] : args[1]);
-      if (!targetID) return api.sendMessage(fancy("❌ Usage: slot refresh @tag or UID Baby"), threadID, messageID);
+      if (!targetID) return api.sendMessage(fancy("❌ الاستخدام: ماكينة_الحظ refresh @منشن أو المعرف"), threadID, messageID);
       
       let tData = await usersData.get(targetID);
       if (!tData.data) tData.data = {};
       tData.data.slotLimit = { lastReset: now, count: 0 };
       await usersData.set(targetID, { data: tData.data });
-      return api.sendMessage(fancy("✅ SLOT LIMIT REFRESHED BABY! 🎀"), threadID, messageID);
+      return api.sendMessage(fancy("✅ تم تجديد حد السلوت! 🎀"), threadID, messageID);
     }
 
     // 🕐 12 Hours Reset System Baby
@@ -110,15 +110,15 @@ module.exports = {
       const minutesLeft = Math.floor((timeLeft % (60 * 60 * 1000)) / (60 * 1000));
       
       return api.sendMessage(
-        fancy(`⚠️ You have reached your limit of 20 spins!\n⏰ Reset in: ${hoursLeft}h ${minutesLeft}m`),
+        fancy(`⚠️ وصلت حدك: 20 لفة!\n⏰ يتجدد بعد: ${hoursLeft} ساعة ${minutesLeft} دقيقة`),
         threadID,
         messageID
       );
     }
 
     const betAmount = parseAmount(args[0]);
-    if (isNaN(betAmount) || betAmount <= 0) return api.sendMessage(fancy("⚠️ ENTER A VALID BET AMOUNT BABY."), threadID, messageID);
-    if (betAmount > user.money) return api.sendMessage(fancy("💰 NOT ENOUGH BALANCE BABY."), threadID, messageID);
+    if (isNaN(betAmount) || betAmount <= 0) return api.sendMessage(fancy("⚠️ أدخل مبلغ رهان صحيحًا."), threadID, messageID);
+    if (betAmount > user.money) return api.sendMessage(fancy("💰 رصيدك لا يكفي."), threadID, messageID);
 
     const slots = ["❤️","💛","💚","💙","💎","👑","🪙"];
     const winChance = Math.random();
@@ -190,10 +190,10 @@ module.exports = {
     await usersData.set(senderID, { money: newBalance, data: user.data });
 
     let winStatus = winnings > 0 ? fancy("Won") : fancy("Lost");
-    if (s1 === "🪙" && s2 === "🪙" && s3 === "🪙") winStatus = fancy("🔥 MEGA JACKPOT 🔥");
-    else if (s1 === "👑" && s2 === "👑" && s3 === "👑") winStatus = fancy("👑 ROYAL WIN 👑");
+    if (s1 === "🪙" && s2 === "🪙" && s3 === "🪙") winStatus = fancy("🔥 الجائزة الكبرى 🔥");
+    else if (s1 === "👑" && s2 === "👑" && s3 === "👑") winStatus = fancy("👑 فوز ملكي 👑");
 
-    const resultMsg = `🎀\n > ${fancy(user.name)}\n\n• ${fancy("Baby, You")} ${winStatus} ${formatMoney(Math.abs(winnings))}!\n• ${fancy("Game Results:")} [ ${s1} | ${s2} | ${s3} ]\n• ${fancy("Balance:")} ${formatMoney(newBalance)}\n• ${fancy("Daily Use:")} ${fancy(user.data.slotLimit.count)}/𝟐𝟎 𝐁𝐚𝐛𝐲`;
+    const resultMsg = `🎀\n > ${fancy(user.name)}\n\n• أنت ${winStatus} ${formatMoney(Math.abs(winnings))}!\n• النتيجة: [ ${s1} | ${s2} | ${s3} ]\n• الرصيد: ${formatMoney(newBalance)}\n• الاستخدام اليومي: ${fancy(user.data.slotLimit.count)}/20`;
 
     return api.sendMessage(
       { body: resultMsg, mentions: [{ tag: user.name, id: senderID }] },

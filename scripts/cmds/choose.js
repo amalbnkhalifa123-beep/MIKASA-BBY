@@ -16,7 +16,7 @@ module.exports = {
 
   onStart: function ({ args, api, event }) {
     if (args.length < 1) {
-      api.sendMessage("Usage: !choose option1, option2, option3", event.threadID);
+      api.sendMessage("الاستخدام: !اختر خيار1, خيار2, خيار3", event.threadID);
       return;
     }
     const options = args.join(" ").includes("|") ? args.join(" ").split("|") : args.join(" ").split(",");
@@ -25,7 +25,7 @@ module.exports = {
     const randomIndex = Math.floor(Math.random() * fancyOptions.length);
     const chosenOption = fancyOptions[randomIndex];
 
-    api.sendMessage(`${chosenOption} is the best choice!`, event.threadID, event.messageID);
+    api.sendMessage(`${chosenOption} هو أفضل اختيار!`, event.threadID, event.messageID);
   },
 };
 

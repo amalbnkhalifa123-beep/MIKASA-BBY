@@ -28,7 +28,7 @@ module.exports = {
 
     if (userData.money < cost) {
       return api.sendMessage(
-        `⚠️ Baka! You need ${cost} coins to use this command~ 💸\n💰 Your balance: ${userData.money}`,
+        `⚠️ تحتاج ${cost} عملة لاستخدام هذا الأمر~ 💸\n💰 رصيدك: ${userData.money}`,
         event.threadID
       );
     }
@@ -55,13 +55,13 @@ module.exports = {
       await usersData.set(userId, userData);
 
       api.sendMessage(
-        { body: `💰 -${cost} coins (Remaining: ${userData.money})`, attachment: createReadStream(path) },
+        { body: `💰 -${cost} عملة (المتبقي: ${userData.money})`, attachment: createReadStream(path) },
         event.threadID,
         () => unlinkSync(path)
       );
     } catch (error) {
       console.error("Error occurred during TTS:", error);
-      api.sendMessage("❌ Something went wrong while converting text to speech.", event.threadID);
+      api.sendMessage("❌ حدث خطأ أثناء تحويل النص إلى صوت.", event.threadID);
     }
   },
 };

@@ -42,12 +42,12 @@ module.exports = {
     if (candidates.length === 0) {
       candidates = all.filter(u => u.id !== id1 && u.id !== botID);
       if (candidates.length === 0)
-        return api.sendMessage("𝑺𝒐𝒓𝒓𝒚 𝑩𝒂𝒃𝒚 🧸 𝒏𝒐 𝒔𝒖𝒊𝒕𝒂𝒃𝒍𝒆 𝒑𝒆𝒓𝒔𝒐𝒏 𝒘𝒂𝒔 𝒇𝒐𝒖𝒏𝒅 𝒇𝒐𝒓 𝒑𝒂𝒊𝒓𝒊𝒏𝒈 🍬", event.threadID, event.messageID);
+        return api.sendMessage("آسف يا حلو 🧸 لم أجد شخصًا مناسبًا 🍬", event.threadID, event.messageID);
     }
 
     const id2 = candidates[Math.floor(Math.random() * candidates.length)].id;
-    const name1 = all.find(u => u.id === id1)?.name || "Unknown User";
-    const name2 = all.find(u => u.id === id2)?.name || "Unknown User";
+    const name1 = all.find(u => u.id === id1)?.name || "مستخدم مجهول";
+    const name2 = all.find(u => u.id === id2)?.name || "مستخدم مجهول";
 
     const bgUrl = "https://i.postimg.cc/cLzjPg8W/fdb70a57a84df74c5118d1ab5541d745.jpg";
 
@@ -97,7 +97,7 @@ module.exports = {
       const rate = Math.floor(Math.random() * 100);
       ctx.font = "bold 32px Arial";
       ctx.fillStyle = "#ff7bbd";
-      ctx.fillText(`Love Match: ${rate}%`, canvas.width / 2, 430);
+      ctx.fillText(`توافق الحب: ${rate}%`, canvas.width / 2, 430);
 
       const finalBuffer = canvas.toBuffer();
       fs.writeFileSync(pathImg, finalBuffer);
@@ -106,7 +106,7 @@ module.exports = {
 
       return api.sendMessage(
         {
-          body: `𝑳𝒐𝒗𝒆 𝑷𝒂𝒊𝒓 𝑨𝒍𝒆𝒓𝒕 🎀\n\n𝑪𝒐𝒏𝒈𝒓𝒂𝒕𝒔 ✨ ${name1} 𝒂𝒏𝒅 ${name2} 🍭\n𝑳𝒐𝒗𝒆 𝒇𝒊𝒏𝒅𝒔 𝒊𝒕𝒔 𝒘𝒂𝒚 🧸 𝒂𝒏𝒅 𝒊𝒕 𝒋𝒖𝒔𝒕 𝒅𝒊𝒅 𝑩𝒂𝒃𝒚 🍼\n𝑶𝒖𝒓 𝒔𝒚𝒔𝒕𝒆𝒎 𝒔𝒂𝒚𝒔 𝒚𝒐𝒖 𝒂𝒓𝒆 ${rate}% 𝒎𝒂𝒅𝒆 𝒇𝒐𝒓 𝒆𝒂𝒄𝒉 𝒐𝒕𝒉𝒆𝒓 🧁`,
+          body: `ثنائي الحب 🎀\n\nمبروك ✨ ${name1} و ${name2} 🍭\nالحب يجد طريقه 🧸 وقد وجده الآن 🍼\nنظامنا يقول إنكما مناسبان لبعض بنسبة ${rate}% 🧁`,
           mentions: [{ tag: name2, id: id2 }],
           attachment: fs.createReadStream(pathImg)
         },
@@ -116,7 +116,7 @@ module.exports = {
       );
     } catch (err) {
       console.error(err);
-      return api.sendMessage("𝑨𝒏 𝒆𝒓𝒓𝒐𝒓 𝒐𝒄𝒄𝒖𝒓𝒓𝒆𝒅 𝒘𝒉𝒊𝒍𝒆 𝒎𝒂𝒌𝒊𝒏𝒈 𝒕𝒉𝒊𝒔 𝒄𝒖𝒕𝒆 𝒑𝒂𝒊𝒓 𝑩𝒂𝒃𝒚 🍭", event.threadID);
+      return api.sendMessage("حدث خطأ أثناء صنع هذا الثنائي اللطيف 🍭", event.threadID);
     }
   }
 };

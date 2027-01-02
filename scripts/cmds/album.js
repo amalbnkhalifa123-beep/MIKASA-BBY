@@ -132,7 +132,7 @@ module.exports = {
         const data = res.data.data;
         const videoCount = data.match(/\d+/g).reduce((acc, num) => acc + parseInt(num), 0);
         api.sendMessage(
-          `𝘁𝗼𝘁𝗮𝗹 𝘃𝗶𝗱𝗲𝗼 𝗰𝗼𝘂𝗻𝘁: ${videoCount}`,
+          `عدد الفيديوهات: ${videoCount}`,
           event.threadID,
           event.messageID,
         );
@@ -146,7 +146,7 @@ module.exports = {
         const data = lRes.data.data;
         const videoCount = data.match(/\d+/g).reduce((acc, num) => acc + parseInt(num), 0);
         api.sendMessage(
-          `🖤 𝗧𝗼𝘁𝗮𝗹 𝘃𝗶𝗱𝗲𝗼 𝗮𝘃𝗮𝗶𝗹𝗮𝗯𝗹𝗲 𝗶𝗻 𝗮𝗹𝗯𝘂𝗺 🩵\n\n${data}\n\n𝘁𝗼𝘁𝗮𝗹 𝘃𝗶𝗱𝗲𝗼 𝗰𝗼𝘂𝗻𝘁: ${videoCount}`,
+          `🖤 الفيديوهات المتوفرة في الألبوم 🩵\n\n${data}\n\nعدد الفيديوهات: ${videoCount}`,
           event.threadID,
           event.messageID,
         );
@@ -242,7 +242,7 @@ module.exports = {
         query2 = query;
       } else {
         api.sendMessage(
-          "Invalid file format.",
+          "صيغة ملف غير صالحة.",
           event.threadID,
           event.messageID,
         );
@@ -254,14 +254,14 @@ module.exports = {
       const data = svRes.data;
       //   console.log(data);
       api.sendMessage(
-        `✅ | ${data.data}\n\n🔰 | ${data.data2}\n🔥 | URL: ${imgurLink}`,
+        `✅ | ${data.data}\n\n🔰 | ${data.data2}\n🔥 | الرابط: ${imgurLink}`,
         event.threadID,
         event.messageID,
       );
     } catch (error) {
       console.error("Error:", error);
       api.sendMessage(
-        `Failed to convert image.\n${error}`,
+        `تعذر تحويل الصورة.\n${error}`,
         event.threadID,
         event.messageID,
       );
@@ -274,7 +274,7 @@ module.exports = {
       const reply = parseInt(event.body);
       if (isNaN(reply)) {
         return api.sendMessage(
-          "🔰 | Please reply with either 1 - 14",
+          "🔰 | رد برقم من 1 إلى 14",
           event.threadID,
           event.messageID,
         );
@@ -283,61 +283,61 @@ module.exports = {
       let cp;
       if (reply === 1) {
         query = "funny";
-        cp = "𝗡𝗮𝘄 𝗕𝗮𝗯𝘆 𝗙𝘂𝗻𝗻𝘆 𝘃𝗶𝗱𝗲𝗼 <🤣";
+        cp = "تفضل فيديو مضحك <🤣";
       } else if (reply === 2) {
         query = "islamic";
-        cp = "𝗡𝗮𝘄 𝗕𝗮𝗯𝘆 𝗜𝘀𝗹𝗮𝗺𝗶𝗰 𝘃𝗶𝗱𝗲𝗼 <😇";
+        cp = "تفضل فيديو إسلامي <😇";
       } else if (reply === 3) {
         query = "sad";
-        cp = "𝗡𝗮𝘄 𝗕𝗮𝗯𝘆 𝗦𝗮𝗱 𝘃𝗶𝗱𝗲𝗼 <🥺";
+        cp = "تفضل فيديو حزين <🥺";
       } else if (reply === 4) {
         query = "anime";
-        cp = "𝗡𝗮𝘄 𝗕𝗮𝗯𝘆 𝗮𝗻𝗶𝗺 𝘃𝗶𝗱𝗲𝗼 <😘";
+        cp = "تفضل فيديو أنمي <😘";
       } else if (reply === 5) {
         query = "video";
-        cp = "𝗡𝗮𝘄 𝗕𝗮𝗯𝘆 𝗖𝗮𝗿𝘁𝗼𝗼𝗻 𝘃𝗶𝗱𝗲𝗼 <😇";
+        cp = "تفضل فيديو كرتون <😇";
       } else if (reply === 6) {
         query = "lofi";
-        cp = "𝗡𝗮𝘄 𝗕𝗮𝗯𝘆 𝗟𝗼𝗳𝗶 𝘃𝗶𝗱𝗲𝗼 <😇";
+        cp = "تفضل فيديو لوفي <😇";
       } else if (reply === 7 && event.senderID === admin) {
         query = "horny";
         cp = "𝗡𝗮𝘄 𝗕𝗮𝗯𝘆 𝗛𝗼𝗿𝗻𝘆 𝘃𝗶𝗱𝗲𝗼 <🥵";
       } else if (reply === 8) {
         query = "love";
-        cp = "𝗡𝗮𝘄 𝗕𝗮𝗯𝘆 𝗟𝗼𝘃𝗲 𝘃𝗶𝗱𝗲𝗼 <😍";
+        cp = "تفضل فيديو حب <😍";
       } else if (reply === 9) {
         query = "baby";
-        cp = "𝗡𝗮𝘄 𝗕𝗮𝗯𝘆 𝗖𝘂𝘁𝗲 𝗕𝗮𝗯𝘆 𝘃𝗶𝗱𝗲𝗼 <🧑‍🍼";
+        cp = "تفضل فيديو طفل لطيف <🧑‍🍼";
       } else if (reply === 10) {
         query = "photo";
-        cp = "𝗡𝗮𝘄 𝗕𝗮𝗯𝘆 𝗥𝗮𝗻𝗱𝗼𝗺 𝗣𝗵𝗼𝘁𝗼 <😙";
+        cp = "تفضل صورة عشوائية <😙";
       } else if (reply === 11) {
         query = "aesthetic";
-        cp = "𝗡𝗮𝘄 𝗕𝗮𝗯𝘆 𝗔𝗲𝘀𝘁𝗵𝗲𝘁𝗶𝗰 𝗩𝗶𝗱𝗲𝗼 <😙";
+        cp = "تفضل فيديو جمالي <😙";
       } else if (reply === 12) {
         query = "sigma";
-        cp = "𝗡𝗮𝘄 𝗕𝗮𝗯𝘆 𝗦𝗶𝗴𝗺𝗮 𝘃𝗶𝗱𝗲𝗼 <🐤";
+        cp = "تفضل فيديو سيجما <🐤";
       } else if (reply === 13) {
         query = "lyrics";
-        cp = "𝗡𝗮𝘄 𝗕𝗮𝗯𝘆 𝗟𝘆𝗿𝗶𝗰𝘀 𝘃𝗶𝗱𝗲𝗼 <🥰";
+        cp = "تفضل فيديو كلمات <🥰";
       } else if (reply === 14) {
         query = "cat";
-        cp = "𝗡𝗮𝘄 𝗕𝗮𝗯𝘆 𝗖𝗮𝘁 𝗩𝗶𝗱𝗲𝗼 <😙";
+        cp = "تفضل فيديو قطط <😙";
       } else if (reply === 15 && event.senderID === admin) {
         query = "sex";
         cp = "𝗡𝗮𝘄 𝗕𝗮𝗯𝘆 𝗦𝗲𝘅 𝘃𝗶𝗱𝗲𝗼 <😙";
       } else if (reply === 16) {
         query = "ff";
-        cp = "𝗡𝗮𝘄 𝗕𝗮𝗯𝘆 𝗙𝗿𝗲𝗲 𝗙𝗶𝗿𝗲 𝗩𝗶𝗱𝗲𝗼 <😙";
+        cp = "تفضل فيديو فري فاير <😙";
       } else if (reply === 17) {
         query = "football";
-        cp = "𝗡𝗮𝘄 𝗕𝗮𝗯𝘆 𝗙𝗼𝗼𝘁𝗯𝗮𝗹𝗹 𝘃𝗶𝗱𝗲𝗼<😙";
+        cp = "تفضل فيديو كرة قدم<😙";
       } else if (reply === 18) {
         query = "girl";
-        cp = "𝗡𝗮𝘄 𝗕𝗮𝗯𝘆 𝗚𝗶𝗿𝗹 𝘃𝗶𝗱𝗲𝗼<😙";
+        cp = "تفضل فيديو بنات<😙";
       } else if (reply === 19) {
         query = "friend";
-        cp = "𝗡𝗮𝘄 𝗕𝗮𝗯𝘆 𝗙𝗿𝗶𝗲𝗻𝗱𝘀 𝘃𝗶𝗱𝗲𝗼<😙";
+        cp = "تفضل فيديو أصدقاء<😙";
       }
       try {
         const res = await axios.get(
@@ -350,7 +350,7 @@ module.exports = {
         fs.writeFileSync(filename, Buffer.from(imgRes.data, "binary"));
         api.sendMessage(
           {
-            body: `${cp}\n\n𝗗𝗼𝘄𝗻𝗹𝗼𝗮𝗱 𝗨𝗿𝗹: ${imgUrl}`,
+            body: `${cp}\n\nرابط التحميل: ${imgUrl}`,
             attachment: fs.createReadStream(filename),
           },
           event.threadID,
@@ -359,7 +359,7 @@ module.exports = {
         );
       } catch (error) {
         api.sendMessage(
-          "An error occurred while fetching the media.",
+          "حدث خطأ أثناء جلب الوسائط.",
           event.threadID,
           event.messageID,
         );

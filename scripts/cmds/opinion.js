@@ -23,7 +23,7 @@ module.exports = {
     // 1️⃣ Check balance
     let data = await usersData.get(senderID);
     let balance = data.money || 0;
-    if (balance < COST) return message.reply(`💸 Nyaa~ @${(await getName(senderID, api, usersData))} you need **${COST} coins**, baka! Your balance: ${balance}`);
+    if (balance < COST) return message.reply(`💸 نياا~ @${(await getName(senderID, api, usersData))} تحتاج **${COST} عملة** يا باكا! رصيدك: ${balance}`);
 
     await usersData.set(senderID, { ...data, money: balance - COST });
     const remaining = balance - COST;
@@ -43,7 +43,7 @@ module.exports = {
       targetID = senderID; // default to self
     }
 
-    if (targetID === senderID) return message.reply("Ara ara~ You can't send an opinion to yourself baka (>///<)");
+    if (targetID === senderID) return message.reply("آرا آرا~ لا يمكنك إرسال رأي لنفسك (>///<)");
 
     const text = encodeURIComponent(args.join(" ").replace(Object.keys(event.mentions || {})[0] || "", ""));
 
@@ -61,7 +61,7 @@ module.exports = {
       });
     } catch (err) {
       console.error(err);
-      return message.reply("❌ | Failed to generate opinion meme.");
+      return message.reply("❌ | تعذر إنشاء الميم.");
     }
 
     const filePath = path.join(__dirname, "cache", `opinion_${targetID}_${Date.now()}.png`);
@@ -69,16 +69,16 @@ module.exports = {
 
     // 5️⃣ Anime style message
     const animeLines = [
-      `Nyaa~ @${senderName}-san shared an opinion to @${targetName}-chan! 💫`,
-      `Baka! @${senderName}-kun gave their thoughts to @${targetName}-san 📝`,
-      `Senpai noticed! @${targetName}-chan got an opinion from @${senderName}-chan 😼`,
-      `Ara ara… @${senderName}-senpai commented on @${targetName}-kun nya~ 💌`
+      `نياا~ @${senderName} شارك رأيه مع @${targetName}! 💫`,
+      `باكا! @${senderName} أعطى رأيه لـ @${targetName} 📝`,
+      `السينباي لاحظ! @${targetName} وصله رأي من @${senderName} 😼`,
+      `آرا آرا… @${senderName} علّق على @${targetName} نيا~ 💌`
     ];
     const line = animeLines[Math.floor(Math.random() * animeLines.length)];
 
     // 6️⃣ Send message
     message.reply({
-      body: `${line}\n\n💸 Deducted: ${COST}\n💳 Remaining: ${remaining}`,
+      body: `${line}\n\n💸 المخصوم: ${COST}\n💳 المتبقي: ${remaining}`,
       mentions: [
         { tag: `@${senderName}`, id: senderID },
         { tag: `@${targetName}`, id: targetID }

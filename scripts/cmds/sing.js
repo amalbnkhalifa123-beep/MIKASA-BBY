@@ -33,10 +33,10 @@ module.exports = {
       let user = await usersData.get(sender);
 
       if ((user.money || 0) < COST) {
-        return api.sendMessage(`‎🎀\n > ${name}\n\n` + formatText(`• Baby, You need ${COST} coin to use this command! Use daily /quiz and Other game and come again!`), event.threadID, event.messageID);
+        return api.sendMessage(`‎🎀\n > ${name}\n\n` + formatText(`• تحتاج ${COST} عملة لاستخدام هذا الأمر! العب /مسابقة وألعابًا أخرى وارجع!`), event.threadID, event.messageID);
       }
 
-      if (!args[0]) return api.sendMessage(formatText("• Type a song name, Baby!"), event.threadID, event.messageID);
+      if (!args[0]) return api.sendMessage(formatText("• اكتب اسم الأغنية!"), event.threadID, event.messageID);
 
       api.setMessageReaction("⏳", event.messageID, (err) => {}, true);
 
@@ -44,13 +44,13 @@ module.exports = {
       
       if (!vID) {
         api.setMessageReaction("❌", event.messageID, (err) => {}, true);
-        return api.sendMessage(formatText("• Not found, Baby!"), event.threadID, event.messageID);
+        return api.sendMessage(formatText("• لم أجدها!"), event.threadID, event.messageID);
       }
 
       await usersData.set(sender, { ...user, money: user.money - COST });
 
       const { data } = await axios.get(`https://youtube-downloader-api-three-orpin.vercel.app/ytb?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${vID}`)}&type=mp3`);
-      if (!data.mp3) throw new Error("No mp3 link from download API");
+      if (!data.mp3) throw new Error("لا يوجد رابط mp3 من الخدمة");
 
       const tmp = path.join(__dirname, `cache`, `${Date.now()}.mp3`);
       if (!fs.existsSync(path.join(__dirname, `cache`))) fs.mkdirSync(path.join(__dirname, `cache`));
@@ -63,10 +63,10 @@ module.exports = {
         
         const time = ((performance.now() - start) / 1000).toFixed(2);
         const msg = `‎🎀\n > ${name}\n\n` +
-          `• ` + formatText(`Baby, Your Song is Ready!`) + `\n` +
-          `• ` + formatText(`Deducted: ${COST}`) + `\n` +
-          `• ` + formatText(`Balance: ${user.money - COST}`) + `\n` +
-          `• ` + formatText(`Time: ${time}s Baby`);
+          `• ` + formatText(`أغنيتك جاهزة!`) + `\n` +
+          `• ` + formatText(`المخصوم: ${COST}`) + `\n` +
+          `• ` + formatText(`الرصيد: ${user.money - COST}`) + `\n` +
+          `• ` + formatText(`الوقت: ${time} ث`);
 
         api.sendMessage({ body: msg, attachment: fs.createReadStream(tmp) }, event.threadID, () => {
           if (fs.existsSync(tmp)) fs.unlinkSync(tmp);
@@ -76,7 +76,7 @@ module.exports = {
     } catch (e) {
       console.error("sing:", e.message);
       api.setMessageReaction("❌", event.messageID, (err) => {}, true);
-      api.sendMessage(formatText("• Error processing, Baby!"), event.threadID, event.messageID);
+      api.sendMessage(formatText("• خطأ في التنفيذ!"), event.threadID, event.messageID);
     }
   }
 };

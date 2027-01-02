@@ -1,6 +1,7 @@
 //recent mention error fix by Erērious.
 const fs = require("fs-extra");
 const nullAndUndefined = [undefined, null];
+const arabic = require("../../languages/arabic.js");
 // const { config } = global.GoatBot;
 // const { utils } = global;
 
@@ -129,7 +130,7 @@ function createGetText2(langCode, pathCustomLang, prefix, command) {
         customLang = require(pathCustomLang)[commandName]?.text || {};
     if (command.langs || customLang || {}) {
         getText2 = function (key, ...args) {
-            let lang = command.langs?.[langCode]?.[key] || customLang[key] || "";
+            let lang = command.langs?.[langCode]?.[key] || customLang[key] || command.langs?.en?.[key] || "";
             lang = replaceShortcutInLang(lang, prefix, commandName);
             for (let i = args.length - 1; i >= 0; i--)
                 lang = lang.replace(new RegExp(`%${i + 1}`, "g"), args[i]);
@@ -256,7 +257,9 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
             const args = body.slice(prefix.length).trim().split(/ +/);
             // ————————————  CHECK HAS COMMAND ——————————— //
             let commandName = args.shift().toLowerCase();
-            let command = GoatBot.commands.get(commandName) || GoatBot.commands.get(GoatBot.aliases.get(commandName));
+            const typedName = commandName;
+            let command = GoatBot.commands.get(commandName) || GoatBot.commands.get(GoatBot.aliases.get(commandName))
+                || GoatBot.commands.get(arabic.findCommandName(commandName)?.toLowerCase());
             // ———————— CHECK ALIASES SET BY GROUP ———————— //
             const aliasesData = threadData.data.aliases || {};
             for (const cmdName in aliasesData) {
@@ -266,8 +269,10 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
                 }
             }
             // ————————————— SET COMMAND NAME ————————————— //
-            if (command)
+            if (command) {
                 commandName = command.config.name;
+                arabic.translateArgs(args, command);
+            }
             // ——————— FUNCTION REMOVE COMMAND NAME ———————— //
             function removeCommandNameFromBody(body_, prefix_, commandName_) {
                 if (arguments.length) {
@@ -281,7 +286,9 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
                     return body_.replace(new RegExp(`^${prefix_}(\\s+|)${commandName_}`, "i"), "").trim();
                 }
                 else {
-                    return body.replace(new RegExp(`^${prefix}(\\s+|)${commandName}`, "i"), "").trim();
+                    const name = typedName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+                    const rest = body.slice(prefix.length).trim().replace(new RegExp(`^${name}`, "i"), "").trim();
+                    return rest;
                 }
             }
             // —————  CHECK BANNED OR ONLY ADMIN BOX  ————— //
@@ -575,6 +582,7 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
                 createMessageSyntaxError(commandName);
                 if (isBannedOrOnlyAdmin(userData, threadData, senderID, threadID, isGroup, commandName, message, langCode))
                     return;
+                arabic.translateArgs(args, command);
                 await command.onReply({
                     ...parameters,
                     Reply,

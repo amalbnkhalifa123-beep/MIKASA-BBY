@@ -43,13 +43,13 @@ module.exports = {
       );
 
       if (candidates.length === 0)
-        return api.sendMessage("𝑺𝒐𝒓𝒓𝒚 𝑩𝒂𝒃𝒚 🧸 𝒏𝒐 𝒔𝒖𝒊𝒕𝒂𝒃𝒍𝒆 𝒑𝒆𝒓𝒔𝒐𝒏 𝒘𝒂𝒔 𝒇𝒐𝒖𝒏𝒅 𝒇𝒐𝒓 𝒑𝒂𝒊𝒓𝒊𝒏𝒈 🍬", event.threadID, event.messageID);
+        return api.sendMessage("آسف يا حلو 🧸 لم أجد شخصًا مناسبًا 🍬", event.threadID, event.messageID);
 
       id2 = candidates[Math.floor(Math.random() * candidates.length)].id;
     }
 
-    const name1 = all.find(u => u.id === id1)?.name || "User One";
-    const name2 = all.find(u => u.id === id2)?.name || "User Two";
+    const name1 = all.find(u => u.id === id1)?.name || "المستخدم الأول";
+    const name2 = all.find(u => u.id === id2)?.name || "المستخدم الثاني";
     const bgUrl = "https://files.catbox.moe/lshthw.jpg";
 
     try {
@@ -89,11 +89,11 @@ module.exports = {
       const percent = Math.floor(Math.random() * 100);
 
       // Changed the line structure for a more beautiful look, Baby
-      const bodyText = `𝑳𝒐𝒗𝒆 𝑷𝒂𝒊𝒓 𝑨𝒍𝒆𝒓𝒕 🎀\n\n` +
-                       `𝑪𝒐𝒏𝒈𝒓𝒂𝒕𝒔 ✨ ${name1}\n` +
-                       `𝒀𝒐𝒖 𝒂𝒓𝒆 𝒑𝒂𝒊𝒓𝒆𝒅 𝒘𝒊𝒕𝒉 ✨ ${name2} 🍭\n\n` +
-                       `𝑳𝒐𝒗𝒆 𝒇𝒊𝒏𝒅𝒔 𝒊𝒕𝒔 𝒘𝒂𝒚 🧸 𝒂𝒏𝒅 𝒊𝒕 𝒋𝒖𝒔𝒕 𝒅𝒊𝒅 𝑩𝒂𝒃𝒚 🍼\n` +
-                       `𝑪𝒐𝒏𝒏𝒆𝒄𝒕𝒊𝒐𝒏 𝑺𝒄𝒐𝒓𝒆 𝒊𝒔 ${percent}% 🧁`;
+      const bodyText = `ثنائي الحب 🎀\n\n` +
+                       `مبروك ✨ ${name1}\n` +
+                       `تم تزويجك مع ✨ ${name2} 🍭\n\n` +
+                       `الحب يجد طريقه 🧸 وقد وجده الآن 🍼\n` +
+                       `نسبة التوافق ${percent}% 🧁`;
 
       return api.sendMessage(
         {
@@ -110,7 +110,7 @@ module.exports = {
       );
     } catch (err) {
       console.error(err);
-      return api.sendMessage("𝑨𝒏 𝒆𝒓𝒓𝒐𝒓 𝒐𝒄𝒄𝒖𝒓𝒓𝒆𝒅 𝒘𝒉𝒊𝒍𝒆 𝒎𝒂𝒌𝒊𝒏𝒈 𝒕𝒉𝒊𝒔 𝒄𝒖𝒕𝒆 𝒑𝒂𝒊𝒓 𝑩𝒂𝒃𝒚 😿", event.threadID);
+      return api.sendMessage("حدث خطأ أثناء صنع هذا الثنائي اللطيف 😿", event.threadID);
     }
   }
 };

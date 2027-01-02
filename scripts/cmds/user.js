@@ -62,7 +62,7 @@ module.exports = {
 				const allUser = await usersData.getAll();
 				const keyWord = args.slice(1).join(" ");
 				const result = allUser.filter(item => (item.name || "").toLowerCase().includes(keyWord.toLowerCase()));
-				const msg = result.reduce((i, user) => i += `\n╭Name: ${user.name}\n╰ID: ${user.userID}`, "");
+				const msg = result.reduce((i, user) => i += `\n╭الاسم: ${user.name}\n╰المعرف: ${user.userID}`, "");
 				message.reply(result.length == 0 ? getLang("noUserFound", keyWord) : getLang("userFound", result.length, keyWord, msg));
 				break;
 			}

@@ -21,9 +21,7 @@ const fs = require("fs");
          const axios = require('axios'); 
          const request = require('request'); 
          const fs = require("fs"); 
-          if (args.length == 0) return api.sendMessage(`Vous pouvez utiliser :\n\n?[PREFIX]box emoji [emoji de votre choix]\n\n[PREFIX]box name [nom du groupe à modifier]\n\n[PREFIX]box image [répondez à toutes les images qui doit être définie comme image du groupe]\n\n[PREFIX]box admin [tag] => ça donnera qtv à la personne taguée\n\n[PREFIX]box info => Donne toutes les informations du groupe...!
-
- `, event.threadID, event.messageID);   
+          if (args.length == 0) return api.sendMessage(`يمكنك استخدام:\n\n[البادئة]علبة emoji [الإيموجي]\n\n[البادئة]علبة name [اسم المجموعة الجديد]\n\n[البادئة]علبة image [رد على صورة لتكون صورة المجموعة]\n\n[البادئة]علبة admin [منشن] => يعطيه الإشراف\n\n[البادئة]علبة info => معلومات المجموعة`, event.threadID, event.messageID);   
          if (args[0] == "name") { 
  var content = args.join(" "); 
  var c = content.slice(4, 99) || event.messageReply.body; 
@@ -48,9 +46,9 @@ const fs = require("fs");
      } 
  } 
  if (args[0] == "image") {   
- if (event.type !== "message_reply") return api.sendMessage("❌ Vous devez répondre à un certain audio, vidéo ou photo", event.threadID, event.messageID); 
-         if (!event.messageReply.attachments || event.messageReply.attachments.length == 0) return api.sendMessage("❌ Vous devez répondre à un certain audio, vidéo ou photo", event.threadID, event.messageID); 
-         if (event.messageReply.attachments.length > 1) return api.sendMessage(`Please reply only one audio, video, photo!`, event.threadID, event.messageID); 
+ if (event.type !== "message_reply") return api.sendMessage("❌ رد على صوت أو فيديو أو صورة", event.threadID, event.messageID); 
+         if (!event.messageReply.attachments || event.messageReply.attachments.length == 0) return api.sendMessage("❌ رد على صوت أو فيديو أو صورة", event.threadID, event.messageID); 
+         if (event.messageReply.attachments.length > 1) return api.sendMessage(`رد على ملف صوت أو فيديو أو صورة واحد فقط!`, event.threadID, event.messageID); 
           var callback = () => api.changeGroupImage(fs.createReadStream(__dirname + "/assets/any.png"), event.threadID, () => fs.unlinkSync(__dirname + "/assets/any.png"));         
        return request(encodeURI(event.messageReply.attachments[0].url)).pipe(fs.createWriteStream(__dirname+'/assets/any.png')).on('close',() => callback()); 
        }; 
@@ -88,12 +86,44 @@ const fs = require("fs");
                  listad += '•' + name + '\n│'; 
          } 
          let sex = threadInfo.approvalMode; 
-         var pd = sex == false ? 'Turn off' : sex == true ? 'turn on' : 'Kh'; 
+         var pd = sex == false ? "متوقفة" : sex == true ? "مفعلة" : 'Kh'; 
          var pdd = sex == false ? '❎' : sex == true ? '✅' : '⭕'; 
           var callback = () => 
                                  api.sendMessage( 
                                          { 
-                                                 body: `╭━━━━━━━━━━━◆\n│🔥𖠸ORVEN𖠸🔥\n├━━━━━━━━━━━◆\n│𝘕𝘖𝘔 𝘋𝘜 𝘎𝘙𝘖𝘜𝘗𝘌\n│${threadName}\n├━━━━━━━━━━━◆\n│𝘎𝘙𝘖𝘜𝘗 𝘐𝘋\n│${id}\n├━━━━━━━━━━━◆\n│APPROBATION\n│DE\n│L'ADMINISTRATEUR : ${pd}\n├━━━━━━━━━━━◆\n│𝘙𝘦́𝘢𝘤𝘵𝘪𝘰𝘯 𝘳𝘢𝘱𝘪𝘥𝘦: ${icon}\n╰━━━━━━━━━━━◆\n╭━━━━━━━━━━━◆\n│「🔥𝑰𝑵𝑭𝑶𝑹𝑴𝑨𝑻𝑰𝑶𝑵🔥」\n├───────────\n│ 𝘐𝘭 𝘢 ${threadMem} 𝘮𝘦𝘮𝘣𝘳𝘦𝘴\n│𝘥𝘢𝘯𝘴 𝘤𝘦 𝘨𝘳𝘰𝘶𝘱𝘦.\n│𝘓𝘦 𝘯𝘰𝘮𝘣𝘳𝘦 𝘵𝘰𝘵𝘢𝘭\n│𝘥𝘦 𝘨𝘢𝘳𝘤̧𝘰𝘯 𝘦𝘴𝘵 𝘥𝘦 ${nam}\n│𝘓𝘦 𝘯𝘰𝘮𝘣𝘳𝘦 𝘵𝘰𝘵𝘢𝘭\n│𝘥𝘦 𝘧𝘪𝘭𝘭𝘦 𝘦𝘴𝘵 𝘥𝘦 ${nu}\n│𝘐𝘭 𝘢 ${qtv} 𝘢𝘥𝘮𝘪𝘯(𝘴)\n│𝘥𝘢𝘯𝘴 𝘤𝘦 𝘨𝘳𝘰𝘶𝘱𝘦\n├━━━━━━━━━━━◆\n│𝘓𝘪𝘴𝘵𝘦 𝘥𝘦𝘴 𝘢𝘥𝘮𝘪𝘯𝘪𝘴𝘵𝘳𝘢𝘵𝘦𝘶𝘳𝘴\n├───────────\n│${listad}\n╰━━━━━━━━━━━◆\n╭━━━━━━━━━━━◆\n│𝘓𝘦 𝘯𝘰𝘮𝘣𝘳𝘦 𝘵𝘰𝘵𝘢𝘭 𝘥𝘦\n│𝘮𝘦𝘴𝘴𝘢𝘨𝘦 𝘦𝘯𝘷𝘰𝘺𝘦́ 𝘦𝘴𝘵\n│𝘥𝘦 ${sl} msgs\n╰━━━━━━━━━━━◆\n╭━━━━━━━━━━━◆\n│✧.(⊃^ ω ^)㉨(.• ⁠ᴗ⁠ •⊂).\n╰━━━━━━━━━━━◆\n\n🔥𖠸Bot㉨ORVEN𖠸🔥`, 
+                                                 body: `╭━━━━━━━━━━━◆
+│🔥𖠸ORVEN𖠸🔥
+├━━━━━━━━━━━◆
+│ اسم المجموعة
+│${threadName}
+├━━━━━━━━━━━◆
+│ معرف المجموعة
+│${id}
+├━━━━━━━━━━━◆
+│ موافقة المشرف : ${pd}
+├━━━━━━━━━━━◆
+│ التفاعل السريع: ${icon}
+╰━━━━━━━━━━━◆
+╭━━━━━━━━━━━◆
+│「🔥 معلومات 🔥」
+├───────────
+│ عدد الأعضاء: ${threadMem}
+│ عدد الذكور: ${nam}
+│ عدد الإناث: ${nu}
+│ عدد المشرفين: ${qtv}
+├━━━━━━━━━━━◆
+│ قائمة المشرفين
+├───────────
+│${listad}
+╰━━━━━━━━━━━◆
+╭━━━━━━━━━━━◆
+│ مجموع الرسائل المرسلة: ${sl}
+╰━━━━━━━━━━━◆
+╭━━━━━━━━━━━◆
+│✧.(⊃^ ω ^)㉨(.• ⁠ᴗ⁠ •⊂).
+╰━━━━━━━━━━━◆
+
+🔥𖠸Bot㉨ORVEN𖠸🔥`, 
                                                  attachment: fs.createReadStream(__dirname + '/assets/any.png') 
                                          }, 
                                          event.threadID, 

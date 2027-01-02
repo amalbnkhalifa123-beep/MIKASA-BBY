@@ -50,7 +50,7 @@ module.exports = {
 		const { body, threadID, senderID } = event;
 		switch (args[0]) {
 			case "text": {
-				const newContent = body.slice(body.indexOf("text") + 5);
+				const newContent = body.trim().replace(/^\S+\s+\S+/, "").trim();
 				await threadsData.set(threadID, newContent, "data.rankup.message");
 				return message.reply(getLang("changedMessage", newContent));
 			}

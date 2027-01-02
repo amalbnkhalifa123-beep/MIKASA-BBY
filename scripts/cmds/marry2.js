@@ -19,13 +19,13 @@ module.exports = {
 
     onStart: async function ({ message, event, args }) {
         const mention = Object.keys(event.mentions);
-      if(mention.length == 0) return message.reply("Please mention someone❗");
+      if(mention.length == 0) return message.reply("منشن شخصًا❗");
 else if(mention.length == 1){
 const one = event.senderID, two = mention[0];
-                bal(one, two).then(ptth => { message.reply({ body: "got married 😍", attachment: fs.createReadStream(ptth) }) })
+                bal(one, two).then(ptth => { message.reply({ body: "تزوجا 😍", attachment: fs.createReadStream(ptth) }) })
 } else{
  const one = mention[1], two = mention[0];
-            bal(one, two).then(ptth => { message.reply({ body: "got married 😍", attachment: fs.createReadStream(ptth) }) })
+            bal(one, two).then(ptth => { message.reply({ body: "تزوجا 😍", attachment: fs.createReadStream(ptth) }) })
 }
     }
 

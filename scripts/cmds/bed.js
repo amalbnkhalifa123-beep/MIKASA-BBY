@@ -37,7 +37,7 @@ module.exports = {
       // Author Protection Baby
       const obfuscatedAuthor = String.fromCharCode(77, 97, 104, 77, 85, 68);
       if (module.exports.config.author.trim() !== obfuscatedAuthor) {
-        return api.sendMessage("❌ | Author name changed. Contact MahMUD.", event.threadID, event.messageID);
+        return api.sendMessage("❌ | تم تغيير اسم المطور. تواصل مع MahMUD.", event.threadID, event.messageID);
       }
 
       let userData = await usersData.get(senderID);
@@ -45,12 +45,12 @@ module.exports = {
 
       // Broke Check Baby
       if (balance < COST) {
-        return message.reply(`‎🎀\n > ${senderName}\n\n` + formatText(`• Baby, You need ${COST} coin to use this! Use /quiz to earn more!`));
+        return message.reply(`‎🎀\n > ${senderName}\n\n` + formatText(`• تحتاج ${COST} عملة لاستخدام هذا! العب المسابقات لتكسب المزيد!`));
       }
 
       const mention = Object.keys(event.mentions);
       if (mention.length === 0) {
-        return message.reply(formatText("• Please mention someone, Baby!"));
+        return message.reply(formatText("• منشن شخصًا!"));
       }
 
       const targetID = mention[0];
@@ -77,9 +77,9 @@ module.exports = {
       api.setMessageReaction("✅", event.messageID, (err) => {}, true);
 
       const styledMsg = `‎🎀\n > ${senderName}\n\n` +
-        `• ` + formatText(`Baby, Here is your special image!`) + `\n` +
-        `• ` + formatText(`Deducted: ${COST}`) + `\n` +
-        `• ` + formatText(`Balance: ${remaining} Baby`);
+        `• ` + formatText(`تفضل صورتك الخاصة!`) + `\n` +
+        `• ` + formatText(`المخصوم: ${COST}`) + `\n` +
+        `• ` + formatText(`الرصيد: ${remaining}`);
 
       await message.reply({
         body: styledMsg,
@@ -90,7 +90,7 @@ module.exports = {
 
     } catch (err) {
       api.setMessageReaction("❌", event.messageID, (err) => {}, true);
-      message.reply(formatText("• Something went wrong with the bed command, Baby!"));
+      message.reply(formatText("• حدث خطأ!"));
     }
   }
 };

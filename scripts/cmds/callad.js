@@ -52,9 +52,9 @@ module.exports = {
 		const adminThreadID = "23869391286001160"; 
 		const senderName = await usersData.getName(senderID);
 
-		const msg = "==📨️ 𝑪𝑨𝑳𝑳 𝑨𝑫𝑴𝑰𝑵 📨️=="
-			+ `\n- 𝑼𝒔𝒆𝒓 𝑵𝒂𝒎𝒆: ${fancyMap(senderName)}`
-			+ `\n- 𝑼𝒔𝒆𝒓 𝑰𝑫: ${senderID}`
+		const msg = "==📨️ نداء المطور 📨️=="
+			+ `\n- اسم المستخدم: ${fancyMap(senderName)}`
+			+ `\n- معرف المستخدم: ${senderID}`
 			+ (isGroup ? getLang("sendByGroup", (await threadsData.get(threadID)).threadName, threadID) : getLang("sendByUser"));
 
 		const formMessage = {
@@ -121,7 +121,7 @@ module.exports = {
 			}
 			case "adminReply": {
 				const formMessage = {
-					body: `📝 𝑭𝒆𝒆𝒅𝒃𝒂𝒄𝒌 𝒇𝒓𝒐𝒎 𝒖𝒔𝒆𝒓 ${fancyMap(senderName)}:\n\n${args.join(" ")}`,
+					body: `📝 ملاحظة من المستخدم ${fancyMap(senderName)}:\n\n${args.join(" ")}`,
 					attachment: await getStreamsFromAttachment(
 						event.attachments.filter(item => mediaTypes.includes(item.type))
 					)

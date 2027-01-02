@@ -91,7 +91,7 @@ module.exports = {
 				else if (args[1] == "reset")
 					delete data.leaveMessage;
 				else
-					data.leaveMessage = body.slice(body.indexOf(args[0]) + args[0].length).trim();
+					data.leaveMessage = body.trim().replace(/^\S+\s+\S+/, "").trim();
 				await threadsData.set(threadID, {
 					data
 				});

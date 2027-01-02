@@ -18,7 +18,7 @@ module.exports = {
   },
 
   onStart: async function ({ api, args, event }) {
-    if (!args[0]) return api.sendMessage("❌ Please provide a prompt for XL.", event.threadID, event.messageID);
+    if (!args[0]) return api.sendMessage("❌ اكتب وصفًا لأمر XL.", event.threadID, event.messageID);
 
     if (!fs.existsSync(CACHE_DIR)) fs.mkdirSync(CACHE_DIR, { recursive: true });
 
@@ -31,7 +31,7 @@ module.exports = {
       const imageUrl = res.data?.url;
 
       if (!imageUrl) {
-        return api.sendMessage("❌ Failed to generate XL image.", event.threadID, event.messageID);
+        return api.sendMessage("❌ تعذر توليد صورة XL.", event.threadID, event.messageID);
       }
 
       const fileRes = await axios.get(imageUrl, { responseType: "stream" });
@@ -43,7 +43,7 @@ module.exports = {
 
       writer.on("finish", () => {
         api.sendMessage({
-          body: `✨ XL image generated for prompt: "${prompt}"`,
+          body: `✨ تم توليد صورة XL للوصف: "${prompt}"`,
           attachment: fs.createReadStream(filepath)
         }, event.threadID, () => { 
           try { fs.unlinkSync(filepath); } catch {} 
@@ -54,13 +54,13 @@ module.exports = {
 
       writer.on("error", (err) => {
         console.error("❌ File write error:", err.message);
-        api.sendMessage("❌ Error saving the XL image.", event.threadID, event.messageID);
+        api.sendMessage("❌ خطأ أثناء حفظ الصورة.", event.threadID, event.messageID);
         api.setMessageReaction("❌", event.messageID, () => {}, true);
       });
 
     } catch (err) {
       console.error("❌ Error generating XL image:", err.message);
-      api.sendMessage("❌ Failed to generate XL image.", event.threadID, event.messageID);
+      api.sendMessage("❌ تعذر توليد صورة XL.", event.threadID, event.messageID);
       api.setMessageReaction("❌", event.messageID, () => {}, true);
     }
   }

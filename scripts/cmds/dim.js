@@ -22,7 +22,7 @@ const fetchAvatar = async (uid) => {
     });
     return Buffer.from(response.data);
   } catch (error) {
-    throw new Error(`Failed to fetch avatar: ${error.message}`);
+    throw new Error(`تعذر جلب الصورة: ${error.message}`);
   }
 };
 
@@ -49,7 +49,7 @@ module.exports = {
 
       // BROKE CHECK Baby
       if (balance < COST) {
-        return message.reply(`‎🎀\n > ${senderName}\n\n` + fancy(`• Baby, You need ${COST} coins to use this command! Use daily /quiz to earn more, Baby!`));
+        return message.reply(`‎🎀\n > ${senderName}\n\n` + fancy(`• تحتاج ${COST} عملة لاستخدام هذا الأمر! العب المسابقات لتكسب المزيد!`));
       }
 
       let targetID;
@@ -60,11 +60,11 @@ module.exports = {
       } else {
         const threadInfo = await api.getThreadInfo(event.threadID);
         const participants = threadInfo.participantIDs.filter(id => id != senderID && id != api.getCurrentUserID());
-        if (participants.length === 0) return message.reply(fancy("• No one else is here to egg, Baby!"));
+        if (participants.length === 0) return message.reply(fancy("• لا يوجد أحد للبيض!"));
         targetID = participants[Math.floor(Math.random() * participants.length)];
       }
 
-      if (targetID === senderID) return message.reply(fancy("• You can't make yourself an egg, Baby!"));
+      if (targetID === senderID) return message.reply(fancy("• لا يمكنك تحويل نفسك لبيضة!"));
 
       api.setMessageReaction("🥚", event.messageID, () => {}, true);
 
@@ -94,9 +94,9 @@ module.exports = {
 
       const targetName = await usersData.getName(targetID);
       const successMsg = `‎🎀\n > ${senderName}\n\n` +
-        `• ` + fancy(`${targetName} is now a DIM LEVEL MAX!`) + `\n` +
-        `• ` + fancy(`Deducted: ${COST} Coins`) + `\n` +
-        `• ` + fancy(`Remaining: ${remaining} Baby`);
+        `• ` + fancy(`${targetName} صار بيضة بأقصى مستوى!`) + `\n` +
+        `• ` + fancy(`المخصوم: ${COST} عملة`) + `\n` +
+        `• ` + fancy(`المتبقي: ${remaining}`);
 
       await message.reply({
         body: successMsg,
@@ -108,7 +108,7 @@ module.exports = {
 
     } catch (e) {
       console.error(e);
-      message.reply(fancy("• Failed to create egg, Baby!"));
+      message.reply(fancy("• تعذر إنشاء البيضة!"));
     }
   }
 };

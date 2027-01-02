@@ -30,7 +30,7 @@ module.exports = {
 
       if (balance < COST) {
         return message.reply(
-          `❌ You need at least ${COST} coins!\n💰 Your balance: ${balance} coins`
+          `❌ تحتاج على الأقل ${COST} عملة!\n💰 رصيدك: ${balance} عملة`
         );
       }
 
@@ -45,12 +45,12 @@ module.exports = {
         !event.messageReply.attachments ||
         event.messageReply.attachments.length === 0
       ) {
-        return message.reply("Please reply to a video message to convert it to audio.");
+        return message.reply("رد على فيديو لتحويله إلى صوت.");
       }
 
       const dipto = event.messageReply.attachments[0];
       if (dipto.type !== "video") {
-        return message.reply("The replied content must be a video.");
+        return message.reply("يجب أن يكون المرفق فيديو.");
       }
 
       const { data } = await axios.get(dipto.url, {
@@ -69,7 +69,7 @@ module.exports = {
 
       api.sendMessage(
         {
-          body: `🎧 Video converted to Audio!\n💳 500 coins deducted!\n💰 Remaining: ${remaining} coins`,
+          body: `🎧 تم تحويل الفيديو إلى صوت!\n💳 خُصم 500 عملة!\n💰 المتبقي: ${remaining} عملة`,
           attachment: [audioReadStream]
         },
         event.threadID,

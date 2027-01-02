@@ -41,30 +41,30 @@ module.exports = {
       });
 
       const timeStart = Date.now();
-      await api.sendMessage("🔎 Checking system info...", event.threadID);
+      await api.sendMessage("🔎 فحص معلومات النظام...", event.threadID);
       const ping = Date.now() - timeStart;
 
-      let pingStatus = "⛔ Bad System";
-      if (ping < 1000) pingStatus = "✅ Smooth System";
+      let pingStatus = "⛔ النظام سيئ";
+      if (ping < 1000) pingStatus = "✅ النظام سلس";
 
       const systemInfo = `♡   ∩_∩
 （„• ֊ •„)♡
 ╭─∪∪────────────⟡
-│ 𝗨𝗣𝗧𝗜𝗠𝗘 𝗜𝗡𝗙𝗢
+│ معلومات التشغيل
 ├───────────────⟡
-│  Runtime: ${uptimeFormatted}
-│ OS: ${os.type()} ${os.arch()}
-│ CPU: ${os.cpus()[0].model}
-│ Storage: ${usedMemoryGB.toFixed(2)} GB / ${totalMemoryGB.toFixed(2)} GB
-│ CPU Usage: ${cpuUsage.toFixed(1)}%
-│ RAM: ${(process.memoryUsage().heapUsed / 1024 / 1024).toFixed(1)} MB
+│  مدة التشغيل: ${uptimeFormatted}
+│ النظام: ${os.type()} ${os.arch()}
+│ المعالج: ${os.cpus()[0].model}
+│ التخزين: ${usedMemoryGB.toFixed(2)} GB / ${totalMemoryGB.toFixed(2)} GB
+│ استهلاك المعالج: ${cpuUsage.toFixed(1)}%
+│ الرام: ${(process.memoryUsage().heapUsed / 1024 / 1024).toFixed(1)} MB
 ├───────────────⟡
-│  Date: ${date}
-│  Time: ${time}
-│  Users: ${allUsers.length}
-│  Threads: ${allThreads.length}
-│  Ping: ${ping}ms
-│ Status: ${pingStatus}
+│  التاريخ: ${date}
+│  الوقت: ${time}
+│  المستخدمون: ${allUsers.length}
+│  المجموعات: ${allThreads.length}
+│  البينغ: ${ping}ms
+│ الحالة: ${pingStatus}
 ╰───────────────⟡`;
 
       // Media from catbox (video)
@@ -85,7 +85,7 @@ module.exports = {
       );
     } catch (error) {
       console.error("System info error:", error);
-      api.sendMessage("⚠️ Could not retrieve system information.", event.threadID);
+      api.sendMessage("⚠️ تعذر جلب معلومات النظام.", event.threadID);
     }
   },
 };

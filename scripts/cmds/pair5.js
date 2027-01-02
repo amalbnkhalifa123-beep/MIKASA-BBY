@@ -20,7 +20,7 @@ module.exports = {
       const myData = users.find((user) => user.id === event.senderID);
       if (!myData || !myData.gender) {
         return api.sendMessage(
-          "⚠️ Could not determine your gender.",
+          "⚠️ تعذر تحديد جنسك.",
           event.threadID,
           event.messageID
         );
@@ -39,7 +39,7 @@ module.exports = {
         );
       } else {
         return api.sendMessage(
-          "⚠️ Your gender is undefined. Cannot find a match.",
+          "⚠️ جنسك غير محدد، لا يمكن إيجاد شريك.",
           event.threadID,
           event.messageID
         );
@@ -47,7 +47,7 @@ module.exports = {
 
       if (matchCandidates.length === 0) {
         return api.sendMessage(
-          "❌ No suitable match found in the group.",
+          "❌ لم أجد شريكًا مناسبًا في المجموعة.",
           event.threadID,
           event.messageID
         );
@@ -97,12 +97,12 @@ module.exports = {
       out.on("finish", () => {
         const lovePercent = Math.floor(Math.random() * 31) + 70;
 
-        const message = `🥰𝗦𝘂𝗰𝗰𝗲𝘀𝘀𝗳𝘂𝗹 𝗽𝗮𝗶𝗿𝗶𝗻𝗴
+        const message = `🥰تم التزويج
 ・${senderName} 🎀
 ・${matchName} 🎀
-💌𝗪𝗶𝘀𝗵 𝘆𝗼𝘂 𝘁𝘄𝗼 𝗵𝘂𝗻𝗱𝗿𝗲𝗱 𝘆𝗲𝗮𝗿𝘀 𝗼𝗳 𝗵𝗮𝗽𝗽𝗶𝗻𝗲𝘀𝘀 ❤️❤️
+💌 نتمنى لكما مئتي سنة من السعادة ❤️❤️
 
-𝗟𝗼𝘃𝗲 𝗽𝗲𝗿𝗰𝗲𝗻𝘁𝗮𝗴𝗲: ${lovePercent}% 💙`;
+نسبة الحب: ${lovePercent}% 💙`;
 
         api.sendMessage(
           {
@@ -118,7 +118,7 @@ module.exports = {
       });
     } catch (error) {
       api.sendMessage(
-        "❌ An error occurred while trying to find a match.\n" + error.message,
+        "❌ حدث خطأ أثناء البحث عن شريك.\n" + error.message,
         event.threadID,
         event.messageID
       );

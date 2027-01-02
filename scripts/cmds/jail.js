@@ -33,7 +33,7 @@ module.exports = {
     let data = await usersData.get(sender);
     let money = data.money || 0;
     if (money < COST)
-      return message.reply(`💸 You need **${COST} coins**, baka!\nYour balance: ${money}`);
+      return message.reply(`💸 تحتاج **${COST} عملة** يا باكا!\nرصيدك: ${money}`);
     await usersData.set(sender, { ...data, money: money - COST });
     const remaining = money - COST;
 
@@ -51,7 +51,7 @@ module.exports = {
       target = event.messageReply.senderID;
     } else return message.reply(getLang("noTag"));
 
-    if (target === sender) return message.reply("Ara ara~ You can't jail yourself baka (>///<)");
+    if (target === sender) return message.reply("آرا آرا~ لا يمكنك سجن نفسك يا باكا (>///<)");
 
     // Names
     const info1 = await api.getUserInfo([sender]);
@@ -61,10 +61,10 @@ module.exports = {
     const name2 = info2[target].name;
 
     // Countdown 3 → 2 → 1
-    let msg = await message.reply("⏳ Jailing in 3…");
-    await wait(1000); await api.editMessage("⏳ Jailing in 2…", msg.messageID);
-    await wait(1000); await api.editMessage("⏳ Jailing in 1…", msg.messageID);
-    await wait(1000); await api.editMessage("🚨 Jailing now… senpai noticed! ✨", msg.messageID);
+    let msg = await message.reply("⏳ السجن بعد 3…");
+    await wait(1000); await api.editMessage("⏳ السجن بعد 2…", msg.messageID);
+    await wait(1000); await api.editMessage("⏳ السجن بعد 1…", msg.messageID);
+    await wait(1000); await api.editMessage("🚨 جارٍ السجن الآن… السينباي لاحظ! ✨", msg.messageID);
 
     // Create jail image
     const avatarURL2 = await usersData.getAvatarUrl(target);
@@ -74,17 +74,17 @@ module.exports = {
 
     // Anime random lines
     const animeLines = [
-      `Nyaa~ ${name1}-kun jailed ${name2}! ✨`,
-      `Baka! ${name2}-san got caught by ${name1}-chan 💥`,
-      `${name2}-kun couldn't escape from ${name1}-senpai 😼`,
-      `Ara ara… ${name1} captured ${name2}-san 💫`,
-      `${name1} used HANDCUFF JUTSU on ${name2}! ⚡`
+      `نياا~ ${name1} سجن ${name2}! ✨`,
+      `باكا! ${name1} أمسك ${name2} 💥`,
+      `${name2} لم يستطع الهرب من ${name1} 😼`,
+      `آرا آرا… ${name1} قبض على ${name2} 💫`,
+      `${name1} استخدم تقنية الأصفاد على ${name2}! ⚡`
     ];
     const line = animeLines[Math.floor(Math.random() * animeLines.length)];
 
     // Final message with image
     message.reply({
-      body: `${line}\n\n💸 Deducted: ${COST}\n💳 Remaining: ${remaining}`,
+      body: `${line}\n\n💸 المخصوم: ${COST}\n💳 المتبقي: ${remaining}`,
       attachment: fs.createReadStream(pathSave)
     }, () => fs.unlinkSync(pathSave));
   }

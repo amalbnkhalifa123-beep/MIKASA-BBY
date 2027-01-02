@@ -31,14 +31,14 @@ module.exports = {
 
         if (!q || !length) {
             return api.sendMessage(
-                "❌| Wrong Format",
+                "❌| صيغة خاطئة",
                 event.threadID,
                 event.messageID,
             );
         }
 
         try {
-            const w = await api.sendMessage("Please wait...", event.threadID);
+            const w = await api.sendMessage("انتظر من فضلك...", event.threadID);
             const response = await axios.get(
                 `${await baseApiUrl()}/pinterest?search=${encodeURIComponent(q)}&limit=${encodeURIComponent(length)}`,
             );
@@ -46,7 +46,7 @@ module.exports = {
 
             if (!data || data.length === 0) {
                 return api.sendMessage(
-                    "Empty response or no images found.",
+                    "رد فارغ أو لا توجد صور.",
                     event.threadID,
                     event.messageID,
                 );
@@ -73,8 +73,8 @@ module.exports = {
             await api.sendMessage(
                 {
                     body: `
-✅ | Here's Your Query Based images
-🐤 | Total Images Count: ${totalImagesCount}`,
+✅ | هذه الصور حسب بحثك
+🐤 | عدد الصور: ${totalImagesCount}`,
                     attachment: diptoo,
                 },
                 event.threadID,
@@ -83,7 +83,7 @@ module.exports = {
         } catch (error) {
             console.error(error);
             await api.sendMessage(
-                `Error: ${error.message}`,
+                `خطأ: ${error.message}`,
                 event.threadID,
                 event.messageID,
             );

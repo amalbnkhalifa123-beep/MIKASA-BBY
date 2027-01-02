@@ -28,10 +28,10 @@ module.exports = {
   onStart: async function({ api, event, args, message }) {
     try {
       const query = encodeURIComponent(args.join(' '));
-      message.reply("✅ SUCCESSFULLY SEND MSG\n\n🔰 PLEASE CK YOUR INBOX OR MSG REQUEST BOX", event.threadID);
-      api.sendMessage("✅ SUCCESSFULLY ALLOW\n🔰 NOW YOU CAN USE🫠 HI I' AM ORVEN-BOT🫠 HERE", event.senderID);
+      message.reply("✅ تم إرسال الرسالة\n\n🔰 تحقق من بريدك أو طلبات المراسلة", event.threadID);
+      api.sendMessage("✅ تم السماح\n🔰 يمكنك الآن استخدام بوت ORVEN 🫠 هنا", event.senderID);
     } catch (error) {
-      console.error("Error bro: " + error);
+      console.error("خطأ: " + error);
     }
   }
 }

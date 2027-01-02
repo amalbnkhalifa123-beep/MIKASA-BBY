@@ -38,7 +38,7 @@ module.exports = {
 
       // BROKE CHECK Baby
       if (balance < COST) {
-        return message.reply(`‎🎀\n > ${senderName}\n\n` + fancy(`• Baby, You need ${COST} coins to use this command! Use daily /quiz and other games to earn more and come back, Baby!`));
+        return message.reply(`‎🎀\n > ${senderName}\n\n` + fancy(`• تحتاج ${COST} عملة لاستخدام هذا الأمر! العب المسابقات لتكسب المزيد!`));
       }
 
       let targetId;
@@ -54,10 +54,10 @@ module.exports = {
         targetId = args[0];
         userText = args.slice(1).join(" ").trim();
       } else {
-        return message.reply(`‎🎀\n > ${senderName}\n\n` + fancy("• Please reply, mention, or provide a UID for the fake chat, Baby!"));
+        return message.reply(`‎🎀\n > ${senderName}\n\n` + fancy("• رد أو منشن أو أرسل المعرف للمحادثة الوهمية!"));
       }
 
-      if (!userText) return message.reply(fancy("• Please provide the text for the fake chat, Baby!"));
+      if (!userText) return message.reply(fancy("• اكتب نص المحادثة الوهمية!"));
 
       api.setMessageReaction("⏳", event.messageID, () => {}, true);
 
@@ -78,9 +78,9 @@ module.exports = {
       api.setMessageReaction("✅", event.messageID, () => {}, true);
 
       const successMsg = `‎🎀\n > ${senderName}\n\n` +
-        `• ` + fancy(`Fake chat generated for ${targetName}!`) + `\n` +
-        `• ` + fancy(`Deducted: ${COST} Coins`) + `\n` +
-        `• ` + fancy(`Balance: ${remaining} Baby`);
+        `• ` + fancy(`تم إنشاء محادثة وهمية لـ ${targetName}!`) + `\n` +
+        `• ` + fancy(`المخصوم: ${COST} عملة`) + `\n` +
+        `• ` + fancy(`الرصيد: ${remaining}`);
 
       await message.reply({
         body: successMsg,
@@ -92,7 +92,7 @@ module.exports = {
     } catch (err) {
       console.error(err);
       api.setMessageReaction("❌", event.messageID, () => {}, true);
-      await message.reply(fancy("• API error or failed to generate chat, Baby!"));
+      await message.reply(fancy("• خطأ، تعذر إنشاء المحادثة!"));
     }
   },
 };

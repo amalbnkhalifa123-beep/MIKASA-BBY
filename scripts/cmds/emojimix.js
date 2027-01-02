@@ -37,11 +37,11 @@ module.exports = {
 
       // BROKE CHECK Baby
       if (balance < COST) {
-        return message.reply(`‎🎀\n > ${senderName}\n\n` + fancy(`• Baby, You need ${COST} coins to mix emojis! Use daily /quiz and other games to earn more and come back, Baby!`));
+        return message.reply(`‎🎀\n > ${senderName}\n\n` + fancy(`• تحتاج ${COST} عملة لدمج الإيموجي! العب المسابقات لتكسب المزيد!`));
       }
 
       const [emoji1, emoji2] = args;
-      if (!emoji1 || !emoji2) return message.reply(fancy("• Please provide two emojis to mix, Baby!"));
+      if (!emoji1 || !emoji2) return message.reply(fancy("• أرسل إيموجيين للدمج!"));
 
       api.setMessageReaction("⏳", event.messageID, () => {}, true);
 
@@ -58,9 +58,9 @@ module.exports = {
       api.setMessageReaction("✅", event.messageID, () => {}, true);
 
       const successMsg = `‎🎀\n > ${senderName}\n\n` +
-        `• ` + fancy(`Emojis mixed successfully!`) + `\n` +
-        `• ` + fancy(`Deducted: ${COST} Coins`) + `\n` +
-        `• ` + fancy(`Balance: ${remaining} Baby`);
+        `• ` + fancy(`تم دمج الإيموجي!`) + `\n` +
+        `• ` + fancy(`المخصوم: ${COST} عملة`) + `\n` +
+        `• ` + fancy(`الرصيد: ${remaining}`);
 
       return message.reply({
         body: successMsg,
@@ -70,7 +70,7 @@ module.exports = {
     } catch (error) {
       api.setMessageReaction("❌", event.messageID, () => {}, true);
       console.error(error);
-      return message.reply(fancy("• These emojis can't be mixed, Baby!"));
+      return message.reply(fancy("• لا يمكن دمج هذين الإيموجيين!"));
     }
   }
 };

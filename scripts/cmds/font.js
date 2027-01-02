@@ -12,7 +12,7 @@ module.exports.config = {
     role: 2,
     countDowns: 5,
     author: 'dipto',
-    description: 'This command transforms text with different fonts',
+    description: "يحول النص إلى خطوط مختلفة",
     category: 'utility',
     guide: { en: '[numder] [text]' }
   },
@@ -25,7 +25,7 @@ module.exports.onStart = async function ({ message,args}) {
       await message.reply(result); 
    return
     } else if (!t || isNaN(number)) {
-      return message.reply('Invalid command. Usage: font <number> <text> ');
+      return message.reply("أمر غير صالح. الاستخدام: خط <رقم> <نص> ");
  }
     try {
       const response = await axios.get(`${await baseApiUrl()}/font?message=${t}&number=${number}`);
@@ -33,6 +33,6 @@ module.exports.onStart = async function ({ message,args}) {
       await message.reply(result.data);
     } catch (error) {
       console.error('Error:', error);
-      message.reply('An error occurred while processing your request.');
+      message.reply("حدث خطأ أثناء معالجة طلبك.");
     }
   };

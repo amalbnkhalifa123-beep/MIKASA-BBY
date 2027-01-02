@@ -30,7 +30,7 @@ async function downloadSingleImage(url, tempDir, index) {
 
     } catch (e) {
         if (tempFilePath && fs.existsSync(tempFilePath)) fs.unlinkSync(tempFilePath);
-        throw new Error("Failed to download the image.");
+        throw new Error("تعذر تحميل الصورة.");
     }
 }
 
@@ -56,7 +56,7 @@ module.exports = {
     if (!fs.existsSync(cacheDir)) fs.mkdirp(cacheDir);
 
     if (!prompt) {
-      return message.reply("❌ Please provide a prompt to generate an image.");
+      return message.reply("❌ اكتب وصفًا لتوليد الصورة.");
     }
 
     message.reaction("⏳", event.messageID);
@@ -68,8 +68,8 @@ module.exports = {
       const data = apiResponse.data;
 
       if (!data.status || data.status === "failed" || !data.results || data.results.length < 4) {
-        const errorDetail = data.message || "API did not return a successful status or enough images (expected 4).";
-        throw new Error(`Generation failed: ${errorDetail}`);
+        const errorDetail = data.message || "لم ترجع الخدمة صورًا كافية (المتوقع 4).";
+        throw new Error(`فشل التوليد: ${errorDetail}`);
       }
       
       const finalUrls = data.results.slice(0, 4); 
@@ -83,7 +83,7 @@ module.exports = {
       }
       
       message.reply({
-        body: `✨ Midjourney image generated (4 images attached). Reply U1-U4 or V1-V4 to select the corresponding image.`,
+        body: `✨ تم توليد الصور (4 صور). رد بـ U1-U4 أو V1-V4 لاختيار صورة.`,
         attachment: attachments 
       }, (err, info) => {
         if (!err) {
@@ -101,9 +101,9 @@ module.exports = {
 
     } catch (error) {
       message.reaction("❌", event.messageID);
-      const errorMessage = error.response ? error.response.data.error || error.response.data.message || `HTTP Error: ${error.response.status}` : error.message;
+      const errorMessage = error.response ? error.response.data.error || error.response.data.message || `خطأ HTTP: ${error.response.status}` : error.message;
       console.error("Midjourney Command Error:", error);
-      message.reply(`❌ Image generation failed: ${errorMessage}`);
+      message.reply(`❌ فشل توليد الصورة: ${errorMessage}`);
     }
   },
 
@@ -125,7 +125,7 @@ module.exports = {
         const urlIndex = index - 1; 
 
         if (urlIndex >= imageUrls.length) {
-            return message.reply(`❌ Invalid selection index.`);
+            return message.reply(`❌ اختيار غير صالح.`);
         }
 
         message.reaction("⏳", event.messageID);
@@ -136,7 +136,7 @@ module.exports = {
         tempImagePath = result.path;
         
         await message.reply({
-            body: `Here is your image ✨`,
+            body: `تفضل صورتك ✨`,
             attachment: fs.createReadStream(tempImagePath)
         });
 
@@ -145,7 +145,7 @@ module.exports = {
     } catch (error) {
         message.reaction("❌", event.messageID);
         console.error("Selection Download Error:", error);
-        message.reply(`❌ Failed to retrieve selected image. Error: ${error.message}`);
+        message.reply(`❌ تعذر جلب الصورة المختارة. الخطأ: ${error.message}`);
     } finally {
         const cleanup = async () => {
             if (tempImagePath && fs.existsSync(tempImagePath)) {

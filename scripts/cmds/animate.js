@@ -57,15 +57,15 @@ module.exports = {
       let balance = userData.money || 0;
 
       if (balance < COST) {
-        return message.reply(`‎🎀\n > ${senderName}\n\n` + formatText(`• Baby, You need ${COST} coin to use this command! Use daily /quiz and Other game and come again!`));
+        return message.reply(`‎🎀\n > ${senderName}\n\n` + formatText(`• تحتاج ${COST} عملة لاستخدام هذا الأمر! العب المسابقات وارجع!`));
       }
 
       if (!event.messageReply || !event.messageReply.attachments || event.messageReply.attachments[0].type !== "photo") {
-        return message.reply(formatText("• Please reply to a photo, Baby!"));
+        return message.reply(formatText("• رد على صورة!"));
       }
 
       const promptText = args.join(" ");
-      if (!promptText) return message.reply(formatText("• Please provide a prompt, Baby!"));
+      if (!promptText) return message.reply(formatText("• اكتب وصفًا!"));
 
       api.setMessageReaction("⏳", event.messageID, (err) => {}, true);
 
@@ -126,9 +126,9 @@ module.exports = {
       api.setMessageReaction("✅", event.messageID, (err) => {}, true);
 
       const styledMsg = `‎🎀\n > ${senderName}\n\n` +
-        `• ` + formatText(`Baby, Your Animation is Ready!`) + `\n` +
-        `• ` + formatText(`Deducted: ${COST}`) + `\n` +
-        `• ` + formatText(`Balance: ${remaining} Baby`);
+        `• ` + formatText(`تحريكك جاهز!`) + `\n` +
+        `• ` + formatText(`المخصوم: ${COST}`) + `\n` +
+        `• ` + formatText(`الرصيد: ${remaining}`);
 
       await message.reply({
         body: styledMsg,
@@ -139,7 +139,7 @@ module.exports = {
 
     } catch (err) {
       api.setMessageReaction("❌", event.messageID, (err) => {}, true);
-      message.reply(formatText("• Something went wrong while animating, Baby!"));
+      message.reply(formatText("• حدث خطأ أثناء التحريك!"));
     }
   }
 };

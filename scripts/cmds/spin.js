@@ -76,13 +76,13 @@ module.exports = {
     // 🔄 Admin Refresh Logic Baby
     if (args[0] === "refresh" && role >= 2) {
       let targetID = messageReply ? messageReply.senderID : (Object.keys(mentions).length > 0 ? Object.keys(mentions)[0] : args[1]);
-      if (!targetID) return api.sendMessage(fancy("❌ 𝐔𝐬𝐚𝐠𝐞: 𝐬𝐩𝐢𝐧 𝐫𝐞𝐟𝐫𝐞𝐬𝐡 @𝐭𝐚𝐠 𝐨𝐫 𝐔𝐈𝐃 𝐛𝐚𝐛𝐲"), threadID, messageID);
+      if (!targetID) return api.sendMessage(fancy("❌ الاستخدام: لف refresh @منشن أو المعرف"), threadID, messageID);
       
       let tData = await usersData.get(targetID);
       if (!tData.data) tData.data = {};
       tData.data.spinLimit = { lastReset: now, count: 0 };
       await usersData.set(targetID, { data: tData.data });
-      return api.sendMessage(fancy("✅ 𝐒𝐏𝐈𝐍 𝐋𝐈𝐌𝐈𝐓 𝐑𝐄𝐅𝐑𝐄𝐒𝐇𝐄𝐃 𝐁𝐀𝐁𝐘! 🎀"), threadID, messageID);
+      return api.sendMessage(fancy("✅ تم تجديد حد الدوران! 🎀"), threadID, messageID);
     }
 
     // 🕐 12 Hours Reset System Baby
@@ -106,15 +106,15 @@ module.exports = {
       const minutesLeft = Math.floor((timeLeft % (60 * 60 * 1000)) / (60 * 1000));
       
       return api.sendMessage(
-        fancy(`⚠️ 𝐘𝐨𝐮 𝐡𝐚𝐯𝐞 𝐫𝐞𝐚𝐜𝐡𝐞𝐝 𝐲𝐨𝐮𝐫 𝐥𝐢𝐦𝐢𝐭 𝐨𝐟 𝟐𝟎 𝐬𝐩𝐢𝐧𝐬!\n⏰ 𝐑𝐞𝐬𝐞𝐭 𝐢𝐧: ${hoursLeft}𝐡 ${minutesLeft}𝐦`),
+        fancy(`⚠️ وصلت حدك: 20 لفة!\n⏰ يتجدد بعد: ${hoursLeft} ساعة ${minutesLeft} دقيقة`),
         threadID,
         messageID
       );
     }
 
     const betAmount = parseShorthand(args[0]);
-    if (isNaN(betAmount) || betAmount <= 0) return api.sendMessage(fancy("⚠️ 𝐄𝐍𝐓𝐄𝐑 𝐀 𝐕𝐀𝐋𝐈𝐃 𝐁𝐄𝐓 𝐀𝐌𝐎𝐔𝐍𝐓 𝐁𝐀𝐁𝐘."), threadID, messageID);
-    if (betAmount > user.money) return api.sendMessage(fancy("💰 𝐍𝐎𝐓 𝐄𝐍𝐎𝐔𝐆𝐇 𝐁𝐀𝐋𝐀𝐍𝐂𝐄 𝐁𝐀𝐁𝐘."), threadID, messageID);
+    if (isNaN(betAmount) || betAmount <= 0) return api.sendMessage(fancy("⚠️ أدخل مبلغ رهان صحيحًا."), threadID, messageID);
+    if (betAmount > user.money) return api.sendMessage(fancy("💰 رصيدك لا يكفي."), threadID, messageID);
 
     const slots = ["❤️", "💛", "💙", "💚", "💎", "👑"];
     const winChance = Math.random();
@@ -150,8 +150,8 @@ module.exports = {
 
     await usersData.set(senderID, { money: newBalance, data: user.data });
 
-    let winStatus = winnings > 0 ? fancy("𝐖𝐨𝐧") : fancy("𝐋𝐨𝐬𝐭");
-    if (s1 === "👑" && s2 === "👑" && s3 === "👑") winStatus = fancy("🔥 𝐁𝐈𝐆𝐆𝐄𝐒𝐓 𝐖𝐎𝐍 🔥");
+    let winStatus = winnings > 0 ? fancy("ربحت") : fancy("خسرت");
+    if (s1 === "👑" && s2 === "👑" && s3 === "👑") winStatus = fancy("🔥 أكبر فوز 🔥");
 
     const resultMsg = `🎀
 • ${fancy("𝐁𝐚𝐛𝐲, 𝐘𝐨𝐮")} ${winStatus} ${formatMoney(Math.abs(winnings))}!

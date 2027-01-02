@@ -33,11 +33,11 @@ module.exports = {
 
       // UPDATED BROKE CHECK Baby
       if (balance < COST) {
-        return message.reply(`‎🎀\n > ${senderName}\n\n` + formatText(`• Baby, You need ${COST} coins to use this command! Use daily /quiz and other games to earn more and come back, Baby!`));
+        return message.reply(`‎🎀\n > ${senderName}\n\n` + formatText(`• تحتاج ${COST} عملة لاستخدام هذا الأمر! العب /مسابقة وألعابًا أخرى لتكسب وارجع!`));
       }
 
       if (!args[0]) {
-        return message.reply(formatText("• Baby, please provide a search keyword! Example: pin2 aesthetic | 6"));
+        return message.reply(formatText("• اكتب كلمة البحث! مثال: pin2 aesthetic | 6"));
       }
 
       const input = args.join(" ").split("|");
@@ -45,7 +45,7 @@ module.exports = {
       const limit = input[1] ? parseInt(input[1].trim()) : 5;
 
       if (limit > 10) {
-        return message.reply(formatText("• Baby, the maximum limit is 10 images!"));
+        return message.reply(formatText("• الحد الأقصى 10 صور!"));
       }
 
       api.setMessageReaction("⏳", event.messageID, (err) => {}, true);
@@ -56,7 +56,7 @@ module.exports = {
 
       if (!res.data.status || !res.data.data.images || res.data.data.images.length === 0) {
         api.setMessageReaction("❌", event.messageID, (err) => {}, true);
-        return message.reply(formatText("• No images found for your search, Baby!"));
+        return message.reply(formatText("• لا توجد صور لبحثك!"));
       }
 
       const images = res.data.data.images;
@@ -78,9 +78,9 @@ module.exports = {
       api.setMessageReaction("✅", event.messageID, (err) => {}, true);
 
       const styledMsg = `‎🎀\n > ${senderName}\n\n` +
-        `• ` + formatText(`Baby, Pinterest v2 Results for: ${search}`) + `\n` +
-        `• ` + formatText(`Deducted: ${COST}`) + `\n` +
-        `• ` + formatText(`Balance: ${remaining} Baby`);
+        `• ` + formatText(`نتائج بنترست لـ: ${search}`) + `\n` +
+        `• ` + formatText(`المخصوم: ${COST}`) + `\n` +
+        `• ` + formatText(`الرصيد: ${remaining}`);
 
       return message.reply({
         body: styledMsg,
@@ -90,7 +90,7 @@ module.exports = {
     } catch (err) {
       api.setMessageReaction("❌", event.messageID, (err) => {}, true);
       console.error(err);
-      return message.reply(formatText("• API Error on Pinterest v2, Baby!"));
+      return message.reply(formatText("• خطأ في خدمة بنترست!"));
     }
   }
 };

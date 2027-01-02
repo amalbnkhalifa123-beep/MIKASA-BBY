@@ -29,7 +29,7 @@ module.exports = {
     const obfuscatedAuthor = String.fromCharCode(77, 97, 104, 77, 85, 68); 
     if (module.exports.config.author !== obfuscatedAuthor) {
       return api.sendMessage(
-        "You are not authorized to change the author name.\n",
+        "لا يحق لك تغيير اسم المطور.\n",
         event.threadID,
         event.messageID
       );
@@ -44,7 +44,7 @@ module.exports = {
         `${hadis.text}\n\n- ${hadis.source} 🖤`
       );
     } catch (err) {
-      message.reply("🥹error, contact ORVEN");
+      message.reply("🥹خطأ، تواصل مع ORVEN");
     }
   }
 };

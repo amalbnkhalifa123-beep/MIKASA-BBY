@@ -72,39 +72,39 @@ module.exports = {
     }
 
     const targetData = await usersData.get(targetID);
-    if (!targetData) return api.sendMessage(fancy("❌ User not found Baby."), threadID, messageID);
+    if (!targetData) return api.sendMessage(fancy("❌ المستخدم غير موجود."), threadID, messageID);
 
     // ---------------------- ADMIN SYSTEM ----------------------
     if (["add", "set"].includes(args[0]) && adminIDs.includes(senderID)) {
         const amount = parseAmount(args[amountArgIndex] || args[1]);
-        if (isNaN(amount)) return api.sendMessage(fancy("❌ Valid amount Baby."), threadID, messageID);
+        if (isNaN(amount)) return api.sendMessage(fancy("❌ أدخل مبلغًا صحيحًا."), threadID, messageID);
         if (args[0] === "add") targetData.money += amount;
         else targetData.money = amount;
         await usersData.set(targetID, targetData);
-        return api.sendMessage(fancy(`✅ ${args[0]}ed $${formatMoney(amount)} to ${targetData.name} Baby.`), threadID, messageID);
+        return api.sendMessage(fancy(`✅ تمت العملية (${args[0]}) بمبلغ $${formatMoney(amount)} على ${targetData.name}.`), threadID, messageID);
     }
 
     // ---------------------- TRANSFER (t / transfer) ----------------------
     if (["t", "transfer"].includes(args[0])) {
-      if (targetID === senderID) return api.sendMessage(fancy("❌ Target a user Baby."), threadID, messageID);
+      if (targetID === senderID) return api.sendMessage(fancy("❌ حدد مستخدمًا."), threadID, messageID);
       const senderData = await usersData.get(senderID);
       const amount = parseAmount(args[amountArgIndex] || args[1]);
-      if (isNaN(amount) || amount <= 0) return api.sendMessage(fancy("❌ Enter amount Baby."), threadID, messageID);
-      if (senderData.money < amount) return api.sendMessage(fancy("⚠️ No money Baby."), threadID, messageID);
+      if (isNaN(amount) || amount <= 0) return api.sendMessage(fancy("❌ أدخل المبلغ."), threadID, messageID);
+      if (senderData.money < amount) return api.sendMessage(fancy("⚠️ لا يوجد مال كافٍ."), threadID, messageID);
 
       senderData.money -= amount;
       targetData.money += amount;
       await usersData.set(senderID, senderData);
       await usersData.set(targetID, targetData);
-      return api.sendMessage(fancy(`✅ Sent $${formatMoney(amount)} to ${targetData.name} Baby.`), threadID, messageID);
+      return api.sendMessage(fancy(`✅ أُرسل $${formatMoney(amount)} إلى ${targetData.name}.`), threadID, messageID);
     }
 
     // ---------------------- REQUEST (r / request) ----------------------
     if (["r", "request"].includes(args[0])) {
-      if (targetID === senderID) return api.sendMessage(fancy("❌ Target a user Baby."), threadID, messageID);
+      if (targetID === senderID) return api.sendMessage(fancy("❌ حدد مستخدمًا."), threadID, messageID);
       const senderData = await usersData.get(senderID);
       return api.sendMessage({
-        body: fancy(`🙏 ${senderData.name} is asking for money. ${targetData.name}, reply with amount Baby.`),
+        body: fancy(`🙏 ${senderData.name} يطلب مالًا. ${targetData.name}، رد بالمبلغ.`),
         mentions: [{ tag: senderData.name, id: senderID }, { tag: targetData.name, id: targetID }]
       }, threadID, (err, info) => {
         global.GoatBot.onReply.set(info.messageID, {
@@ -130,16 +130,16 @@ module.exports = {
     const { senderID, body, threadID, messageID } = event;
     if (Reply.type === "request_payment" && senderID === Reply.author) {
       const amount = parseAmount(body);
-      if (isNaN(amount) || amount <= 0) return api.sendMessage(fancy("❌ Invalid Baby."), threadID, messageID);
+      if (isNaN(amount) || amount <= 0) return api.sendMessage(fancy("❌ غير صالح."), threadID, messageID);
       const giverData = await usersData.get(senderID);
       const requesterData = await usersData.get(Reply.requesterID);
-      if (giverData.money < amount) return api.sendMessage(fancy("⚠️ No funds Baby."), threadID, messageID);
+      if (giverData.money < amount) return api.sendMessage(fancy("⚠️ لا يوجد رصيد كافٍ."), threadID, messageID);
 
       giverData.money -= amount;
       requesterData.money += amount;
       await usersData.set(senderID, giverData);
       await usersData.set(Reply.requesterID, requesterData);
-      return api.sendMessage(fancy(`✅ Sent $${formatMoney(amount)} Baby.`), threadID, messageID);
+      return api.sendMessage(fancy(`✅ أُرسل $${formatMoney(amount)}.`), threadID, messageID);
     }
   }
 };

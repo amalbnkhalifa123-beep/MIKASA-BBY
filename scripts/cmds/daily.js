@@ -71,7 +71,7 @@ module.exports = {
                                 i == 4 ? getLang("thursday") :
                                 i == 3 ? getLang("wednesday") :
                                 i == 2 ? getLang("tuesday") : getLang("monday");
-                msg += `${dayName}: ${formatMoney(getCoin)} 𝒄𝒐𝒊𝒏𝒔\n`;
+                msg += `${dayName}: ${formatMoney(getCoin)} عملة\n`;
             }
             return message.reply(msg);
         }

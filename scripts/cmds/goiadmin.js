@@ -14,7 +14,7 @@ onChat: function({ api, event }) {
 		var aid = ["61567256940629"];
 		for (const id of aid) {
 		if ( Object.keys(event.mentions) == id) {
-			var msg = ["ORVEN বস এখন  বিজি জা বলার আমাকে বলতে পারেন_!!😼🥰","এতো মিনশন নাহ দিয়া সিংগেল ORVEN রে একটা গফ দে 😒 😏","Mantion_না দিয়ে সিরিয়াস প্রেম করতে চাইলে ইনবক্স","মেনশন দিসনা পারলে একটা গফ দে","Mantion_দিস না বাঁলপাঁক্না ORVEN প্রচুর বিজি 🥵🥀🤐"];
+			var msg = ["البوس ORVEN مشغول الآن، قل لي ما تريد_!!😼🥰","بدل كل هالمنشنات جيب له حبيبة 😒 😏","لا تمنشن، وإذا تبي حب جدي تعال الخاص","لا تمنشنه، جيب له حبيبة إن قدرت","لا تمنشن، ORVEN مشغول جدًا 🥵🥀🤐"];
 			return api.sendMessage({body: msg[Math.floor(Math.random()*msg.length)]}, event.threadID, event.messageID);
 		}
 		}}

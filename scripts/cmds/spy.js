@@ -42,13 +42,13 @@ module.exports = {
       let genderText;
       switch (userInfo[uid].gender) {
         case 1:
-          genderText = "Girl 🙋‍♀️";
+          genderText = "أنثى 🙋‍♀️";
           break;
         case 2:
-          genderText = "Boy 🙋";
+          genderText = "ذكر 🙋";
           break;
         default:
-          genderText = "Gay 🤷";
+          genderText = "غير محدد 🤷";
       }
 
       const userData = await usersData.get(uid);
@@ -63,22 +63,22 @@ module.exports = {
       const babyTeach = 0;
 
       const info = `
-╭━━━[ 💫 𝐔𝐒𝐄𝐑 𝐈𝐍𝐅𝐎 💫 ]━━━╮
-┃ 👤 𝐍𝐚𝐦𝐞: ❀ ${userInfo[uid].name}
-┃ 🌟 𝐆𝐞𝐧𝐝𝐞𝐫: ♡ ${genderText}
-┃ 🆔 𝐔𝐈𝐃: ✧ ${uid}
-┃ 💼 𝐂𝐥𝐚𝐬𝐬: ✦ ${position ? position?.toUpperCase() : "Normal User🥺"}
-┃ 🌐 𝐔𝐬𝐞𝐫𝐧𝐚𝐦𝐞: ✪ ${userInfo[uid].vanity || "None"}
-┃ 🔗 𝐏𝐫𝐨𝐟𝐢𝐥𝐞 𝐔𝐑𝐋: ✿ ${userInfo[uid].profileUrl}
-┃ ✨ 𝐁𝐢𝐫𝐭𝐡𝐝𝐚𝐲: ❁ ${userInfo[uid].isBirthday !== false ? userInfo[uid].isBirthday : "Private"}
-┃ 🏷️ 𝐍𝐢𝐜𝐤𝐧𝐚𝐦𝐞: ❂ ${userInfo[uid].alternateName || "None"}
-┃ 🤖 𝐅𝐫𝐢𝐞𝐧𝐝 𝐰𝐢𝐭𝐡 𝐁𝐨𝐭: ♡ ${userInfo[uid].isFriend ? "Yes✅" : "No❎"}
+╭━━━[ 💫 معلومات المستخدم 💫 ]━━━╮
+┃ 👤 الاسم: ❀ ${userInfo[uid].name}
+┃ 🌟 الجنس: ♡ ${genderText}
+┃ 🆔 المعرف: ✧ ${uid}
+┃ 💼 الرتبة: ✦ ${position ? position?.toUpperCase() : "مستخدم عادي🥺"}
+┃ 🌐 اسم المستخدم: ✪ ${userInfo[uid].vanity || "None"}
+┃ 🔗 رابط الحساب: ✿ ${userInfo[uid].profileUrl}
+┃ ✨ عيد الميلاد: ❁ ${userInfo[uid].isBirthday !== false ? userInfo[uid].isBirthday : "خاص"}
+┃ 🏷️ اللقب: ❂ ${userInfo[uid].alternateName || "None"}
+┃ 🤖 صديق البوت: ♡ ${userInfo[uid].isFriend ? "نعم✅" : "لا❎"}
 ╰━━━━━━━━━━━━━━━━━━━━━━╯
-╭━━━[ 𝗨𝗦𝗘𝗥 𝗦𝗧𝗔𝗧𝗦 ]━━━╮
-┃ ✦ 𝗠𝗼𝗻𝗲𝘆: $${formatMoney(money)}
-┃ ✦ 𝗥𝗮𝗻𝗸: #${rank}/${allUser.length}
-┃ ✦ 𝗠𝗼𝗻𝗲𝘆 𝗥𝗮𝗻𝗸: #${moneyRank}/${allUser.length}
-┃ ✦ 𝗕𝗮𝗯𝘆 𝗧𝗲𝗮𝗰𝗵: ${babyTeach || 0}
+╭━━━[ إحصائيات المستخدم ]━━━╮
+┃ ✦ المال: $${formatMoney(money)}
+┃ ✦ الترتيب: #${rank}/${allUser.length}
+┃ ✦ ترتيب المال: #${moneyRank}/${allUser.length}
+┃ ✦ تعليم بيبي: ${babyTeach || 0}
 ╰━━━━━━━━━━━━━━━━━━━━━━╯`;
 
       message.reply({
@@ -87,7 +87,7 @@ module.exports = {
       });
     } catch (err) {
       console.log(err);
-      message.reply("❌ Something went wrong while fetching user info.");
+      message.reply("❌ حدث خطأ أثناء جلب معلومات المستخدم.");
     }
   },
 };

@@ -61,7 +61,7 @@ module.exports = {
       const targetName = await usersData.getName(targetUID);
       
       return message.reply({
-        body: `• 𝐁𝐞𝐡𝐨𝐥𝐝 𝐭𝐡𝐞 𝐍𝐞𝐰 𝐊𝐢𝐧𝐠! 👑\n• 𝐁𝐚𝐛𝐲, 𝐭𝐡𝐞 𝐜𝐫𝐨𝐰𝐧 𝐟𝐢𝐭𝐬 ${targetName} 𝐩𝐞𝐫𝐟𝐞𝐜𝐭𝐥𝐲! 😼🔥`,
+        body: `• شاهدوا الملك الجديد! 👑\n• التاج يليق بـ ${targetName} تمامًا! 😼🔥`,
         attachment: fs.createReadStream(tmpPath)
       }, () => {
           try { fs.unlinkSync(tmpPath); } catch (e) {}
@@ -69,7 +69,7 @@ module.exports = {
 
     } catch (err) {
       console.error(err);
-      message.reply("Something went wrong, Baby!");
+      message.reply("حدث خطأ ما!");
     }
   }
 };

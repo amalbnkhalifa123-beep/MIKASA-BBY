@@ -43,33 +43,33 @@ module.exports = {
       const seconds = String(Math.floor(uptime % 60)).padStart(2, "0");
 
       const msg =
-`SYSTEM INFORMATION
+`معلومات النظام
 
-CPU
-• Model: ${cpuData.manufacturer} ${cpuData.brand}
-• Speed: ${cpuData.speed} GHz
-• Cores: ${cpuData.cores}
-• Physical Cores: ${cpuData.physicalCores}
-• Temperature: ${cpuTemp.main} °C
-• Load: ${loadData.currentLoad.toFixed(1)} %
+المعالج
+• الطراز: ${cpuData.manufacturer} ${cpuData.brand}
+• السرعة: ${cpuData.speed} GHz
+• الأنوية: ${cpuData.cores}
+• الأنوية الفعلية: ${cpuData.physicalCores}
+• الحرارة: ${cpuTemp.main} °C
+• الحمل: ${loadData.currentLoad.toFixed(1)} %
 
-Memory
-• Slot Size: ${this.formatBytes(memLayout[0].size)}
-• Type: ${memLayout[0].type}
-• Total: ${this.formatBytes(mem.total)}
-• Available: ${this.formatBytes(mem.available)}
+الذاكرة
+• حجم الشريحة: ${this.formatBytes(memLayout[0].size)}
+• النوع: ${memLayout[0].type}
+• الإجمالي: ${this.formatBytes(mem.total)}
+• المتاح: ${this.formatBytes(mem.available)}
 
-Disk
-• Name: ${diskInfo[0].name}
-• Size: ${this.formatBytes(diskInfo[0].size)}
-• Type: ${diskInfo[0].type}
+القرص
+• الاسم: ${diskInfo[0].name}
+• الحجم: ${this.formatBytes(diskInfo[0].size)}
+• النوع: ${diskInfo[0].type}
 
-Operating System
-• Platform: ${os.platform}
-• Build: ${os.build}
+نظام التشغيل
+• المنصة: ${os.platform}
+• الإصدار: ${os.build}
 
-Uptime: ${hours}:${minutes}:${seconds}
-Ping: ${Date.now() - timeStart} ms`;
+مدة التشغيل: ${hours}:${minutes}:${seconds}
+البينغ: ${Date.now() - timeStart} ms`;
 
       const images = [
         "https://i.imgur.com/u1WkhXi.jpg",
@@ -103,7 +103,7 @@ Ping: ${Date.now() - timeStart} ms`;
 
     } catch (err) {
       console.error(err);
-      api.sendMessage("Error occurred while gathering system info.", event.threadID);
+      api.sendMessage("حدث خطأ أثناء جمع معلومات النظام.", event.threadID);
     }
   }
 };

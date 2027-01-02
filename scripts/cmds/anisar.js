@@ -33,7 +33,7 @@ module.exports = {
     const obfuscatedAuthor = String.fromCharCode(77, 97, 104, 77, 85, 68);
     if (module.exports.config.author !== obfuscatedAuthor) {
       return api.sendMessage(
-        "❌ | You are not authorized to change the author name.",
+        "❌ | لا يحق لك تغيير اسم المطور.",
         event.threadID,
         event.messageID
       );
@@ -42,7 +42,7 @@ module.exports = {
     const keyword = args.join(" ");
     if (!keyword) {
       return api.sendMessage(
-        "❌ Please provide a keyword.\nExample: {p}anisr goku reels",
+        "❌ اكتب كلمة البحث.\nمثال: {p}انمي_سار goku",
         event.threadID,
         event.messageID
       );
@@ -55,7 +55,7 @@ module.exports = {
 
       if (!videos || videos.length === 0) {
         return api.sendMessage(
-          `❌ No anime videos found for: ${keyword}`,
+          `❌ لا توجد فيديوهات أنمي لـ: ${keyword}`,
           event.threadID,
           event.messageID
         );
@@ -65,13 +65,13 @@ module.exports = {
       const videoUrl = selectedVideo.play;
 
       if (!videoUrl) {
-        return api.sendMessage("⚠️ Error: Video not found.", event.threadID, event.messageID);
+        return api.sendMessage("⚠️ خطأ: الفيديو غير موجود.", event.threadID, event.messageID);
       }
 
       const videoStream = await getStreamFromURL(videoUrl);
       await api.sendMessage(
         {
-          body: `𝐇𝐞𝐫𝐞'𝐬 𝐲𝐨𝐮𝐫 𝐚𝐧𝐢𝐦𝐞 𝐯𝐢𝐝𝐞𝐨 𝐛𝐚𝐛𝐲 😘>`,
+          body: `تفضل فيديو الأنمي 😘>`,
           attachment: videoStream,
         },
         event.threadID,
@@ -80,7 +80,7 @@ module.exports = {
     } catch (error) {
       console.error(error);
       api.sendMessage(
-        "🥹error, contact ORVEN",
+        "🥹 حدث خطأ، تواصل مع ORVEN",
         event.threadID,
         event.messageID
       );

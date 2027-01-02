@@ -35,7 +35,7 @@ module.exports = {
 
       // BROKE CHECK Baby
       if (balance < COST) {
-        return message.reply(`‎🎀\n > ${senderName}\n\n` + formatText(`• Baby, You need ${COST} coin to use this command! Use daily /quiz and Other game and come again!`));
+        return message.reply(`‎🎀\n > ${senderName}\n\n` + formatText(`• تحتاج ${COST} عملة لاستخدام هذا الأمر! العب المسابقات وارجع!`));
       }
 
       // Determine target
@@ -51,10 +51,10 @@ module.exports = {
       } else if (event.type === "message_reply") {
         targetID = event.messageReply.senderID;
       } else {
-        return message.reply(formatText("• Please tag or reply to someone, Baby!"));
+        return message.reply(formatText("• منشن أو رد على شخص!"));
       }
 
-      if (targetID === senderID) return message.reply(formatText("• You can't arrest yourself, Baby!"));
+      if (targetID === senderID) return message.reply(formatText("• لا يمكنك اعتقال نفسك!"));
 
       // React with ⏳ Baby
       api.setMessageReaction("⏳", event.messageID, (err) => {}, true);
@@ -69,9 +69,9 @@ module.exports = {
       api.setMessageReaction("✅", event.messageID, (err) => {}, true);
 
       const styledMsg = `‎🎀\n > ${senderName}\n\n` +
-        `• ` + formatText(`Baby, ${targetName} is under arrest!`) + `\n` +
-        `• ` + formatText(`Deducted: ${COST}`) + `\n` +
-        `• ` + formatText(`Balance: ${remainingBalance} Baby`);
+        `• ` + formatText(`${targetName} رهن الاعتقال!`) + `\n` +
+        `• ` + formatText(`المخصوم: ${COST}`) + `\n` +
+        `• ` + formatText(`الرصيد: ${remainingBalance}`);
 
       return message.reply({
         body: styledMsg,
@@ -82,7 +82,7 @@ module.exports = {
 
     } catch (err) {
       api.setMessageReaction("❌", event.messageID, (err) => {}, true);
-      message.reply(formatText("• Something went wrong, Baby!"));
+      message.reply(formatText("• حدث خطأ!"));
     }
   }
 };

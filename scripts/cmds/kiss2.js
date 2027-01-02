@@ -36,7 +36,7 @@ module.exports = {
         id => id !== senderID
       );
       if (members.length === 0)
-        return message.reply("❗ No one found to kiss.");
+        return message.reply("❗ لا يوجد أحد لتقبيله.");
 
       targetID = members[Math.floor(Math.random() * members.length)];
     }
@@ -117,8 +117,8 @@ module.exports = {
       // 💬 Text
       const text =
         senderID === targetID
-          ? "Kissing yourself? Interesting choice 😳💋"
-          : "Muuuaaaah 💋❤️";
+          ? "تقبل نفسك؟ اختيار غريب 😳💋"
+          : "ممممواه 💋❤️";
 
       // ✉️ Send
       await message.reply(
@@ -134,7 +134,7 @@ module.exports = {
 
     } catch (err) {
       console.error("Error in kiss command:", err);
-      message.reply("⚠️ Failed to generate the kiss image.");
+      message.reply("⚠️ تعذر إنشاء صورة القبلة.");
     }
   }
 };

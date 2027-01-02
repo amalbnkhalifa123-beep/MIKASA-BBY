@@ -45,12 +45,12 @@ module.exports = {
             try {
                 if (logMessageType == "log:subscribe") {
                     const threadInfo = await api.getThreadInfo(threadID);
-                    threadName = threadInfo.threadName || "Unnamed Group";
+                    threadName = threadInfo.threadName || "مجموعة بلا اسم";
                     const authorName = await usersData.getName(author);
                     msg += getLang("added", authorName);
                 } else {
                     const threadData = await threadsData.get(threadID);
-                    threadName = threadData.threadName || "Unnamed Group";
+                    threadName = threadData.threadName || "مجموعة بلا اسم";
                     const authorName = await usersData.getName(author);
                     msg += getLang("kicked", authorName);
                 }

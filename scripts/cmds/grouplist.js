@@ -25,15 +25,15 @@ module.exports = {
 
       if (!groups.length) {
         return api.sendMessage(
-          "❌ 𝐍𝐨 𝐠𝐫𝐨𝐮𝐩𝐬 𝐟𝐨𝐮𝐧𝐝 𝐟𝐨𝐫 𝐭𝐡𝐞 𝐛𝐨𝐭",
+          "❌ لا توجد مجموعات للبوت",
           event.threadID,
           event.messageID
         );
       }
 
       let msg =
-`╭─〔 🤖 𝐁𝐎𝐓 𝐆𝐑𝐎𝐔𝐏 𝐋𝐈𝐒𝐓 〕─╮
-│ 📊 𝐓𝐨𝐭𝐚𝐥 𝐆𝐫𝐨𝐮𝐩𝐬: ${groups.length}
+`╭─〔 🤖 قائمة مجموعات البوت 〕─╮
+│ 📊 عدد المجموعات: ${groups.length}
 ╰────────────────╯
 
 `;
@@ -41,14 +41,14 @@ module.exports = {
       let groupMap = [];
 
       groups.forEach((group, i) => {
-        msg += `「 ${i + 1} 」➤ 𝐆𝐫𝐨𝐮𝐩: ${group.name || "𝐔𝐧𝐧𝐚𝐦𝐞𝐝 𝐆𝐫𝐨𝐮𝐩"}\n`;
+        msg += `「 ${i + 1} 」➤ المجموعة: ${group.name || "بلا اسم"}\n`;
         groupMap.push({
           index: i + 1,
           threadID: group.threadID
         });
       });
 
-      msg += `\n💬 𝐑𝐞𝐩𝐥𝐲 𝐰𝐢𝐭𝐡 𝐚 𝐧𝐮𝐦𝐛𝐞𝐫 𝐭𝐨 𝐯𝐢𝐞𝐰 𝐟𝐮𝐥𝐥 𝐠𝐫𝐨𝐮𝐩 𝐢𝐧𝐟𝐨`;
+      msg += `\n💬 رد برقم لعرض معلومات المجموعة`;
 
       api.sendMessage(
         msg,
@@ -71,7 +71,7 @@ module.exports = {
     } catch (err) {
 
       api.sendMessage(
-        "❌ 𝐅𝐚𝐢𝐥𝐞𝐝 𝐭𝐨 𝐥𝐨𝐚𝐝 𝐠𝐫𝐨𝐮𝐩 𝐥𝐢𝐬𝐭",
+        "❌ تعذر تحميل قائمة المجموعات",
         event.threadID,
         event.messageID
       );
@@ -95,7 +95,7 @@ module.exports = {
 
       const admins = info.adminIDs.map(admin => {
         const user = info.userInfo.find(u => u.id == admin.id);
-        return user ? `• ${user.name}` : "• Unknown";
+        return user ? `• ${user.name}` : "• غير معروف";
       }).join("\n");
 
       const members = info.userInfo
@@ -105,28 +105,28 @@ module.exports = {
 
       const more =
         info.userInfo.length > 15
-          ? `\n…𝐀𝐧𝐝 ${info.userInfo.length - 15} 𝐦𝐨𝐫𝐞 𝐦𝐞𝐦𝐛𝐞𝐫𝐬`
+          ? `\n…و ${info.userInfo.length - 15} عضو آخر`
           : "";
 
       const text =
-`╭─〔 📊 𝐆𝐑𝐎𝐔𝐏 𝐈𝐍𝐅𝐎 〕─╮
+`╭─〔 📊 معلومات المجموعة 〕─╮
 
-📛 𝐍𝐚𝐦𝐞: ${info.threadName}
-🆔 𝐓𝐡𝐫𝐞𝐚𝐝 𝐈𝐃: ${info.threadID}
+📛 الاسم: ${info.threadName}
+🆔 المعرف: ${info.threadID}
 
-👥 𝐓𝐨𝐭𝐚𝐥 𝐌𝐞𝐦𝐛𝐞𝐫𝐬: ${info.participantIDs.length}
+👥 عدد الأعضاء: ${info.participantIDs.length}
 
-👑 𝐀𝐝𝐦𝐢𝐧𝐬:
-${admins || "• None"}
+👑 المشرفون:
+${admins || "• لا يوجد"}
 
-👥 𝐌𝐞𝐦𝐛𝐞𝐫𝐬 (Preview)
+👥 الأعضاء (عينة)
 ${members}${more}
 
-📌 𝐀𝐩𝐩𝐫𝐨𝐯𝐚𝐥 𝐌𝐨𝐝𝐞: ${info.approvalMode ? "𝐎𝐍" : "𝐎𝐅𝐅"}
+📌 وضع الموافقة: ${info.approvalMode ? "مفعل" : "متوقف"}
 
-🖼️ 𝐆𝐫𝐨𝐮𝐩 𝐏𝐡𝐨𝐭𝐨: ${info.imageSrc ? "𝐀𝐯𝐚𝐢𝐥𝐚𝐛𝐥𝐞" : "𝐍𝐨𝐧𝐞"}
+🖼️ صورة المجموعة: ${info.imageSrc ? "متوفرة" : "لا توجد"}
 
-🤖 𝐁𝐨𝐭 𝐒𝐭𝐚𝐭𝐮𝐬: 𝐀𝐜𝐭𝐢𝐯𝐞
+🤖 حالة البوت: نشط
 
 ╰────────────────╯`;
 
@@ -136,7 +136,7 @@ ${members}${more}
 
         api.sendMessage(
           {
-            body: "🖼️ 𝐆𝐫𝐨𝐮𝐩 𝐏𝐡𝐨𝐭𝐨",
+            body: "🖼️ صورة المجموعة",
             attachment: await global.utils.getStreamFromURL(info.imageSrc)
           },
           event.threadID,
@@ -149,7 +149,7 @@ ${members}${more}
     } catch (err) {
 
       api.sendMessage(
-        "❌ 𝐂𝐨𝐮𝐥𝐝 𝐧𝐨𝐭 𝐟𝐞𝐭𝐜𝐡 𝐠𝐫𝐨𝐮𝐩 𝐢𝐧𝐟𝐨",
+        "❌ تعذر جلب معلومات المجموعة",
         event.threadID,
         event.messageID
       );

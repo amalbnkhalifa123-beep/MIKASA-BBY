@@ -11,7 +11,7 @@ module.exports.config = {
   author: "dipto",
   countDown: 0,
   role: 0,
-  description: "better then all sim simi",
+  description: "أحسن من كل السيمي",
   category: "chat",
   guide: {
     en: "{pn} [anyMessage]"
@@ -27,7 +27,7 @@ module.exports.onStart = async ({ api, event, args, usersData }) => {
   try {
 
     if (!args[0]) {
-      const ran = ["Bolo baby", "hum", "type help baby", "type !baby hi"];
+      const ran = ["قل يا حلو", "hum", "اكتب مساعدة يا حلو", "اكتب !بيبي هلا"];
       return api.sendMessage(ran[Math.floor(Math.random() * ran.length)], event.threadID, event.messageID);
     }
 
@@ -45,7 +45,7 @@ module.exports.onStart = async ({ api, event, args, usersData }) => {
 
     if (args[0] === 'list') {
       const d = (await axios.get(`${link}?list=all`)).data;
-      return api.sendMessage(`❇️ | Total Teach = ${d.length || "api off"}\n♻️ | Total Response = ${d.responseLength || "api off"}`, event.threadID, event.messageID);
+      return api.sendMessage(`❇️ | مجموع التعليم = ${d.length || "الخدمة متوقفة"}\n♻️ | مجموع الردود = ${d.responseLength || "الخدمة متوقفة"}`, event.threadID, event.messageID);
     }
 
     if (args[0] === 'msg') {
@@ -65,7 +65,7 @@ module.exports.onStart = async ({ api, event, args, usersData }) => {
       final = comd.replace("teach ", "");
       const re = await axios.get(`${link}?teach=${final}&reply=${command}&senderID=${uid}&threadID=${event.threadID}`);
       const tex = re.data.message;
-      return api.sendMessage(`✅ Replies added ${tex}`, event.threadID, event.messageID);
+      return api.sendMessage(`✅ تمت إضافة الردود ${tex}`, event.threadID, event.messageID);
     }
 
     const d = (await axios.get(`${link}?text=${dipto}&senderID=${uid}&font=1`)).data.reply;
@@ -81,7 +81,7 @@ module.exports.onStart = async ({ api, event, args, usersData }) => {
 
   } catch (e) {
     console.log(e);
-    api.sendMessage("Check console for error", event.threadID, event.messageID);
+    api.sendMessage("افحص الطرفية للخطأ", event.threadID, event.messageID);
   }
 };
 
@@ -102,7 +102,7 @@ module.exports.onReply = async ({ api, event }) => {
     }, event.messageID);
 
   } catch (err) {
-    return api.sendMessage(`Error: ${err.message}`, event.threadID, event.messageID);
+    return api.sendMessage(`خطأ: ${err.message}`, event.threadID, event.messageID);
   }
 };
 
@@ -122,32 +122,33 @@ module.exports.onChat = async ({ api, event, message }) => {
       body.startsWith("hello") ||
       body.startsWith("জান") ||
       body.startsWith("জানু") ||
-      body.startsWith("বট")
+      body.startsWith("বট") ||
+      ["بيبي", "بوت", "ميكاسا", "مرحبا", "هلا"].includes(body.split(/\s+/)[0])
     ) {
 
       const arr = body.replace(/^\S+\s*/, "");
 
       const randomReplies = [
-        "হুম বলো জান 😍",
-        "শুধু মাত্র ভদ্রতার খাতিরেই  নাড়িদের সাথে চলাফেরা করি, নইলে পুরুষ সঙি সর্বদাই পছন্দনীয়  🦆",
-        "Yes baby I am here",
-        "কি দরকার?",
-        "কি বলবা বলো আমি শুনতেছি 👂",
-        "Yes Madam 🐥",
-        " tuki 👀",
-        "কি খবর?",
-        "ধুর কানা 😐",
-        "Hi",
-        "আতা গাছে তোতা পাখি নাড়িকেল গাছে ডাব, আমি তোরে বিয়ে করমু কি করবে তোর বাপ 😼",
-        "কিরে ছাপরি 🤡🤡",
-        "তোর কথা কেউ শুনে না আমি কেন শুনবো 😹",
-        "তোর কথা কেউ শুনে না আমি কেন সুনবো 😂",
-        "Over acting er Jnno 5 Tk kata 🐤",
-        "Yes mikasa here",
+        "هممم قل يا روحي 😍",
+        "أمشي مع البنات من باب الأدب بس 🦆",
+        "نعم يا حلو أنا هنا",
+        "وش تبغى؟",
+        "قل وش عندك، أنا أسمعك 👂",
+        "نعم يا مدام 🐥",
+        "هلا 👀",
+        "إيش الأخبار؟",
+        "يا أعمى 😐",
+        "أهلين",
+        "على الشجرة ببغاء وعلى النخلة تمر، لو تزوجتك وش يسوي أبوك 😼",
+        "هلا يا فاضي 🤡🤡",
+        "محد يسمع كلامك، ليه أسمعك أنا 😹",
+        "محد يسمعك، وأنا ليش أسمع 😂",
+        "على التمثيل الزايد غرامة 🐤",
+        "نعم، ميكاسا هنا",
         "🐤🐤🐤🐤",
-        "আমি শুনতেছি 👀",
-        "Kire vuski Dakis ken? ",
-        "৩৩ তারিখ আমার বিয়ে 🐤"
+        "أنا أسمعك 👀",
+        "ليش تناديني؟ ",
+        "فرحي يوم 33 في الشهر 🐤"
       ];
 
       if (!arr) {
@@ -187,6 +188,6 @@ module.exports.onChat = async ({ api, event, message }) => {
     }
 
   } catch (err) {
-    return api.sendMessage(`Error: ${err.message}`, event.threadID, event.messageID);
+    return api.sendMessage(`خطأ: ${err.message}`, event.threadID, event.messageID);
   }
 };

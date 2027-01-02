@@ -26,7 +26,7 @@ module.exports = {
       const randomWord = response.data.word;
       const shuffledWord = shuffleWord(randomWord);
 
-      message.reply(`𝐆𝐮𝐞𝐬𝐬 𝐭𝐡𝐞 𝐰𝐨𝐫𝐝: "${shuffledWord}" ?`, (err, info) => {
+      message.reply(`خمن الكلمة (بالإنجليزية): "${shuffledWord}" ؟`, (err, info) => {
         if (!err) {
           global.GoatBot.onReply.set(info.messageID, {
             commandName,
@@ -37,7 +37,7 @@ module.exports = {
         }
       });
     } catch (err) {
-      message.reply("Failed to fetch a word from the API.");
+      message.reply("تعذر جلب كلمة.");
     }
   },
 
@@ -45,7 +45,7 @@ module.exports = {
     const { author, answer, messageID } = Reply;
 
     if (event.senderID !== author)
-      return message.reply("Not your turn baka 🐸🦎");
+      return message.reply("ليس دورك يا باكا 🐸🦎");
 
     if (formatText(event.body) === formatText(answer)) {
       const reward = 100;
@@ -53,10 +53,10 @@ module.exports = {
 
       message.unsend(messageID);
 
-      message.reply(`✅ | Correct baby.\nYou won ${reward}$`);
+      message.reply(`✅ | صحيح يا حلو.\nربحت ${reward}$`);
     } else {
       message.unsend(messageID);
-      message.reply(`❌ | Wrong Answer baby\nThe Correct answer was: ${answer}`);
+      message.reply(`❌ | خطأ يا حلو\nالإجابة الصحيحة: ${answer}`);
     }
   }
 };

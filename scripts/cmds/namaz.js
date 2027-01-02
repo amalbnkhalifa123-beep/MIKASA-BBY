@@ -34,10 +34,10 @@ module.exports = {
         return message.reply(response.data.message);
       }
 
-      return message.reply(`No prayer times available for ${city}.`);
+      return message.reply(`لا تتوفر أوقات صلاة لـ ${city}.`);
     } catch (error) {
       console.error(error);
-      return message.reply("Error fetching prayer times. Please try again later.");
+      return message.reply("خطأ في جلب أوقات الصلاة، حاول لاحقًا.");
     }
   }
 };

@@ -100,8 +100,8 @@ module.exports = {
     // ----------------- 3. ITEM DATABASE -----------------
     const ITEM_DB = {
       common: [
-        { name: "Fresh Fish", emoji: "🐟", price: 50 },
-        { name: "Rice Bag", emoji: "🍚", price: 30 },
+        { name: "سمك طازج", emoji: "🐟", price: 50 },
+        { name: "كيس أرز", emoji: "🍚", price: 30 },
         { name: "Vegetables", emoji: "🥬", price: 25 },
         { name: "Milk", emoji: "🥛", price: 40 },
         { name: "Eggs", emoji: "🥚", price: 35 }
@@ -112,8 +112,8 @@ module.exports = {
         { name: "Headphones", emoji: "🎧", price: 1200 }
       ],
       luxury: [
-        { name: "Gold Necklace", emoji: "📿", price: 50000 },
-        { name: "Diamond Ring", emoji: "💍", price: 120000 }
+        { name: "قلادة ذهب", emoji: "📿", price: 50000 },
+        { name: "خاتم ألماس", emoji: "💍", price: 120000 }
       ]
     };
 
@@ -134,7 +134,7 @@ module.exports = {
       }
       
       if (!ITEM_DB[category]) {
-        return api.sendMessage(fancy("❌ 𝑰𝒏𝒗𝒂𝒍𝒊𝒅 𝒄𝒂𝒕𝒆𝒈𝒐𝒓𝒚!"), threadID, messageID);
+        return api.sendMessage(fancy("❌ فئة غير صالحة!"), threadID, messageID);
       }
       
       const items = ITEM_DB[category];
@@ -167,7 +167,7 @@ module.exports = {
       const itemName = args.slice(1, -1).join(" ");
       
       if (!itemName || isNaN(price) || price <= 0) {
-        return api.sendMessage(fancy("❌ 𝑼𝒔𝒂𝒈𝒆: market sell [item name] [price]"), threadID, messageID);
+        return api.sendMessage(fancy("❌ الاستخدام: سوق sell [اسم العنصر] [السعر]"), threadID, messageID);
       }
       
       const listingID = Math.random().toString(36).substring(2, 7).toUpperCase();
@@ -186,14 +186,14 @@ module.exports = {
     // ----------------- 6. VIEW LISTINGS -----------------
     if (sub === "list") {
       if (activeListings.size === 0) {
-        return api.sendMessage(fancy("🏙️ 𝑵𝒐 𝒊𝒕𝒆𝒎𝒔 𝒂𝒗𝒂𝒊𝒍𝒂𝒃𝒍𝒆 𝒊𝒏 𝒕𝒉𝒆 𝒎𝒂𝒓𝒌𝒆𝒕!"), threadID, messageID);
+        return api.sendMessage(fancy("🏙️ لا توجد عناصر في السوق!"), threadID, messageID);
       }
       
       let listMsg = `🏪 ${fancy("𝑴𝑨𝑹𝑲𝑬𝑻 𝑳𝑰𝑺𝑻𝑰𝑵𝑮𝑺")} 🏪\n━━━━━━━━━━━━━━━━━━\n`;
       
       activeListings.forEach((listing, id) => {
         const timeAgo = Math.floor((Date.now() - listing.time) / 60000);
-        listMsg += `🆔 ${fancy(id)} | 📦 ${fancy(listing.item)}\n💰 ${fancy(listing.price.toLocaleString())} | 👤 ${fancy(listing.ownerName)}\n⏰ ${timeAgo} mins ago\n━━━━━━━━━━━━━━━━━━\n`;
+        listMsg += `🆔 ${fancy(id)} | 📦 ${fancy(listing.item)}\n💰 ${fancy(listing.price.toLocaleString())} | 👤 ${fancy(listing.ownerName)}\n⏰ منذ ${timeAgo} دقيقة\n━━━━━━━━━━━━━━━━━━\n`;
       });
       
       listMsg += `${fancy("𝑼𝒔𝒆: market buy [ID] 𝒕𝒐 𝒑𝒖𝒓𝒄𝒉𝒂𝒔𝒆")}`;
@@ -207,15 +207,15 @@ module.exports = {
       const listing = activeListings.get(listingID);
       
       if (!listing) {
-        return api.sendMessage(fancy("❌ 𝑰𝒏𝒗𝒂𝒍𝒊𝒅 𝒍𝒊𝒔𝒕𝒊𝒏𝒈 𝑰𝑫!"), threadID, messageID);
+        return api.sendMessage(fancy("❌ معرف العرض غير صالح!"), threadID, messageID);
       }
       
       if (listing.ownerID === senderID) {
-        return api.sendMessage(fancy("❌ 𝒀𝒐𝒖 𝒄𝒂𝒏'𝒕 𝒃𝒖𝒚 𝒚𝒐𝒖𝒓 𝒐𝒘𝒏 𝒊𝒕𝒆𝒎!"), threadID, messageID);
+        return api.sendMessage(fancy("❌ لا يمكنك شراء عنصرك!"), threadID, messageID);
       }
       
       if (user.money < listing.price) {
-        return api.sendMessage(fancy(`❌ 𝑰𝒏𝒔𝒖𝒇𝒇𝒊𝒄𝒊𝒆𝒏𝒕 𝒇𝒖𝒏𝒅𝒔! 𝑵𝒆𝒆𝒅: ${listing.price.toLocaleString()}`), threadID, messageID);
+        return api.sendMessage(fancy(`❌ رصيد غير كافٍ! تحتاج: ${listing.price.toLocaleString()}`), threadID, messageID);
       }
       
       const seller = await usersData.get(listing.ownerID);
@@ -262,7 +262,7 @@ module.exports = {
       
       if (Date.now() - userStats.lastHunt < cooldown) {
         const remaining = Math.ceil((cooldown - (Date.now() - userStats.lastHunt)) / 60000);
-        return api.sendMessage(fancy(`⏳ 𝑯𝒖𝒏𝒕𝒊𝒏𝒈 𝒄𝒐𝒐𝒍𝒅𝒐𝒘𝒏! 𝑻𝒓𝒚 𝒂𝒈𝒂𝒊𝒏 𝒊𝒏 ${remaining} 𝒎𝒊𝒏𝒖𝒕𝒆𝒔`), threadID, messageID);
+        return api.sendMessage(fancy(`⏳ انتظر قبل الصيد! حاول بعد ${remaining} دقيقة`), threadID, messageID);
       }
       
       userStats.lastHunt = Date.now();
@@ -291,11 +291,11 @@ module.exports = {
       const amount = parseInt(args[1]);
       
       if (isNaN(amount) || amount <= 0) {
-        return api.sendMessage(fancy("❌ 𝑰𝒏𝒗𝒂𝒍𝒊𝒅 𝒂𝒎𝒐𝒖𝒏𝒕!"), threadID, messageID);
+        return api.sendMessage(fancy("❌ مبلغ غير صالح!"), threadID, messageID);
       }
       
       if (user.money < amount) {
-        return api.sendMessage(fancy(`❌ 𝑰𝒏𝒔𝒖𝒇𝒇𝒊𝒄𝒊𝒆𝒏𝒕 𝒇𝒖𝒏𝒅𝒔! 𝑵𝒆𝒆𝒅: ${amount.toLocaleString()}`), threadID, messageID);
+        return api.sendMessage(fancy(`❌ رصيد غير كافٍ! تحتاج: ${amount.toLocaleString()}`), threadID, messageID);
       }
       
       const profitChance = 0.6 + (userStats.skills.investment * 0.002);
@@ -328,13 +328,13 @@ module.exports = {
       const mentions = Object.keys(event.mentions);
       
       if (mentions.length === 0) {
-        return api.sendMessage(fancy("❌ 𝑷𝒍𝒆𝒂𝒔𝒆 𝒎𝒆𝒏𝒕𝒊𝒐𝒏 𝒂 𝒖𝒔𝒆𝒓 𝒕𝒐 𝒑𝒂𝒓𝒕𝒏𝒆𝒓 𝒘𝒊𝒕𝒉!"), threadID, messageID);
+        return api.sendMessage(fancy("❌ منشن مستخدمًا لتشاركه!"), threadID, messageID);
       }
       
       const partnerID = mentions[0];
       
       if (partnerID === senderID) {
-        return api.sendMessage(fancy("❌ 𝒀𝒐𝒖 𝒄𝒂𝒏'𝒕 𝒑𝒂𝒓𝒕𝒏𝒆𝒓 𝒘𝒊𝒕𝒉 𝒚𝒐𝒖𝒓𝒔𝒆𝒍𝒇!"), threadID, messageID);
+        return api.sendMessage(fancy("❌ لا يمكنك مشاركة نفسك!"), threadID, messageID);
       }
       
       const partnerData = await usersData.get(partnerID);
@@ -353,7 +353,7 @@ module.exports = {
     }
 
     // If no valid command
-    return api.sendMessage(fancy(`❌ 𝑰𝒏𝒗𝒂𝒍𝒊𝒅 𝒄𝒐𝒎𝒎𝒂𝒏𝒅! 𝑼𝒔𝒆 ${global.utils.getPrefix(threadID)}market help`), threadID, messageID);
+    return api.sendMessage(fancy(`❌ أمر غير صالح! استخدم ${global.utils.getPrefix(threadID)}سوق help`), threadID, messageID);
   },
 
   onReply: async function ({ api, event, Reply, usersData }) {
@@ -389,7 +389,7 @@ module.exports = {
       const items = categories[category];
       
       if (isNaN(itemNumber) || itemNumber < 1 || itemNumber > items.length) {
-        return api.sendMessage(fancy("❌ 𝑰𝒏𝒗𝒂𝒍𝒊𝒅 𝒊𝒕𝒆𝒎 𝒏𝒖𝒎𝒃𝒆𝒓!"), threadID, messageID);
+        return api.sendMessage(fancy("❌ رقم عنصر غير صالح!"), threadID, messageID);
       }
       
       const selectedItem = items[itemNumber - 1];
@@ -415,7 +415,7 @@ module.exports = {
         const user = await usersData.get(senderID);
         
         if (user.money < price) {
-          return api.sendMessage(fancy(`❌ 𝑰𝒏𝒔𝒖𝒇𝒇𝒊𝒄𝒊𝒆𝒏𝒕 𝒇𝒖𝒏𝒅𝒔! 𝑵𝒆𝒆𝒅: ${price.toLocaleString()}`), threadID, messageID);
+          return api.sendMessage(fancy(`❌ رصيد غير كافٍ! تحتاج: ${price.toLocaleString()}`), threadID, messageID);
         }
         
         user.money -= price;

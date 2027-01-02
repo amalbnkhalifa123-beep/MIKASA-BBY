@@ -27,7 +27,7 @@ module.exports = {
 
     if (balance < COST) {
       return message.reply(
-        `🌸 Senpai… you need **${COST} coins**!\n💰 Your balance: ${balance} coins`
+        `🌸 سينباي… تحتاج **${COST} عملة**!\n💰 رصيدك: ${balance} عملة`
       );
     }
 
@@ -59,7 +59,7 @@ module.exports = {
       }
 
       if (candidates.length === 0)
-        return message.reply("❌ No suitable person found!");
+        return message.reply("❌ لم أجد شخصًا مناسبًا!");
 
       target = candidates[Math.floor(Math.random() * candidates.length)];
       targetName = await usersData.getName(target);
@@ -79,28 +79,28 @@ module.exports = {
 
     // ====== If nothing selected ======
     else {
-      return message.reply("Tag someone or use random mode (r).");
+      return message.reply("منشن شخصًا أو استخدم الوضع العشوائي (r).");
     }
 
     // Self-block
     if (target === sender)
-      return message.reply("Ara ara~ You can't wholesome yourself (>///<)");
+      return message.reply("آرا آرا~ لا يمكنك فعل هذا لنفسك (>///<)");
 
     try {
       const imagePath = await createImage(target);
 
       const replyLines = [
-        `Nyaa~ ${targetName} looks so cute in this wholesome vibe! 💗`,
-        `${targetName} got a wholesome blessing~ ✨`,
-        `Sugoiii~ wholesome mode activated for ${targetName}! ❤️`,
-        `${targetName} received pure wholesome energy! 🌸`,
-        `Aww~ ${targetName} deserves this wholesome moment 💕`
+        `نياا~ ${targetName} يبدو لطيفًا في هذه الأجواء! 💗`,
+        `${targetName} نال بركة طيبة~ ✨`,
+        `سوغوي~ تم تفعيل وضع اللطافة لـ ${targetName}! ❤️`,
+        `${targetName} استقبل طاقة طيبة نقية! 🌸`,
+        `أوو~ ${targetName} يستحق هذه اللحظة 💕`
       ];
 
       const msg = replyLines[Math.floor(Math.random() * replyLines.length)];
 
       await message.reply({
-        body: `${msg}\n\n💸 500 coins deducted!\n💳 Remaining: ${remaining} coins`,
+        body: `${msg}\n\n💸 خُصم 500 عملة!\n💳 المتبقي: ${remaining} عملة`,
         attachment: fs.createReadStream(imagePath)
       });
 
@@ -108,7 +108,7 @@ module.exports = {
 
     } catch (err) {
       console.log(err);
-      message.reply("Uwuu~ Something went wrong!");
+      message.reply("أوو~ حدث خطأ!");
     }
   }
 };

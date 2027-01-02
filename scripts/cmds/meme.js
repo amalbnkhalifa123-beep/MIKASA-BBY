@@ -21,7 +21,7 @@ module.exports = {
     // 1️⃣ Check user balance
     const userData = await usersData.get(senderID) || {};
     const money = userData.money || 0;
-    if (money < COST) return api.sendMessage(`💸 Baka! You need ${COST} coins to get a meme 😅\nYour balance: ${money}`, event.threadID);
+    if (money < COST) return api.sendMessage(`💸 باكا! تحتاج ${COST} عملة للحصول على ميم 😅\nرصيدك: ${money}`, event.threadID);
 
     // Deduct coins
     await usersData.set(senderID, { ...userData, money: money - COST });
@@ -39,7 +39,7 @@ module.exports = {
 
       const response = await axios.get(url);
       if (response.status !== 200 || !response.data || !response.data.success) {
-        throw new Error("Invalid API response");
+        throw new Error("رد غير صالح من الخدمة");
       }
 
       let imageURL;
@@ -60,23 +60,23 @@ module.exports = {
 
       // 4️⃣ Anime-style text lines
       const animeLines = [
-        `Nyaa~ Senpai shared a meme! 😸`,
-        `Baka! ${money} coins spent for this meme 💥`,
-        `Ara ara~ Look at this meme baka! 😂`,
-        `Senpai noticed your meme request 💫`,
-        `Nya~ Enjoy your meme, baka! 💌`
+        `نياا~ السينباي شارك ميم! 😸`,
+        `باكا! صرفت ${money} عملة على هذا الميم 💥`,
+        `آرا آرا~ انظر إلى هذا الميم! 😂`,
+        `السينباي لاحظ طلبك 💫`,
+        `نيا~ استمتع بالميم! 💌`
       ];
       const finalLine = animeLines[Math.floor(Math.random() * animeLines.length)];
 
       // 5️⃣ Send meme with attachment
       await api.sendMessage({
-        body: `${finalLine}\n💳 Coins deducted: ${COST}\n💰 Remaining: ${remaining}`,
+        body: `${finalLine}\n💳 المخصوم: ${COST}\n💰 المتبقي: ${remaining}`,
         attachment: fs.createReadStream(filePath)
       }, event.threadID, () => fs.unlinkSync(filePath));
 
     } catch (err) {
       console.error("MEME CMD ERROR:", err.stack || err.message);
-      api.sendMessage("Oops! Something went wrong fetching the meme 😅", event.threadID);
+      api.sendMessage("عفوًا! خطأ في جلب الميم 😅", event.threadID);
     }
   }
 };

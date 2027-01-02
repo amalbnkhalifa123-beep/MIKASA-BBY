@@ -13,7 +13,7 @@ module.exports = {
 	},
 	onStart: async function({ message, event, threadsData, args }) {
 		if (args.length < 1) { 
-			return message.reply("You must add text to your command, so I can convert it to a QR code.\Eg: `-qr This message is now encoded as a QR code`");
+			return message.reply("أضف نصًا بعد الأمر لأحوله إلى رمز QR.\nمثال: `-qr هذه الرسالة في رمز QR`");
 		} else {
 			// Necessary for choosing random colours for rich embeds
 			var colour_array = ["1211996", "3447003", "13089792", "16711858", "1088163", "16098851", "6150962"]
@@ -29,7 +29,7 @@ module.exports = {
 					fs.writeFile('qr.png', body, 'binary', function(err) {
 						if (err) {
 							console.error(err);
-							return message.reply("An error occurred while generating the QR code.");
+							return message.reply("حدث خطأ أثناء إنشاء رمز QR.");
 						}
 						// Send the saved image file using sendLocalImage function
 						message.reply({
@@ -37,7 +37,7 @@ module.exports = {
 						}, (err) => {
 							if (err) {
 								console.error(err);
-								return message.reply("An error occurred while sending the QR code image.");
+								return message.reply("حدث خطأ أثناء إرسال صورة الرمز.");
 							}
 							// Remove the saved image file
 							fs.unlink('qr.png', function(err) {
@@ -46,7 +46,7 @@ module.exports = {
 						});
 					});
 				} else {
-					return message.reply("An error occurred while generating the QR code.");
+					return message.reply("حدث خطأ أثناء إنشاء رمز QR.");
 				}
 			});
 		}

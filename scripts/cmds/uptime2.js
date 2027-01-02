@@ -28,11 +28,11 @@ module.exports = {
       };
 
       const makeFrame = (percent, icon) => {
-        return `✨ 𝐒𝐲𝐬𝐭𝐞𝐦 𝐀𝐧𝐚𝐥𝐲𝐳𝐢𝐧𝐠... ${icon}\n\n` +
+        return `✨ جارٍ تحليل النظام... ${icon}\n\n` +
                `┏━━━━━━━━━━━━━━━━━━━━┓\n` +
                `   ${makeBar(percent)} ${percent}%\n` +
                `┗━━━━━━━━━━━━━━━━━━━━┛\n` +
-               `𝐏𝐥𝐞𝐚𝐬𝐞 𝐖𝐚𝐢𝐭 𝐀 𝐌𝐨𝐦𝐞𝐧𝐭...`;
+               `انتظر لحظة...`;
       };
 
       const icons = ["☄️", "🪐", "🎀", "💫"];
@@ -65,7 +65,7 @@ module.exports = {
       const ramPercent = ((usedRam / totalRam) * 100).toFixed(1);
 
       const cpus = os.cpus();
-      const cpuModel = cpus[0]?.model?.trim() || "Unknown CPU";
+      const cpuModel = cpus[0]?.model?.trim() || "معالج غير معروف";
       const cpuCores = cpus.length;
       const cpuSpeed = (cpus[0]?.speed / 1000).toFixed(2);
 
@@ -104,34 +104,34 @@ module.exports = {
       const timeStr = now.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true });
 
       const finalStats =
-        `👑 ━━ 𝐒𝐘𝐒𝐓𝐄𝐌 𝐈𝐍𝐒𝐈𝐆𝐇𝐓 ━━ 👑\n\n` +
-        `╔══ ⏱ 𝐔𝐏𝐓𝐈𝐌𝐄 & 𝐓𝐈𝐌𝐄 ══╗\n` +
-        `⏳ 𝐔𝐩𝐭𝐢𝐦𝐞    : ${d}𝐃 ${h}𝐇 ${m}𝐌 ${s}𝐒\n` +
-        `📡 𝐏𝐢𝐧𝐠      : ${ping}𝐦𝐬\n` +
-        `📅 𝐃𝐚𝐭𝐞      : ${dateStr}\n` +
-        `⏰ 𝐓𝐢𝐦𝐞      : ${timeStr}\n\n` +
-        `╔══ 🧠 𝐌𝐄𝐌𝐎𝐑𝐘 ══╗\n` +
-        `🔋 𝐑𝐀𝐌        : ${usedRam}𝐆𝐁 / ${totalRam}𝐆𝐁 (${ramPercent}%)\n` +
-        `🟢 𝐅𝐫𝐞𝐞 𝐑𝐀𝐌  : ${freeRam}𝐆𝐁\n` +
-        `📦 𝐇𝐞𝐚𝐩 𝐔𝐬𝐞𝐝 : ${heapUsed}𝐌𝐁 / ${heapTotal}𝐌𝐁\n` +
-        `💾 𝐑𝐒𝐒        : ${rss}𝐌𝐁\n` +
-        `🔌 𝐄𝐱𝐭𝐞𝐫𝐧𝐚𝐥  : ${external}𝐌𝐁\n\n` +
-        `╔══ ⚙️ 𝐂𝐏𝐔 ══╗\n` +
-        `🖥 𝐌𝐨𝐝𝐞𝐥     : ${cpuModel}\n` +
-        `🔢 𝐂𝐨𝐫𝐞𝐬     : ${cpuCores} 𝐂𝐨𝐫𝐞𝐬 @ ${cpuSpeed}𝐆𝐇𝐳\n` +
-        `📊 𝐂𝐏𝐔 𝐔𝐬𝐚𝐠𝐞 : ${cpuPercent}%\n` +
-        `📈 𝐋𝐨𝐚𝐝 𝐀𝐯𝐠  : ${loadAvg[0]} | ${loadAvg[1]} | ${loadAvg[2]}\n\n` +
-        `╔══ 🖥 𝐎𝐒 & 𝐑𝐔𝐍𝐓𝐈𝐌𝐄 ══╗\n` +
-        `🐧 𝐎𝐒         : ${osType} ${osRelease}\n` +
-        `🔧 𝐏𝐥𝐚𝐭𝐟𝐨𝐫𝐦  : ${platform} (${arch})\n` +
-        `🏠 𝐇𝐨𝐬𝐭𝐧𝐚𝐦𝐞  : ${hostname}\n` +
-        `🌐 𝐈𝐏         : ${ipAddress}\n` +
-        `💚 𝐍𝐨𝐝𝐞.𝐣𝐬   : ${nodeVersion}\n\n` +
-        `╔══ 👥 𝐁𝐎𝐓 𝐒𝐓𝐀𝐓𝐒 ══╗\n` +
-        `👥 𝐓𝐨𝐭𝐚𝐥 𝐔𝐬𝐞𝐫𝐬   : ${allUsers.length} 𝐔𝐬𝐞𝐫𝐬\n` +
-        `💬 𝐓𝐨𝐭𝐚𝐥 𝐆𝐫𝐨𝐮𝐩𝐬  : ${groups.length} 𝐆𝐫𝐨𝐮𝐩𝐬\n` +
-        `✅ 𝐀𝐜𝐭𝐢𝐯𝐞 𝐆𝐫𝐨𝐮𝐩𝐬 : ${activeGroups.length} 𝐆𝐫𝐨𝐮𝐩𝐬\n\n` +
-        `👤 𝐃𝐄𝐕𝐄𝐋𝐎𝐏𝐄𝐑 : ORVEN\n` +
+        `👑 ━━ تقرير النظام ━━ 👑\n\n` +
+        `╔══ ⏱ وقت التشغيل ══╗\n` +
+        `⏳ مدة التشغيل : ${d} يوم ${h} ساعة ${m} دقيقة ${s} ثانية\n` +
+        `📡 البينغ     : ${ping}ms\n` +
+        `📅 التاريخ    : ${dateStr}\n` +
+        `⏰ الوقت      : ${timeStr}\n\n` +
+        `╔══ 🧠 الذاكرة ══╗\n` +
+        `🔋 الرام      : ${usedRam}GB / ${totalRam}GB (${ramPercent}%)\n` +
+        `🟢 الرام الحر : ${freeRam}GB\n` +
+        `📦 الكومة     : ${heapUsed}MB / ${heapTotal}MB\n` +
+        `💾 RSS        : ${rss}MB\n` +
+        `🔌 خارجي      : ${external}MB\n\n` +
+        `╔══ ⚙️ المعالج ══╗\n` +
+        `🖥 الطراز     : ${cpuModel}\n` +
+        `🔢 الأنوية    : ${cpuCores} @ ${cpuSpeed}GHz\n` +
+        `📊 استهلاك المعالج : ${cpuPercent}%\n` +
+        `📈 متوسط الحمل : ${loadAvg[0]} | ${loadAvg[1]} | ${loadAvg[2]}\n\n` +
+        `╔══ 🖥 النظام ══╗\n` +
+        `🐧 النظام     : ${osType} ${osRelease}\n` +
+        `🔧 المنصة     : ${platform} (${arch})\n` +
+        `🏠 المضيف     : ${hostname}\n` +
+        `🌐 IP         : ${ipAddress}\n` +
+        `💚 Node.js    : ${nodeVersion}\n\n` +
+        `╔══ 👥 إحصائيات البوت ══╗\n` +
+        `👥 المستخدمون : ${allUsers.length}\n` +
+        `💬 المجموعات  : ${groups.length}\n` +
+        `✅ المجموعات النشطة : ${activeGroups.length}\n\n` +
+        `👤 المطور : ORVEN\n` +
         `━━━━━━━━━━━━━━━━━━━━━━`;
 
       await new Promise(r => setTimeout(r, 400));
@@ -140,7 +140,7 @@ module.exports = {
 
     } catch (err) {
       console.error(err);
-      api.sendMessage("❌ 𝐄𝐫𝐫𝐨𝐫: 𝐒𝐲𝐬𝐭𝐞𝐦 𝐑𝐞𝐭𝐫𝐢𝐞𝐯𝐚𝐥 𝐅𝐚𝐢𝐥𝐞𝐝!", event.threadID, event.messageID);
+      api.sendMessage("❌ خطأ: تعذر جلب معلومات النظام!", event.threadID, event.messageID);
     }
   }
 };

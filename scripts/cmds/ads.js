@@ -36,7 +36,7 @@ module.exports = {
       if ((user.money || 0) < COST) {
         return api.sendMessage(
           `‎🎀\n > ${senderName}\n\n` +
-          formatText(`• Baby, You need ${COST} coin to use this command! Use daily /quiz and Other game and come again!`),
+          formatText(`• تحتاج ${COST} عملة لاستخدام هذا الأمر! العب المسابقات وارجع!`),
           event.threadID, event.messageID
         );
       }
@@ -71,9 +71,9 @@ module.exports = {
 
       const targetName = await usersData.getName(uid);
       const styledMsg = `‎🎀\n > ${senderName}\n\n` +
-        `• ` + formatText(`Baby, Latest Brand In The Market!`) + `\n` +
-        `• ` + formatText(`Deducted: ${COST}`) + `\n` +
-        `• ` + formatText(`Balance: ${user.money - COST} Baby`);
+        `• ` + formatText(`أحدث ماركة في السوق!`) + `\n` +
+        `• ` + formatText(`المخصوم: ${COST}`) + `\n` +
+        `• ` + formatText(`الرصيد: ${user.money - COST}`);
 
       message.reply({
         body: styledMsg,
@@ -84,7 +84,7 @@ module.exports = {
 
     } catch (err) {
       api.setMessageReaction("❌", event.messageID, (err) => {}, true);
-      message.reply(formatText("• Something went wrong, Baby!"));
+      message.reply(formatText("• حدث خطأ!"));
     }
   }
 };

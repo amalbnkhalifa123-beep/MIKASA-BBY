@@ -26,15 +26,15 @@ module.exports = {
     }
 
     if (!targetID) {
-      return message.reply("❗ Tag or reply to someone to turn them into a goru!");
+      return message.reply("❗ منشن أو رد على شخص لتحوله إلى بقرة!");
     }
 
     if (targetID === event.senderID) {
-      return message.reply("❗ Bro, why would you cow yourself?");
+      return message.reply("❗ ليش تبي تحول نفسك بقرة؟");
     }
 
     try {
-      const waitMsg = await message.reply("⌛️ Wait kor...");
+      const waitMsg = await message.reply("⌛️ انتظر...");
 
       const fetchAvatar = async (uid) => {
         try {
@@ -125,7 +125,7 @@ module.exports = {
       ctx.textAlign = "left";
       ctx.shadowColor = "black";
       ctx.shadowBlur = 5;
-      ctx.fillText("Kire goru", 40, 50);
+      ctx.fillText("يا بقرة", 40, 50);
 
       const outputPath = path.join(
         cacheDir,
@@ -138,7 +138,7 @@ module.exports = {
       const tagName = userInfo[targetID]?.name || "Someone";
 
       await message.reply({
-        body: `🤣😹\n@${tagName} একদম আসল গরু হয়েছে বিদেশী গরু! 🐮✨`,
+        body: `🤣😹\n@${tagName} صار بقرة أصلية مستوردة! 🐮✨`,
         mentions: [{ tag: tagName, id: targetID }],
         attachment: fs.createReadStream(outputPath),
       });
@@ -150,7 +150,7 @@ module.exports = {
       setTimeout(() => fs.unlink(outputPath).catch(() => {}), 5000);
     } catch (err) {
       console.error("❌ Goru Command Error:", err);
-      return message.reply("⚠️ something wrong, trying again 🙂");
+      return message.reply("⚠️ حدث خطأ، أعيد المحاولة 🙂");
     }
   },
 };

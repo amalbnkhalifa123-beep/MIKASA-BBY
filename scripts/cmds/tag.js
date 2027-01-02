@@ -6,11 +6,11 @@ const config = {
     countDown: 0,
     role: 0,
     hasPermission: 0,
-    description: "Tag user(s) by reply/mention/search name",
+    description: "منشن مستخدمين بالرد أو المنشن أو البحث بالاسم",
     category: "box chat",
     commandCategory: "tag",
     guide: "{pn} [reply/mention/name]",
-    usages: "reply, mention or search name"
+    usages: "رد أو منشن أو ابحث بالاسم"
 };
 
 const onStart = async ({ api, args, event }) => {
@@ -39,7 +39,7 @@ const onStart = async ({ api, args, event }) => {
         }
 
         if (IDs.length === 0) {
-            return api.sendMessage("⚠𝐍𝐎 𝐔𝐒𝐄𝐑 𝐃𝐄𝐓𝐄𝐂𝐓𝐄𝐃!", event.threadID, event.messageID);
+            return api.sendMessage("⚠ لم يتم العثور على مستخدم!", event.threadID, event.messageID);
         }
 
         const mentions = [];
@@ -59,7 +59,7 @@ const onStart = async ({ api, args, event }) => {
 
     } catch (error) {
         console.error(error);
-        api.sendMessage(`❌ Error: ${error.message}`, event.threadID, event.messageID);
+        api.sendMessage(`❌ خطأ: ${error.message}`, event.threadID, event.messageID);
     }
 };
 

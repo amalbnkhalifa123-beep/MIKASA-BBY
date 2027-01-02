@@ -49,11 +49,11 @@ module.exports = {
 			for (const [userId, messageCount] of topUsers) {
 				const userInfo = await api.getUserInfo(userId);
 				const userName = userInfo[userId].name;
-				userList.push(`╔═══════════╗\n『${userName}』 \nSent ${messageCount} messages \n╚═══════════╝`);
+				userList.push(`╔═══════════╗\n『${userName}』 \nأرسل ${messageCount} رسالة \n╚═══════════╝`);
 			}
 
 
-			const messageText = `Here are the top 15 jobless human 💁‍♀️:\n${userList.join('\n')}`;
+			const messageText = `أكثر 15 فاضي 💁‍♀️:\n${userList.join('\n')}`;
 			api.sendMessage({ body: messageText, mentions: [{ tag: senderId, id: senderId, type: "user" }] }, threadId);
 
 		} catch (error) {

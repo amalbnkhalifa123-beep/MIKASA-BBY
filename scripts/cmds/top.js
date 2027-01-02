@@ -77,7 +77,7 @@ module.exports = {
 
             if (!topUsers.length)
                 return api.sendMessage(
-                    "❌ No data found, Baby!",
+                    "❌ لا توجد بيانات!",
                     threadID,
                     null,
                     messageID
@@ -109,7 +109,7 @@ module.exports = {
             msg += `💸 ${stylish("𝐘𝐎𝐔𝐑 𝐁𝐀𝐋𝐀𝐍𝐂𝐄")}: ${stylish(formatMoney(userMoney))}\n`;
             msg += `━━━━━━━━━━━━━━━━━━\n`;
             msg += `➳ ${stylish("𝐔𝐬𝐞 {𝐩}𝐭𝐨𝐩 𝟓𝟎 | 𝟏𝟎𝟎 | 𝟓𝟎𝟎")}\n`;
-            msg += `Keep grinding, Baby!`;
+            msg += `واصل الاجتهاد!`;
 
             api.sendMessage(
                 { body: msg, mentions },
@@ -128,7 +128,7 @@ module.exports = {
         } catch (err) {
             console.error(err);
             api.sendMessage(
-                "⚠️ Error loading leaderboard, Baby.",
+                "⚠️ خطأ في تحميل المتصدرين.",
                 event.threadID,
                 null,
                 event.messageID

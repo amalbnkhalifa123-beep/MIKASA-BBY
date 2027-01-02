@@ -50,18 +50,18 @@ module.exports = {
         .filter(u => u.data && u.data.quizStats && u.data.quizStats.played > 0)
         .sort((a, b) => (b.data.quizStats.won || 0) - (a.data.quizStats.won || 0));
 
-      if (rankList.length === 0) return api.sendMessage(fancy("𝑵𝒐 𝒐𝒏𝒆 𝒉𝒂𝒔 𝒑𝒍𝒂𝒚𝒆𝒅 𝒚𝒆𝒕, 𝑩𝒂𝒃𝒚!"), threadID, messageID);
+      if (rankList.length === 0) return api.sendMessage(fancy("لم يلعب أحد بعد!"), threadID, messageID);
 
       let rankMsg = `╭───━━━━🌟━━━━───╮\n      ${fancy("𝑨𝑳𝑳 𝑷𝑳𝑨𝒀𝑬𝑹 𝑹𝑨𝑵𝑲𝑰𝑵𝑮")}\n━━━━━━━━━━━━━━━━━━\n`;
       rankList.forEach((u, i) => {
-        rankMsg += ` ${i + 1}. ${fancy(u.name)} — ${fancy(u.data.quizStats.won)} 𝑾𝒊𝒏𝒔\n`;
+        rankMsg += ` ${i + 1}. ${fancy(u.name)} — ${fancy(u.data.quizStats.won)} فوز\n`;
       });
-      rankMsg += `━━━━━━━━━━━━━━━━━━\n   𝑻𝒐𝒕𝒂𝒍 𝑷𝒍𝒂𝒚𝒆𝒓𝒔: ${fancy(rankList.length)}\n╰───━━━━🌟━━━━───╯`;
+      rankMsg += `━━━━━━━━━━━━━━━━━━\n   عدد اللاعبين: ${fancy(rankList.length)}\n╰───━━━━🌟━━━━───╯`;
       return api.sendMessage(rankMsg, threadID, messageID);
     }
 
     if (user.data.quizStats.dailyUsage >= 20) {
-      return api.sendMessage(`⚠️ 𝑳𝒊𝒎𝒊𝒕 𝑹𝒆𝒂𝒄𝒉𝒆𝒅\n━━━━━━━━━━━━━━━━━━\n𝑩𝒂𝒃𝒚, 𝒚𝒐𝒖'𝒗𝒆 𝒖𝒔𝒆𝒅 𝒚𝒐𝒖𝒓 𝟐𝟎 𝒕𝒖𝒓𝒏𝒔 𝒕𝒐𝒅𝒂𝒚. 𝑪𝒐𝒎𝒆 𝒃𝒂𝒄𝒌 𝒕𝒐𝒎𝒐𝒓𝒓𝒐𝒘!`, threadID, messageID);
+      return api.sendMessage(`⚠️ وصلت الحد\n━━━━━━━━━━━━━━━━━━\nاستخدمت محاولاتك العشرين اليوم. ارجع غدًا!`, threadID, messageID);
     }
 
     if (cooldowns.has(senderID) && now - cooldowns.get(senderID) < 5000) return;
@@ -77,7 +77,7 @@ module.exports = {
         if (q.options[l]) optionsMsg += `  ${fancy(l.toUpperCase())} ❯ ${q.options[l]}\n`;
       });
 
-      const quizContent = `╭───━━━━🌟━━━━───╮\n  ${q.text}\n━━━━━━━━━━━━━━━━━━\n${optionsMsg}╰───━━━━🌟━━━━───╯\n𝑩𝒂𝒃𝒚, 𝒓𝒆𝒑𝒍𝒚 𝒘𝒊𝒕𝒉 𝒕𝒉𝒆 𝒐𝒑𝒕𝒊𝒐𝒏!`;
+      const quizContent = `╭───━━━━🌟━━━━───╮\n  ${q.text}\n━━━━━━━━━━━━━━━━━━\n${optionsMsg}╰───━━━━🌟━━━━───╯\nرد بحرف الخيار!`;
 
       api.sendMessage(quizContent, threadID, (err, info) => {
         if (err) return;
@@ -87,14 +87,14 @@ module.exports = {
         const timeoutId = setTimeout(() => {
           if (sessions.has(info.messageID)) {
             sessions.delete(info.messageID);
-            api.editMessage(`⌛ 𝑻𝒊𝒎𝒆'𝒔 𝑼𝒑 𝑩𝒂𝒃𝒚!\n━━━━━━━━━━━━━━━━━━\n𝑻𝒉𝒆 𝒄𝒐𝒓𝒓𝒆𝒄𝒕 𝒐𝒏𝒆 𝒘𝒂𝒔: ${fancy(q.answer.toUpperCase())}`, info.messageID);
+            api.editMessage(`⌛ انتهى الوقت!\n━━━━━━━━━━━━━━━━━━\nالإجابة الصحيحة: ${fancy(q.answer.toUpperCase())}`, info.messageID);
           }
         }, 60000);
 
         sessions.set(info.messageID, { answer: q.answer.toLowerCase().trim(), author: senderID, timeoutId });
         global.GoatBot.onReply.set(info.messageID, { commandName: this.config.name, author: senderID, sessionId: info.messageID });
       }, messageID);
-    } catch (e) { return api.sendMessage(fancy("❌ 𝑭𝒂𝒊𝒍𝒆𝒅 𝒕𝒐 𝒍𝒐𝒂𝒅 𝒒𝒖𝒊𝒛 𝒃𝒂𝒃𝒚."), threadID, messageID); }
+    } catch (e) { return api.sendMessage(fancy("❌ تعذر تحميل السؤال."), threadID, messageID); }
   },
 
   onReply: async function ({ event, api, Reply, usersData }) {
@@ -118,9 +118,9 @@ module.exports = {
       quizStats.won += 1;
       const reward = 1000;
       finalMoney += reward;
-      status = `✨ 𝒀𝒐𝒖'𝒓𝒆 𝑩𝒓𝒊𝒍𝒍𝒊𝒂𝒏𝒕 𝑩𝒂𝒃𝒚! ✨\n━━━━━━━━━━━━━━━━━━\n💰 𝑪𝒐𝒊𝒏𝒔: +${fancy(reward)}\n🏆 𝑻𝒐𝒕𝒂𝒍 𝑾𝒊𝒏𝒔: ${fancy(quizStats.won)}`;
+      status = `✨ أنت عبقري! ✨\n━━━━━━━━━━━━━━━━━━\n💰 العملات: +${fancy(reward)}\n🏆 مجموع الفوز: ${fancy(quizStats.won)}`;
     } else {
-      status = `💔 𝑶𝒐𝒑𝒔, 𝑾𝒓𝒐𝒏𝒈 𝑩𝒂𝒃𝒚! 💔\n━━━━━━━━━━━━━━━━━━\n✅ 𝑨𝒏𝒔𝒘𝒆𝒓: ${fancy(session.answer.toUpperCase())}\n🏆 𝑾𝒊𝒏𝒔: ${fancy(quizStats.won)}`;
+      status = `💔 إجابة خاطئة! 💔\n━━━━━━━━━━━━━━━━━━\n✅ الإجابة: ${fancy(session.answer.toUpperCase())}\n🏆 الفوز: ${fancy(quizStats.won)}`;
     }
 
     await usersData.set(senderID, { 
@@ -128,7 +128,7 @@ module.exports = {
       data: { ...userData.data, quizStats: quizStats } 
     });
 
-    const resultMsg = `╭───━━━━🌟━━━━───╮\n      𝑸𝑼𝑰𝒁 𝑹𝑬𝑺𝑼𝑳𝑻\n━━━━━━━━━━━━━━━━━━\n${status}\n✨ 𝑩𝒂𝒍𝒂𝒏𝒄𝒆: ${fancy(finalMoney.toLocaleString())}\n╰───━━━━🌟━━━━───╯`;
+    const resultMsg = `╭───━━━━🌟━━━━───╮\n      نتيجة المسابقة\n━━━━━━━━━━━━━━━━━━\n${status}\n✨ الرصيد: ${fancy(finalMoney.toLocaleString())}\n╰───━━━━🌟━━━━───╯`;
     return api.editMessage(resultMsg, Reply.sessionId);
   }
 };

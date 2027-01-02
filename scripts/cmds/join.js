@@ -24,12 +24,12 @@ module.exports = {
 			const filteredList = groupList.filter(group => group.threadName !== null);
 
 			if (filteredList.length === 0) {
-				api.sendMessage('No group chats found.', event.threadID);
+				api.sendMessage("لا توجد مجموعات.", event.threadID);
 			} else {
 				const formattedList = filteredList.map((group, index) =>
-					`│${index + 1}. ${group.threadName}\n│𝐓𝐈𝐃: ${group.threadID}\n│𝐓𝐨𝐭𝐚𝐥 𝐦𝐞𝐦𝐛𝐞𝐫𝐬: ${group.participantIDs.length}\n│`
+					`│${index + 1}. ${group.threadName}\n│المعرف: ${group.threadID}\n│الأعضاء: ${group.participantIDs.length}\n│`
 				);
-				const message = `╭─╮\n│𝐋𝐢𝐬𝐭 𝐨𝐟 𝐠𝐫𝐨𝐮𝐩 𝐜𝐡𝐚𝐭𝐬:\n${formattedList.map(line => `${line}`).join("\n")}\n╰───────────ꔪ\n𝐌𝐚𝐱𝐢𝐦𝐮𝐦 𝐌𝐞𝐦𝐛𝐞𝐫𝐬 = 250\n\nReply to this message with the number of the group you want to join...`;
+				const message = `╭─╮\n│قائمة المجموعات:\n${formattedList.map(line => `${line}`).join("\n")}\n╰───────────ꔪ\nأقصى عدد أعضاء = 250\n\nرد على هذه الرسالة برقم المجموعة التي تريد الانضمام إليها...`;
 
 				const sentMessage = await api.sendMessage(message, event.threadID);
 				global.GoatBot.onReply.set(sentMessage.messageID, {
@@ -53,7 +53,7 @@ module.exports = {
 		const groupIndex = parseInt(args[0], 10);
 
 		if (isNaN(groupIndex) || groupIndex <= 0) {
-			api.sendMessage('Invalid input.\nPlease provide a valid number.', event.threadID, event.messageID);
+			api.sendMessage("إدخال غير صالح.\nأدخل رقمًا صحيحًا.", event.threadID, event.messageID);
 			return;
 		}
 
@@ -62,7 +62,7 @@ module.exports = {
 			const filteredList = groupList.filter(group => group.threadName !== null);
 
 			if (groupIndex > filteredList.length) {
-				api.sendMessage('Invalid group number.\nPlease choose a number within the range.', event.threadID, event.messageID);
+				api.sendMessage("رقم مجموعة غير صالح.\nاختر رقمًا ضمن القائمة.", event.threadID, event.messageID);
 				return;
 			}
 
@@ -72,21 +72,21 @@ module.exports = {
 			// Check if the user is already in the group
 			const memberList = await api.getThreadInfo(groupID);
 			if (memberList.participantIDs.includes(event.senderID)) {
-				api.sendMessage(`Can't add you, you are already in the group chat: \n${selectedGroup.threadName}`, event.threadID, event.messageID);
+				api.sendMessage(`لا يمكن إضافتك، أنت بالفعل في المجموعة: \n${selectedGroup.threadName}`, event.threadID, event.messageID);
 				return;
 			}
 
 			// Check if group is full
 			if (memberList.participantIDs.length >= 250) {
-				api.sendMessage(`Can't add you, the group chat is full: \n${selectedGroup.threadName}`, event.threadID, event.messageID);
+				api.sendMessage(`لا يمكن إضافتك، المجموعة ممتلئة: \n${selectedGroup.threadName}`, event.threadID, event.messageID);
 				return;
 			}
 
 			await api.addUserToGroup(event.senderID, groupID);
-			api.sendMessage(`You have joined the group chat: ${selectedGroup.threadName}`, event.threadID, event.messageID);
+			api.sendMessage(`انضممت إلى المجموعة: ${selectedGroup.threadName}`, event.threadID, event.messageID);
 		} catch (error) {
 			console.error("Error joining group chat", error);
-			api.sendMessage('An error occurred while joining the group chat.\nPlease try again later.', event.threadID, event.messageID);
+			api.sendMessage("حدث خطأ أثناء الانضمام.\nحاول لاحقًا.", event.threadID, event.messageID);
 		} finally {
 			global.GoatBot.onReply.delete(event.messageID);
 		}

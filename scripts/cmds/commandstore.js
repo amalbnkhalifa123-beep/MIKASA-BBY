@@ -10,12 +10,12 @@ module.exports.config = {
   role: 0,
   version: "6.9",
   description: {
-    en: "Commands Store of ORVEN",
+    en: "متجر أوامر ORVEN",
   },
   countDown: 3,
   category: "owner",
   guide: {
-    en: "{pn} [command name | single character | page number]",
+    en: "{pn} [اسم الأمر | حرف | رقم الصفحة]",
   },
 };
 module.exports.onStart = async function ({ api, event, args }) {
@@ -32,12 +32,12 @@ module.exports.onStart = async function ({ api, event, args }) {
       } else if (query.length === 1) {
         finalArray = cmds.filter(cmd => cmd.cmd.startsWith(query));
         if (finalArray.length === 0) {
-          return api.sendMessage(`❌ | No commands found starting with "${query}".`, event.threadID, event.messageID);
+          return api.sendMessage(`❌ | لا توجد أوامر تبدأ بـ "${query}".`, event.threadID, event.messageID);
         }
       } else {
         finalArray = cmds.filter(cmd => cmd.cmd.includes(query));
         if (finalArray.length === 0) {
-          return api.sendMessage(`❌ | Command "${query}" not found.`, event.threadID, event.messageID);
+          return api.sendMessage(`❌ | الأمر "${query}" غير موجود.`, event.threadID, event.messageID);
         }
       }
     }
@@ -45,7 +45,7 @@ module.exports.onStart = async function ({ api, event, args }) {
     const totalPages = Math.ceil(finalArray.length / ITEMS_PER_PAGE);
     if (page < 1 || page > totalPages) {
       return api.sendMessage(
-        `❌ | Invalid page number. Please enter a number between 1 and ${totalPages}.`,
+        `❌ | رقم صفحة غير صالح، أدخل رقمًا بين 1 و ${totalPages}.`,
         event.threadID,
         event.messageID
       );
@@ -81,7 +81,7 @@ global.GoatBot.onReply.set(info.messageID, {
     console.log(finalArray)
   } catch (error) {
     api.sendMessage(
-      "❌ | Failed to retrieve commands.",
+      "❌ | تعذر جلب الأوامر.",
       event.threadID,
       event.messageID
     );
@@ -91,7 +91,7 @@ global.GoatBot.onReply.set(info.messageID, {
 module.exports.onReply = async function ({ api, event, Reply }) {
 
   if (Reply.author != event.senderID) {
-    return api.sendMessage("Who are you? 🐸", event.threadID, event.messageID);
+    return api.sendMessage("من أنت؟ 🐸", event.threadID, event.messageID);
   }
   const reply = parseInt(event.body);
   const startIndex = (Reply.page - 1) * ITEMS_PER_PAGE;
@@ -99,7 +99,7 @@ module.exports.onReply = async function ({ api, event, Reply }) {
 
   if (isNaN(reply) || reply < startIndex + 1 || reply > endIndex) {
     return api.sendMessage(
-      `❌ | Please reply with a number between ${startIndex + 1} and ${Math.min(endIndex, Reply.cmdName.length)}.`,
+      `❌ | رد برقم بين ${startIndex + 1} و ${Math.min(endIndex, Reply.cmdName.length)}.`,
       event.threadID,
       event.messageID
     );
@@ -111,17 +111,17 @@ const  { status }  = Reply.cmdName[reply - 1]
     const selectedCmdUrl = response.data[cmdName];
     if (!selectedCmdUrl) {
       return api.sendMessage(
-        "❌ | Command URL not found.",
+        "❌ | رابط الأمر غير موجود.",
         event.threadID,
         event.messageID
       );
     }
     api.unsendMessage(Reply.messageID);
-    const msg = `╭───────⭓\n│ STATUS :${status || null}\n│ Command Url: ${selectedCmdUrl}\n╰─────────────⭓`;
+    const msg = `╭───────⭓\n│ الحالة :${status || null}\n│ رابط الأمر: ${selectedCmdUrl}\n╰─────────────⭓`;
     api.sendMessage(msg, event.threadID, event.messageID);
   } catch (error) {
     api.sendMessage(
-      "❌ | Failed to retrieve the command URL.",
+      "❌ | تعذر جلب رابط الأمر.",
       event.threadID,
       event.messageID
     );

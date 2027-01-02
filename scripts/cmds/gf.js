@@ -31,7 +31,7 @@ module.exports = {
             });
         } catch (error) {
             console.error('Error fetching data:', error.message);
-            message.reply('Error fetching data. Please try again later.'); 
+            message.reply("خطأ في جلب البيانات، حاول لاحقًا."); 
       }
     }
   }

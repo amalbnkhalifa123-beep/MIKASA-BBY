@@ -79,7 +79,7 @@ module.exports = {
             
             if (!activeGroups.length) {
                 return api.sendMessage(
-                    "❌ No active groups found, Baby!",
+                    "❌ لا توجد مجموعات نشطة يا حلو!",
                     threadID,
                     null,
                     messageID
@@ -137,7 +137,7 @@ module.exports = {
 
             if (!sortedGroups.length) {
                 return api.sendMessage(
-                    "❌ No group data found, Baby!",
+                    "❌ لا توجد بيانات مجموعات يا حلو!",
                     threadID,
                     null,
                     messageID
@@ -174,7 +174,7 @@ module.exports = {
             msg += `👥 ${stylish("𝐌𝐞𝐦𝐛𝐞𝐫𝐬")}: ${stylish(currentGroupMembers)}\n`;
             msg += `━━━━━━━━━━━━━━━━━━\n`;
             msg += `➳ ${stylish("𝐔𝐬𝐞 {𝐩}𝐠𝐫𝐨𝐮𝐩𝐭𝐨𝐩 𝟐𝟎 | 𝟓𝟎")}\n`;
-            msg += `Keep grinding together, Baby!`;
+            msg += `واصلوا التفاعل معًا يا حلوين!`;
 
             api.sendMessage(
                 msg,
@@ -195,7 +195,7 @@ module.exports = {
             console.error("Error details:", err.message);
             console.error("Stack:", err.stack);
             api.sendMessage(
-                `⚠️ Error loading group leaderboard, Baby.\n${err.message || 'Unknown error'}`,
+                `⚠️ خطأ في تحميل متصدري المجموعات.\n${err.message || 'خطأ غير معروف'}`,
                 event.threadID,
                 null,
                 event.messageID

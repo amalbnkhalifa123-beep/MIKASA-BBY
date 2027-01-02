@@ -24,15 +24,15 @@ module.exports = {
 
       if (balance < COST) {
         return api.sendMessage(
-          `😿 Senpai… sadcat banate **${COST} coins** lagbe!  
-💰 Your balance: ${balance} coins`,
+          `😿 سينباي… صنع القط الحزين يحتاج **${COST} عملة**!  
+💰 رصيدك: ${balance} عملة`,
           event.threadID,
           event.messageID
         );
       }
 
       if (!args[0]) {
-        return api.sendMessage("❌ Baka! Text dao nyaa~", event.threadID);
+        return api.sendMessage("❌ باكا! اكتب نصًا نياا~", event.threadID);
       }
 
       const text = encodeURIComponent(args.join(" "));
@@ -44,12 +44,12 @@ module.exports = {
       // Anime reactions
       const senderName = await usersData.getName(sender);
       const animeReplies = [
-        `😿 ${senderName}-kun made a sad cat... ara ara~`,
-        `💔 ${senderName} is feeling emotional... here's your sad cat!`,
-        `Nyaa~ 😭 ${senderName}-chan summoned sadness!`,
-        `Baka! 😿 ${senderName} made the cat cry...`,
-        `Uwuuu~ someone is sad... here’s your cat 💙`,
-        `${senderName} used SADNESS! It was super effective 😭`
+        `😿 ${senderName} صنع قطًا حزينًا... آرا آرا~`,
+        `💔 ${senderName} يشعر بالعاطفة... تفضل القط الحزين!`,
+        `نياا~ 😭 ${senderName} استدعى الحزن!`,
+        `باكا! 😿 ${senderName} أبكى القط...`,
+        `أووو~ أحدهم حزين… تفضل قطك 💙`,
+        `${senderName} استخدم الحزن! كان فعالًا جدًا 😭`
       ];
 
       const chosen = animeReplies[Math.floor(Math.random() * animeReplies.length)];
@@ -69,7 +69,7 @@ module.exports = {
       // Send message
       api.sendMessage(
         {
-          body: `${chosen}\n\n💸 ${COST} coins deducted!\n💳 Remaining: ${remaining} coins`,
+          body: `${chosen}\n\n💸 خُصم ${COST} عملة!\n💳 المتبقي: ${remaining} عملة`,
           attachment: fs.createReadStream(filePath)
         },
         event.threadID,
@@ -78,7 +78,7 @@ module.exports = {
 
     } catch (err) {
       console.log(err);
-      api.sendMessage("❌ Uwuuu~ Sadcat e problm hoye gese (>_<)", event.threadID);
+      api.sendMessage("❌ أووو~ صار خلل في القط الحزين (>_<)", event.threadID);
     }
   }
 };

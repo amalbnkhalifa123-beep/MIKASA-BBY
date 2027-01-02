@@ -23,12 +23,12 @@ module.exports.onStart = async ({ event, api, args, usersData, message }) => {
 
     // --- Determine target ---
     const mention = Object.keys(event.mentions || {})[0] || (event.messageReply && event.messageReply.senderID);
-    if (!mention) return message.reply("Please tag or reply to 1 person");
+    if (!mention) return message.reply("منشن أو رد على شخص واحد");
 
     // --- Load user balance safely ---
     let user = (await usersData.get(senderID)) || { money: 0 };
     if (user.money < module.exports.config.cost)
-      return message.reply(`🥹 You need at least ${module.exports.config.cost} coins. Your balance: ${user.money}`);
+      return message.reply(`🥹 تحتاج على الأقل ${module.exports.config.cost} عملة. رصيدك: ${user.money}`);
 
     // --- Deduct coins ---
     await usersData.set(senderID, { ...user, money: user.money - module.exports.config.cost });
@@ -54,7 +54,7 @@ module.exports.onStart = async ({ event, api, args, usersData, message }) => {
 
     // --- Send message ---
     await message.reply({
-      body: `💖 ${senderName} + ${targetName} = 𝐓𝐇𝐀𝐓'𝐒 𝐌𝐀𝐇 𝐆𝐈𝐑𝐋 🖤\n💸 ${module.exports.config.cost} coins deducted!\n💳 Remaining: ${remaining} coins`,
+      body: `💖 ${senderName} + ${targetName} = هذه رفيقتي 🖤\n💸 خُصم ${module.exports.config.cost} عملة!\n💳 المتبقي: ${remaining} عملة`,
       attachment: fs.createReadStream(imgPath)
     }, () => {
       try { fs.unlinkSync(imgPath); } catch (e) {}
@@ -62,6 +62,6 @@ module.exports.onStart = async ({ event, api, args, usersData, message }) => {
 
   } catch (err) {
     console.error("MYGIRL COMMAND ERROR:", err);
-    return message.reply("🥹 Something went wrong, coins refunded if deducted.");
+    return message.reply("🥹 حدث خطأ، سيعاد المبلغ إن خُصم.");
   }
 };

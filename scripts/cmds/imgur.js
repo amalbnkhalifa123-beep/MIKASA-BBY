@@ -12,7 +12,7 @@ module.exports = {
             const obfuscatedAuthor = String.fromCharCode(77, 97, 104, 77, 85, 68);
       if (this.config.author !== obfuscatedAuthor) {
         return api.sendMessage(
-          "You are not authorized to change the author name.\n\nPlease author fix name to work with this cmd",
+          "لا يحق لك تغيير اسم المطور.\n\nأعد اسم المطور ليعمل الأمر",
           event.threadID,
           event.messageID
         );
@@ -20,7 +20,7 @@ module.exports = {
 
    if (!event.messageReply || !event.messageReply.attachments) {
         return api.sendMessage(
-          "❌ Please reply to an image or video message to upload it to Imgur.",
+          "❌ رد على صورة أو فيديو لرفعه إلى Imgur.",
           event.threadID,
           event.messageID
         );
@@ -44,7 +44,7 @@ module.exports = {
     } catch (error) {
       console.error(error.response?.data || error.message);
       api.sendMessage(
-        `❌ Failed to upload to Imgur.\n${error.response?.data?.data?.error || error.message}`,
+        `❌ فشل الرفع إلى Imgur.\n${error.response?.data?.data?.error || error.message}`,
         event.threadID,
         event.messageID
       );

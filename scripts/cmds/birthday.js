@@ -20,7 +20,7 @@ module.exports = {
   onStart: async function ({ api, event }) {
     const mention = Object.keys(event.mentions);
     if (mention.length === 0) {
-      return api.sendMessage("❌ You need to tag someone to wish!", event.threadID, event.messageID);
+      return api.sendMessage("❌ منشن شخصًا لتهنئته!", event.threadID, event.messageID);
     }
 
     const taggedUserName = event.mentions[mention[0]].replace('@', '');
@@ -34,10 +34,10 @@ module.exports = {
       if (data.status === "success") {
         api.sendMessage(data.response, event.threadID, event.messageID);
       } else {
-        api.sendMessage("❌ Failed to send the birthday wish. Please try again later.", event.threadID, event.messageID);
+        api.sendMessage("❌ تعذر إرسال التهنئة، حاول لاحقًا.", event.threadID, event.messageID);
       }
     } catch (err) {
-      api.sendMessage(`❌ Something went wrong: ${err.message}`, event.threadID, event.messageID);
+      api.sendMessage(`❌ حدث خطأ: ${err.message}`, event.threadID, event.messageID);
     }
   },
 };
