@@ -19,7 +19,7 @@ module.exports = {
 
   onStart: async function ({ api, args, event }) {
     const apiUrl = `${await mahmud()}/api/prompt`;
-    let prompt = args.join(" ") || "Describe this image";
+    let prompt = args.join(" ") || "صف هذه الصورة بالعربية";
 
     if (event.type === "message_reply" && event.messageReply.attachments[0]?.type === "photo") {
       try {
@@ -30,16 +30,16 @@ module.exports = {
           headers: { "Content-Type": "application/json", "author": module.exports.config.author }
         });
 
-        const reply = response.data.error || response.data.response || "No response";
+        const reply = response.data.error || response.data.response || "لا يوجد رد";
         api.sendMessage(reply, event.threadID, event.messageID);
         return api.setMessageReaction("🪽", event.messageID, () => {}, true);
 
       } catch (error) {
-        api.sendMessage("moye moye🥹", event.threadID, event.messageID);
+        api.sendMessage("موي موي🥹", event.threadID, event.messageID);
         return api.setMessageReaction("❌", event.messageID, () => {}, true);
       }
     }
 
-    api.sendMessage("Please reply with an image.", event.threadID, event.messageID);
+    api.sendMessage("رد على صورة.", event.threadID, event.messageID);
   }
 };

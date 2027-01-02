@@ -22,7 +22,7 @@ module.exports = {
     // ---- Check balance ----
     let user = await usersData.get(senderID);
     let balance = user.money || 0;
-    if (balance < COST) return message.reply(`🌸 Senpai… you need **${COST} coins**!\n💰 Your balance: ${balance} coins`);
+    if (balance < COST) return message.reply(`🌸 سينباي… تحتاج **${COST} عملة**!\n💰 رصيدك: ${balance} عملة`);
 
     // Deduct coins
     await usersData.set(senderID, { ...user, money: balance - COST });
@@ -51,7 +51,7 @@ module.exports = {
       targetID = candidates[Math.floor(Math.random() * candidates.length)].id;
     }
 
-    if (!targetID) return api.sendMessage("❌ No suitable partner found.", threadID);
+    if (!targetID) return api.sendMessage("❌ لم أجد شريكًا مناسبًا.", threadID);
 
     // ---- Names ----
     const senderName = (await usersData.get(senderID))?.name || (await api.getUserInfo(senderID))[senderID]?.name || "Unknown";
@@ -60,11 +60,11 @@ module.exports = {
     // ---- Pair percentage & note ----
     const percentage = Math.floor(Math.random() * 101);
     const loveNotes = [
-      "💖 Love is in the air!",
-      "🌸 Destiny brought you two together!",
-      "✨ Your hearts beat as one!",
-      "💞 A perfect match!",
-      "🌟 Stars align for your love!"
+      "💖 الحب في الأجواء!",
+      "🌸 القدر جمعكما!",
+      "✨ قلباكما ينبضان كقلب واحد!",
+      "💞 ثنائي مثالي!",
+      "🌟 النجوم اصطفت لحبكما!"
     ];
     const note = loveNotes[Math.floor(Math.random() * loveNotes.length)];
 
@@ -106,7 +106,7 @@ module.exports = {
       { id: targetID, tag: targetName }
     ];
 
-    const bodyText = `💞 Successful pairing!\n💌 ${note}\n💕 Love Connection: ${percentage}%\n💸 Coins deducted: ${COST}\n💳 Remaining: ${remaining}`;
+    const bodyText = `💞 تم التزويج!\n💌 ${note}\n💕 نسبة الحب: ${percentage}%\n💸 المخصوم: ${COST}\n💳 المتبقي: ${remaining}`;
 
     return api.sendMessage({ body: bodyText, mentions, attachment: fs.createReadStream(finalPath) }, threadID, () => fs.unlinkSync(finalPath));
   }

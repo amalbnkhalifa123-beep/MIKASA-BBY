@@ -103,7 +103,7 @@ ${text}`
                 type: "interest",
                 amount: interest,
                 time: now,
-                note: `${daysPassed} 𝐝𝐚𝐲(𝐬) 𝐢𝐧𝐭𝐞𝐫𝐞𝐬𝐭 @ 𝟓%`
+                note: `فائدة ${daysPassed} يوم @ 5%`
             });
             
             await saveDB(userID, userBank, userMoney);
@@ -132,7 +132,7 @@ ${text}`
                 type: "loan_interest",
                 amount: interest,
                 time: now,
-                note: `𝐋𝐨𝐚𝐧 𝐢𝐧𝐭𝐞𝐫𝐞𝐬𝐭 ${hoursPassed}𝐡 @ 𝟐%`
+                note: `فائدة القرض ${hoursPassed} ساعة @ 2%`
             });
             
             await saveDB(userID, userBank, userMoney);
@@ -151,8 +151,8 @@ ${text}`
     switch(command) {
       case "deposit":
       case "dep":
-        if (isNaN(amount) || amount <= 0) return reply(fancy("❌ 𝐄𝐧𝐭𝐞𝐫 𝐚 𝐯𝐚𝐥𝐢𝐝 𝐚𝐦𝐨𝐮𝐧𝐭 𝐛𝐚𝐛𝐲."));
-        if (userMoney < amount) return reply(fancy("❌ 𝐘𝐨𝐮 𝐝𝐨𝐧'𝐭 𝐡𝐚𝐯𝐞 𝐞𝐧𝐨𝐮𝐠𝐡 𝐜𝐚𝐬𝐡 𝐛𝐚𝐛𝐲."));
+        if (isNaN(amount) || amount <= 0) return reply(fancy("❌ أدخل مبلغًا صحيحًا."));
+        if (userMoney < amount) return reply(fancy("❌ ليس لديك نقد كافٍ."));
         
         userBank.bank += amount;
         
@@ -160,22 +160,22 @@ ${text}`
             type: "deposit",
             amount: amount,
             time: Date.now(),
-            note: "𝐁𝐚𝐧𝐤 𝐝𝐞𝐩𝐨𝐬𝐢𝐭"
+            note: "إيداع بنكي"
         });
         if (userBank.transactionHistory.length > 10) userBank.transactionHistory.pop();
         
         await saveDB(userID, userBank, userMoney - amount);
         
         return reply(
-`• 𝐃𝐞𝐩𝐨𝐬𝐢𝐭𝐞𝐝: ${fancy(formatMoney(amount))} 💰
-• 𝐁𝐚𝐧𝐤 𝐁𝐚𝐥𝐚𝐧𝐜𝐞: ${fancy(formatMoney(userBank.bank))} 💳
-• 𝐂𝐚𝐬𝐡 𝐁𝐚𝐥𝐚𝐧𝐜𝐞: ${fancy(formatMoney(userMoney - amount))} 💵`
+`• المودَع: ${fancy(formatMoney(amount))} 💰
+• رصيد البنك: ${fancy(formatMoney(userBank.bank))} 💳
+• النقد: ${fancy(formatMoney(userMoney - amount))} 💵`
         );
 
       case "withdraw":
       case "wd":
-        if (isNaN(amount) || amount <= 0) return reply(fancy("❌ 𝐄𝐧𝐭𝐞𝐫 𝐚 𝐯𝐚𝐥𝐢𝐝 𝐚𝐦𝐨𝐮𝐧𝐭 𝐛𝐚𝐛𝐲."));
-        if (userBank.bank < amount) return reply(fancy("❌ 𝐘𝐨𝐮𝐫 𝐛𝐚𝐧𝐤 𝐛𝐚𝐥𝐚𝐧𝐜𝐞 𝐢𝐬 𝐭𝐨𝐨 𝐥𝐨𝐰 𝐛𝐚𝐛𝐲."));
+        if (isNaN(amount) || amount <= 0) return reply(fancy("❌ أدخل مبلغًا صحيحًا."));
+        if (userBank.bank < amount) return reply(fancy("❌ رصيدك البنكي لا يكفي."));
         
         userBank.bank -= amount;
         
@@ -183,15 +183,15 @@ ${text}`
             type: "withdraw",
             amount: amount,
             time: Date.now(),
-            note: "𝐁𝐚𝐧𝐤 𝐰𝐢𝐭𝐡𝐝𝐫𝐚𝐰"
+            note: "سحب بنكي"
         });
         
         await saveDB(userID, userBank, userMoney + amount);
         
         return reply(
-`• 𝐖𝐢𝐭𝐡𝐝𝐫𝐚𝐰𝐧: ${fancy(formatMoney(amount))} 💵
-• 𝐁𝐚𝐧𝐤 𝐁𝐚𝐥𝐚𝐧𝐜𝐞: ${fancy(formatMoney(userBank.bank))} 💳
-• 𝐂𝐚𝐬𝐡 𝐁𝐚𝐥𝐚𝐧𝐜𝐞: ${fancy(formatMoney(userMoney + amount))} 💰`
+`• المسحوب: ${fancy(formatMoney(amount))} 💵
+• رصيد البنك: ${fancy(formatMoney(userBank.bank))} 💳
+• النقد: ${fancy(formatMoney(userMoney + amount))} 💰`
         );
 
       case "balance":
@@ -199,13 +199,13 @@ ${text}`
         const total = userBank.bank + userMoney;
         let loanInfo = "";
         if (userBank.loan > 0) {
-            loanInfo = `\n• 𝐋𝐨𝐚𝐧 𝐃𝐮𝐞: ${fancy(formatMoney(userBank.loan))} ⚠️`;
+            loanInfo = `\n• القرض المستحق: ${fancy(formatMoney(userBank.loan))} ⚠️`;
         }
         
         return reply(
-`• 𝐁𝐚𝐧𝐤: ${fancy(formatMoney(userBank.bank))} 💳
-• 𝐂𝐚𝐬𝐡: ${fancy(formatMoney(userMoney))} 💵
-• 𝐓𝐨𝐭𝐚𝐥: ${fancy(formatMoney(total))} 💰${loanInfo}`
+`• البنك: ${fancy(formatMoney(userBank.bank))} 💳
+• النقد: ${fancy(formatMoney(userMoney))} 💵
+• المجموع: ${fancy(formatMoney(total))} 💰${loanInfo}`
         );
 
       case "interest":
@@ -217,15 +217,15 @@ ${text}`
           const minutes = Math.floor(((86400 - diff) % 3600) / 60);
           
           if (userBank.bank === 0) {
-            return reply(fancy("❌ 𝐘𝐨𝐮 𝐧𝐞𝐞𝐝 𝐦𝐨𝐧𝐞𝐲 𝐢𝐧 𝐛𝐚𝐧𝐤 𝐟𝐢𝐫𝐬𝐭 𝐛𝐚𝐛𝐲."));
+            return reply(fancy("❌ تحتاج إلى مال في البنك أولًا."));
           }
           
           const potentialInterest = userBank.bank * 0.05;
           
           return reply(
-`⏰ 𝐍𝐞𝐱𝐭 𝐈𝐧𝐭𝐞𝐫𝐞𝐬𝐭 𝐢𝐧: ${fancy(hours)}𝐡 ${fancy(minutes)}𝐦
-💰 𝐂𝐮𝐫𝐫𝐞𝐧𝐭 𝐁𝐚𝐧𝐤: ${fancy(formatMoney(userBank.bank))}
-💸 𝐏𝐨𝐭𝐞𝐧𝐭𝐢𝐚𝐥 𝐈𝐧𝐭𝐞𝐫𝐞𝐬𝐭: ${fancy(formatMoney(potentialInterest))} @ 𝟓%`
+`⏰ الفائدة القادمة بعد: ${fancy(hours)} ساعة ${fancy(minutes)} دقيقة
+💰 البنك حاليًا: ${fancy(formatMoney(userBank.bank))}
+💸 الفائدة المتوقعة: ${fancy(formatMoney(potentialInterest))} @ 5%`
           );
         }
         
@@ -237,15 +237,15 @@ ${text}`
             type: "interest",
             amount: interest,
             time: now,
-            note: "𝐃𝐚𝐢𝐥𝐲 𝐢𝐧𝐭𝐞𝐫𝐞𝐬𝐭 @ 𝟓%"
+            note: "الفائدة اليومية @ 5%"
         });
         
         await saveDB(userID, userBank, userMoney);
         
         return reply(
-`💸 𝐈𝐧𝐭𝐞𝐫𝐞𝐬𝐭 𝐄𝐚𝐫𝐧𝐞𝐝: ${fancy(formatMoney(interest))}
-💰 𝐍𝐞𝐰 𝐁𝐚𝐥𝐚𝐧𝐜𝐞: ${fancy(formatMoney(userBank.bank))}
-✨ 𝐂𝐨𝐦𝐞 𝐛𝐚𝐜𝐤 𝐭𝐨𝐦𝐨𝐫𝐫𝐨𝐰 𝐟𝐨𝐫 𝐦𝐨𝐫𝐞 𝐛𝐚𝐛𝐲!`
+`💸 الفائدة المكتسبة: ${fancy(formatMoney(interest))}
+💰 الرصيد الجديد: ${fancy(formatMoney(userBank.bank))}
+✨ ارجع غدًا للمزيد!`
         );
 
       case "loan":
@@ -253,12 +253,12 @@ ${text}`
         if (!args[1] || args[1] === "status") {
             if (userBank.loan <= 0) {
                 return reply(
-`💰 𝐋𝐨𝐚𝐧 𝐒𝐭𝐚𝐭𝐮𝐬: 𝐍𝐨 𝐚𝐜𝐭𝐢𝐯𝐞 𝐥𝐨𝐚𝐧
-🏦 𝐌𝐚𝐱 𝐋𝐨𝐚𝐧: 𝟏𝟎𝐌
-💰 𝐘𝐨𝐮𝐫 𝐁𝐚𝐥𝐚𝐧𝐜𝐞: ${fancy(formatMoney(userBank.bank))}
-💵 𝐀𝐯𝐚𝐢𝐥𝐚𝐛𝐥𝐞 𝐂𝐚𝐬𝐡: ${fancy(formatMoney(userMoney))}
+`💰 حالة القرض: لا يوجد قرض
+🏦 أقصى قرض: 10 ملايين
+💰 رصيدك: ${fancy(formatMoney(userBank.bank))}
+💵 النقد المتاح: ${fancy(formatMoney(userMoney))}
 
-𝐔𝐬𝐞: 𝐛𝐚𝐧𝐤 𝐥𝐨𝐚𝐧 <𝐚𝐦𝐨𝐮𝐧𝐭> 𝐭𝐨 𝐛𝐨𝐫𝐫𝐨𝐰`
+اكتب: بنك قرض <المبلغ> للاقتراض`
                 );
             }
             
@@ -267,19 +267,19 @@ ${text}`
             const interestAmount = totalDue - parseAmount(args[1] ? args[1] : "0");
             
             return reply(
-`💰 𝐀𝐜𝐭𝐢𝐯𝐞 𝐋𝐨𝐚𝐧: ${fancy(formatMoney(userBank.loan))}
-⚠️ 𝐈𝐧𝐭𝐞𝐫𝐞𝐬𝐭: 𝟐% 𝐩𝐞𝐫 𝐡𝐨𝐮𝐫
-💸 𝐓𝐨𝐭𝐚𝐥 𝐃𝐮𝐞: ${fancy(formatMoney(userBank.loan))}
-✅ 𝐓𝐨 𝐩𝐚𝐲: 𝐛𝐚𝐧𝐤 𝐥𝐨𝐚𝐧 𝐩𝐚𝐲 <𝐚𝐦𝐨𝐮𝐧𝐭>`
+`💰 القرض الحالي: ${fancy(formatMoney(userBank.loan))}
+⚠️ الفائدة: 2% كل ساعة
+💸 المستحق: ${fancy(formatMoney(userBank.loan))}
+✅ للسداد: بنك قرض سداد <المبلغ>`
             );
         }
         
         if (args[1] === "pay") {
             const payAmount = parseAmount(args[2]);
-            if (isNaN(payAmount) || payAmount <= 0) return reply(fancy("❌ 𝐄𝐧𝐭𝐞𝐫 𝐚 𝐯𝐚𝐥𝐢𝐝 𝐚𝐦𝐨𝐮𝐧𝐭 𝐛𝐚𝐛𝐲."));
-            if (userBank.loan <= 0) return reply(fancy("✅ 𝐘𝐨𝐮 𝐡𝐚𝐯𝐞 𝐧𝐨 𝐥𝐨𝐚𝐧 𝐛𝐚𝐛𝐲!"));
-            if (payAmount > userBank.loan) return reply(fancy("❌ 𝐘𝐨𝐮'𝐫𝐞 𝐩𝐚𝐲𝐢𝐧𝐠 𝐦𝐨𝐫𝐞 𝐭𝐡𝐚𝐧 𝐲𝐨𝐮 𝐨𝐰𝐞 𝐛𝐚𝐛𝐲."));
-            if (userMoney < payAmount) return reply(fancy("❌ 𝐍𝐨𝐭 𝐞𝐧𝐨𝐮𝐠𝐡 𝐜𝐚𝐬𝐡 𝐛𝐚𝐛𝐲."));
+            if (isNaN(payAmount) || payAmount <= 0) return reply(fancy("❌ أدخل مبلغًا صحيحًا."));
+            if (userBank.loan <= 0) return reply(fancy("✅ ليس عليك أي قرض!"));
+            if (payAmount > userBank.loan) return reply(fancy("❌ أنت تدفع أكثر مما عليك."));
+            if (userMoney < payAmount) return reply(fancy("❌ النقد لا يكفي."));
             
             userBank.loan -= payAmount;
             
@@ -288,38 +288,38 @@ ${text}`
                 type: "loan_payment",
                 amount: payAmount,
                 time: Date.now(),
-                note: "𝐋𝐨𝐚𝐧 𝐩𝐚𝐲𝐦𝐞𝐧𝐭"
+                note: "سداد قرض"
             });
             
             await saveDB(userID, userBank, userMoney - payAmount);
             
             if (userBank.loan <= 0) {
                 return reply(
-`✅ 𝐋𝐨𝐚𝐧 𝐅𝐮𝐥𝐥𝐲 𝐏𝐚𝐢𝐝! 🎉
-💰 𝐏𝐚𝐢𝐝: ${fancy(formatMoney(payAmount))}
-💵 𝐑𝐞𝐦𝐚𝐢𝐧𝐢𝐧𝐠 𝐂𝐚𝐬𝐡: ${fancy(formatMoney(userMoney - payAmount))}
-✨ 𝐓𝐡𝐚𝐧𝐤 𝐲𝐨𝐮 𝐛𝐚𝐛𝐲!`
+`✅ تم سداد القرض كاملًا! 🎉
+💰 المدفوع: ${fancy(formatMoney(payAmount))}
+💵 النقد المتبقي: ${fancy(formatMoney(userMoney - payAmount))}
+✨ شكرًا لك!`
                 );
             }
             
             return reply(
-`✅ 𝐋𝐨𝐚𝐧 𝐏𝐚𝐲𝐦𝐞𝐧𝐭: ${fancy(formatMoney(payAmount))}
-💰 𝐑𝐞𝐦𝐚𝐢𝐧𝐢𝐧𝐠 𝐋𝐨𝐚𝐧: ${fancy(formatMoney(userBank.loan))}
-⚠️ 𝐊𝐞𝐞𝐩 𝐩𝐚𝐲𝐢𝐧𝐠 𝐭𝐨 𝐚𝐯𝐨𝐢𝐝 𝐢𝐧𝐭𝐞𝐫𝐞𝐬𝐭!`
+`✅ دفعة القرض: ${fancy(formatMoney(payAmount))}
+💰 المتبقي: ${fancy(formatMoney(userBank.loan))}
+⚠️ واصل السداد لتجنب الفائدة!`
             );
         }
         
         // New loan request
-        if (isNaN(amount) || amount <= 0) return reply(fancy("❌ 𝐄𝐧𝐭𝐞𝐫 𝐚 𝐯𝐚𝐥𝐢𝐝 𝐚𝐦𝐨𝐮𝐧𝐭 𝐛𝐚𝐛𝐲."));
+        if (isNaN(amount) || amount <= 0) return reply(fancy("❌ أدخل مبلغًا صحيحًا."));
         
         // Max loan 10M
         const MAX_LOAN = 10_000_000;
         if (amount > MAX_LOAN) {
-            return reply(fancy(`❌ 𝐌𝐚𝐱 𝐥𝐨𝐚𝐧 𝐚𝐦𝐨𝐮𝐧𝐭 𝐢𝐬 𝟏𝟎𝐌 𝐛𝐚𝐛𝐲.`));
+            return reply(fancy(`❌ أقصى قرض هو 10 ملايين.`));
         }
         
         if (userBank.loan > 0) {
-            return reply(fancy("❌ 𝐘𝐨𝐮 𝐚𝐥𝐫𝐞𝐚𝐝𝐲 𝐡𝐚𝐯𝐞 𝐚𝐧 𝐚𝐜𝐭𝐢𝐯𝐞 𝐥𝐨𝐚𝐧 𝐛𝐚𝐛𝐲."));
+            return reply(fancy("❌ عليك قرض لم يُسدد بعد."));
         }
         
         // Add to bank balance instead of cash
@@ -331,28 +331,28 @@ ${text}`
             type: "loan_taken",
             amount: amount,
             time: Date.now(),
-            note: "𝐍𝐞𝐰 𝐥𝐨𝐚𝐧 𝐚𝐩𝐩𝐫𝐨𝐯𝐞𝐝"
+            note: "قرض جديد"
         });
         
         await saveDB(userID, userBank, userMoney);
         
         return reply(
-`✅ 𝐋𝐨𝐚𝐧 𝐀𝐩𝐩𝐫𝐨𝐯𝐞𝐝: ${fancy(formatMoney(amount))}
-💰 𝐍𝐞𝐰 𝐁𝐚𝐧𝐤 𝐁𝐚𝐥𝐚𝐧𝐜𝐞: ${fancy(formatMoney(userBank.bank))}
-⚠️ 𝐈𝐧𝐭𝐞𝐫𝐞𝐬𝐭: 𝟐% 𝐩𝐞𝐫 𝐡𝐨𝐮𝐫
-📅 𝐏𝐚𝐲 𝐪𝐮𝐢𝐜𝐤𝐥𝐲 𝐛𝐚𝐛𝐲!
+`✅ تمت الموافقة على القرض: ${fancy(formatMoney(amount))}
+💰 رصيد البنك الجديد: ${fancy(formatMoney(userBank.bank))}
+⚠️ الفائدة: 2% كل ساعة
+📅 سدد بسرعة!
 
-𝐓𝐨 𝐜𝐡𝐞𝐜𝐤: 𝐛𝐚𝐧𝐤 𝐥𝐨𝐚𝐧 𝐬𝐭𝐚𝐭𝐮𝐬
-𝐓𝐨 𝐩𝐚𝐲: 𝐛𝐚𝐧𝐤 𝐥𝐨𝐚𝐧 𝐩𝐚𝐲 <𝐚𝐦𝐨𝐮𝐧𝐭>`
+للفحص: بنك قرض حالة
+للسداد: بنك قرض سداد <المبلغ>`
         );
 
       case "history":
       case "log":
         if (!userBank.transactionHistory || userBank.transactionHistory.length === 0) {
-            return reply(fancy("📊 𝐍𝐨 𝐭𝐫𝐚𝐧𝐬𝐚𝐜𝐭𝐢𝐨𝐧 𝐡𝐢𝐬𝐭𝐨𝐫𝐲 𝐲𝐞𝐭 𝐛𝐚𝐛𝐲."));
+            return reply(fancy("📊 لا يوجد سجل عمليات بعد."));
         }
         
-        let historyText = "📊 𝐋𝐚𝐬𝐭 𝟏𝟎 𝐓𝐫𝐚𝐧𝐬𝐚𝐜𝐭𝐢𝐨𝐧𝐬:\n";
+        let historyText = "📊 آخر 10 عمليات:\n";
         historyText += "━━━━━━━━━━━━━━━\n";
         
         userBank.transactionHistory.slice(0, 10).forEach((t, i) => {
@@ -375,9 +375,9 @@ ${text}`
 
       case "transfer":
         let recipientID = event.messageReply ? event.messageReply.senderID : (event.mentions ? Object.keys(event.mentions)[0] : args[2]);
-        if (!recipientID || isNaN(amount) || amount <= 0) return reply(fancy("❌ 𝐔𝐬𝐚𝐠𝐞: 𝐛𝐚𝐧𝐤 𝐭𝐫𝐚𝐧𝐬𝐟𝐞𝐫 <𝐚𝐦𝐨𝐮𝐧𝐭> @𝐭𝐚𝐠 𝐛𝐚𝐛𝐲."));
-        if (recipientID === userID) return reply(fancy("❌ 𝐘𝐨𝐮 𝐜𝐚𝐧'𝐭 𝐬𝐞𝐧𝐝 𝐭𝐨 𝐲𝐨𝐮𝐫𝐬𝐞𝐥𝐟 𝐛𝐚𝐛𝐲."));
-        if (userBank.bank < amount) return reply(fancy("❌ 𝐍𝐨𝐭 𝐞𝐧𝐨𝐮𝐠𝐡 𝐛𝐚𝐧𝐤 𝐛𝐚𝐥𝐚𝐧𝐜𝐞 𝐛𝐚𝐛𝐲."));
+        if (!recipientID || isNaN(amount) || amount <= 0) return reply(fancy("❌ الاستخدام: بنك تحويل <المبلغ> @منشن"));
+        if (recipientID === userID) return reply(fancy("❌ لا يمكنك التحويل لنفسك."));
+        if (userBank.bank < amount) return reply(fancy("❌ رصيد البنك لا يكفي."));
 
         let targetData = await usersData.get(recipientID);
         if (!targetData.data) targetData.data = {};
@@ -393,23 +393,23 @@ ${text}`
             type: "transfer_out",
             amount: amount,
             time: Date.now(),
-            note: `𝐓𝐨: ${recipientName}`
+            note: `إلى: ${recipientName}`
         });
         
         targetData.data.bankData.transactionHistory.unshift({
             type: "transfer_in",
             amount: amount,
             time: Date.now(),
-            note: `𝐅𝐫𝐨𝐦: ${userName}`
+            note: `من: ${userName}`
         });
 
         await saveDB(userID, userBank, userMoney);
         await usersData.set(recipientID, { data: targetData.data });
         
         return reply(
-`✅ 𝐓𝐫𝐚𝐧𝐬𝐟𝐞𝐫𝐫𝐞𝐝: ${fancy(formatMoney(amount))}
-👤 𝐓𝐨: ${fancy(recipientName)}
-💰 𝐘𝐨𝐮𝐫 𝐁𝐚𝐧𝐤: ${fancy(formatMoney(userBank.bank))}`
+`✅ تم تحويل: ${fancy(formatMoney(amount))}
+👤 إلى: ${fancy(recipientName)}
+💰 رصيدك البنكي: ${fancy(formatMoney(userBank.bank))}`
         );
 
       case "top":
@@ -421,10 +421,10 @@ ${text}`
             .slice(0, 10);
 
         if (sorted.length === 0) {
-            return reply(fancy("📊 𝐍𝐨 𝐫𝐢𝐜𝐡 𝐮𝐬𝐞𝐫𝐬 𝐲𝐞𝐭 𝐛𝐚𝐛𝐲."));
+            return reply(fancy("📊 لا يوجد أثرياء بعد."));
         }
 
-        let leaderboard = "🏆 𝐓𝐨𝐩 𝟏𝟎 𝐑𝐢𝐜𝐡 𝐁𝐚𝐛𝐢𝐞𝐬 🏆\n";
+        let leaderboard = "🏆 أغنى 10 🏆\n";
         leaderboard += "━━━━━━━━━━━━━━━\n";
         
         for (let i = 0; i < sorted.length; i++) {
@@ -436,7 +436,7 @@ ${text}`
         // Add user's rank
         const userRank = allUsers.findIndex(u => u.userID === userID) + 1;
         if (userRank > 0 && userRank > 10) {
-            leaderboard += `━━━━━━━━━━━━━━━\n📊 𝐘𝐨𝐮𝐫 𝐑𝐚𝐧𝐤: #${fancy(userRank)}`;
+            leaderboard += `━━━━━━━━━━━━━━━\n📊 ترتيبك: #${fancy(userRank)}`;
         }
         
         return reply(leaderboard);

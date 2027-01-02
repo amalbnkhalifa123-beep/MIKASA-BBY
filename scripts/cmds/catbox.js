@@ -14,10 +14,10 @@ const baseApiUrl = async () => {
   author: "Nazrul",
   role: 0,
   category: "media",
-  Description: "Convert mp4/mp3/image to link",
+  Description: "تحويل mp4/mp3/صورة إلى رابط",
   countdown: 5,
   guide: {
-    en: "reply to a mp4/mp3/image to upload in catbox"
+    en: "رد على فيديو أو صوت أو صورة لرفعه إلى catbox"
   }
 },
 
@@ -25,17 +25,17 @@ module.exports.onStart = async ({ api, event }) => {
   try {
    const allUrl = event.messageReply?.attachments[0]?.url; 
    if (!allUrl) {
-        return api.sendMessage("❌ Please reply to a attachment for Upload..!", event.threadID, event.messageID);
+        return api.sendMessage("❌ رد على مرفق لرفعه..!", event.threadID, event.messageID);
       };
-   const msg = await api.sendMessage("✨ Uploading Your attachment.. Please Wait✨", event.threadID);
+   const msg = await api.sendMessage("✨ جارٍ رفع المرفق.. انتظر ✨", event.threadID);
 
    const { data } = await axios.get(`${await baseApiUrl()}/catbox?url=${encodeURIComponent(allUrl)}`);
 
   await api.unsendMessage(msg.messageID);
 
-     api.sendMessage(`✅ Here's your Uploaded Url ✨\n\n`+ data.url , event.threadID, event.messageID);
+     api.sendMessage(`✅ هذا رابطك ✨\n\n`+ data.url , event.threadID, event.messageID);
         
   } catch (e) {
-    api.sendMessage("❌ error while uploading your attachment.", event.threadID);
+    api.sendMessage("❌ خطأ أثناء رفع المرفق.", event.threadID);
   }
   });

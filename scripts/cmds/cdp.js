@@ -19,7 +19,7 @@ module.exports = {
   onStart: async function ({ message, args, event, api }) {
     const obfuscatedAuthor = String.fromCharCode(77, 97, 104, 77, 85, 68); 
     if (module.exports.config.author !== obfuscatedAuthor) {
-      return api.sendMessage("You are not authorized to change the author name.", event.threadID, event.messageID);
+      return api.sendMessage("لا يحق لك تغيير اسم المطور.", event.threadID, event.messageID);
     }
 
     try {
@@ -28,12 +28,12 @@ module.exports = {
       if (args[0] === "list") {
         const res = await axios.get(`${baseURL}/api/cdp/list`);
         const { total } = res.data;
-        return message.reply(`🎀 𝐓𝐨𝐭𝐚𝐥 𝐂𝐨𝐮𝐩𝐥𝐞 𝐃𝐏: ${total}`);
+        return message.reply(`🎀 عدد صور الثنائيات: ${total}`);
       }
 
       const res = await axios.get(`${baseURL}/api/cdp`);
       const { boy, girl } = res.data;
-      if (!boy || !girl) return message.reply("⚠ No Couple DP found.");
+      if (!boy || !girl) return message.reply("⚠ لم توجد صور ثنائية.");
 
       const getStream = async (url) => {
         const response = await axios({
@@ -51,13 +51,13 @@ module.exports = {
       ];
 
       message.reply({
-        body: "🎀 | 𝐇𝐞𝐫𝐞'𝐬 𝐲𝐨𝐮𝐫 𝐜𝐝𝐩 𝐛𝐚𝐛𝐲",
+        body: "🎀 | هذه صورتكم الثنائية",
         attachment: attachments
       });
 
     } catch (error) {
       console.error("CDP command error:", error.message || error);
-      message.reply("🥹error, contact ORVEN.");
+      message.reply("🥹 حدث خطأ، تواصل مع ORVEN.");
     }
   }
 };

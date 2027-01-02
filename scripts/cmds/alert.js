@@ -34,10 +34,10 @@ module.exports = {
 
       // BROKE CHECK Baby
       if (currentBalance < COST) {
-        return message.reply(`‎🎀\n > ${senderName}\n\n` + formatText(`• Baby, You need ${COST} coin to use this command! Use daily /quiz and Other game and come again!`));
+        return message.reply(`‎🎀\n > ${senderName}\n\n` + formatText(`• تحتاج ${COST} عملة لاستخدام هذا الأمر! العب المسابقات وارجع!`));
       }
 
-      if (!args.length) return message.reply(formatText("• Please provide text for the alert, Baby!"));
+      if (!args.length) return message.reply(formatText("• اكتب نص التنبيه!"));
 
       // React with ⏳ Baby
       api.setMessageReaction("⏳", event.messageID, (err) => {}, true);
@@ -60,9 +60,9 @@ module.exports = {
       api.setMessageReaction("✅", event.messageID, (err) => {}, true);
 
       const styledMsg = `‎🎀\n > ${senderName}\n\n` +
-        `• ` + formatText(`Baby, Your Alert Image is Ready!`) + `\n` +
-        `• ` + formatText(`Deducted: ${COST}`) + `\n` +
-        `• ` + formatText(`Balance: ${remainingBalance} Baby`);
+        `• ` + formatText(`صورة التنبيه جاهزة!`) + `\n` +
+        `• ` + formatText(`المخصوم: ${COST}`) + `\n` +
+        `• ` + formatText(`الرصيد: ${remainingBalance}`);
 
       message.reply({
         body: styledMsg,
@@ -73,7 +73,7 @@ module.exports = {
 
     } catch (err) {
       api.setMessageReaction("❌", event.messageID, (err) => {}, true);
-      message.reply(formatText("• API is busy, try again later Baby!"));
+      message.reply(formatText("• الخدمة مشغولة، حاول لاحقًا!"));
     }
   }
 };

@@ -29,7 +29,7 @@ module.exports = {
 
       if (balance < COST) {
         return message.reply(
-          `🌸 Senpai… you need **${COST} coins** to use this command!\n💰 Your balance: ${balance} coins`
+          `🌸 سينباي… تحتاج **${COST} عملة** لاستخدام هذا الأمر!\n💰 رصيدك: ${balance} عملة`
         );
       }
 
@@ -64,7 +64,7 @@ module.exports = {
         }
 
         if (candidates.length === 0) {
-          return message.reply("Nyaa~ No suitable partner found for random mode 😿");
+          return message.reply("نياا~ لم أجد شريكًا عشوائيًا 😿");
         }
 
         const chosen = candidates[Math.floor(Math.random() * candidates.length)];
@@ -85,11 +85,11 @@ module.exports = {
       }
 
       else {
-        return message.reply("Please mention someone or use random mode~ 💗");
+        return message.reply("منشن شخصًا أو استخدم الوضع العشوائي~ 💗");
       }
 
       if (target === sender) {
-        return message.reply("Ara ara… you can’t choose yourself senpai~ (>///<)");
+        return message.reply("آرا آرا… لا يمكنك اختيار نفسك~ (>///<)");
       }
 
       // ---- Generate image ----
@@ -99,11 +99,11 @@ module.exports = {
 
       // Anime-style replies
       const animeLines = [
-        `Nyaa~ ${senderName}-kun & ${targetName}-chan look so cute together! 💞`,
-        `${senderName}-san just created a perfect moment with ${targetName} ✨`,
-        `Sugoi~ ${senderName} & ${targetName} are now a love duo 💗`,
-        `Kyaa~ ${targetName}-chan blushing with ${senderName}-kun ❤️`,
-        `${senderName} + ${targetName} = true love desu~ 💘`
+        `نياا~ ${senderName} و ${targetName} لطيفان معًا! 💞`,
+        `${senderName} صنع لحظة جميلة مع ${targetName} ✨`,
+        `سوغوي~ ${senderName} و ${targetName} صارا ثنائي حب 💗`,
+        `كياا~ ${targetName} يحمر خجلًا مع ${senderName} ❤️`,
+        `${senderName} + ${targetName} = حب حقيقي~ 💘`
       ];
 
       const line = animeLines[Math.floor(Math.random() * animeLines.length)];
@@ -111,8 +111,8 @@ module.exports = {
       await message.reply({
         body: `${line}
 
-💸 300 coins deducted!
-💳 Remaining Balance: ${remaining} coins`,
+💸 خُصم 300 عملة!
+💳 الرصيد المتبقي: ${remaining} عملة`,
         attachment: fs.createReadStream(imgPath)
       });
 
@@ -120,7 +120,7 @@ module.exports = {
 
     } catch (err) {
       console.log(err);
-      message.reply("Uwuuu~ Something went wrong (>_<)💦");
+      message.reply("أووو~ حدث خطأ (>_<)💦");
     }
   }
 };

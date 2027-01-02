@@ -18,35 +18,35 @@ module.exports = {
  // Wisdom database
  const wisdomBank = {
  motivation: [
- "🚀 Your potential is endless - take one small step today",
- "🔥 Obstacles are detours in the right direction",
- "✨ The world needs your unique gifts - don't dim your light"
+ "🚀 إمكانياتك لا تنتهي - خذ خطوة صغيرة اليوم",
+ "🔥 العقبات طرق فرعية نحو الاتجاه الصحيح",
+ "✨ العالم يحتاج مواهبك - لا تطفئ نورك"
  ],
  solitude: [
- "🌿 Solitude is where creativity blooms - enjoy your own company",
- "🧘 Try a 5-minute digital detox this hour",
- "🌌 In silence, we hear our deepest truths"
+ "🌿 في الخلوة يزهر الإبداع - استمتع بصحبة نفسك",
+ "🧘 جرب 5 دقائق بعيدًا عن الشاشات هذه الساعة",
+ "🌌 في الصمت نسمع أعمق حقائقنا"
  ],
  aura: [
- "💎 Your energy precedes you - radiate kindness today",
- "🌸 Clean spaces attract positive energy - tidy one corner",
- "🔮 Speak gently - words shape reality"
+ "💎 طاقتك تسبقك - انشر اللطف اليوم",
+ "🌸 الأماكن النظيفة تجذب الطاقة الإيجابية - رتب ركنًا",
+ "🔮 تكلم برفق - الكلمات تصنع الواقع"
  ],
  gratitude: [
- "🙏 Name 3 things you're grateful for right now",
- "🌻 Appreciate something simple you usually overlook",
- "💖 Thank someone mentally who helped you this week"
+ "🙏 اذكر 3 نعم تشكر عليها الآن",
+ "🌻 قدّر شيئًا بسيطًا تغفل عنه عادة",
+ "💖 اشكر في قلبك من ساعدك هذا الأسبوع"
  ],
  personality: [
- "🦋 Try a new response to an old trigger today",
- "🎭 Notice when you're people-pleasing - practice authenticity",
- "🌱 Growth happens outside comfort zones"
+ "🦋 جرب ردًا جديدًا على ما يستفزك",
+ "🎭 انتبه حين ترضي الناس على حساب نفسك - كن صادقًا",
+ "🌱 النمو يحدث خارج منطقة الراحة"
  ]
  };
 
  if (action === "start") {
  if (this.timeIntervals && this.timeIntervals[threadID]) {
- return api.sendMessage("⏳ Hourly wisdom is already flowing here!", threadID);
+ return api.sendMessage("⏳ حكمة كل ساعة تعمل هنا بالفعل!", threadID);
  }
 
  // Schedule hourly messages
@@ -60,12 +60,12 @@ module.exports = {
  const message = wisdomBank[category][Math.floor(Math.random() * wisdomBank[category].length)];
 
  api.sendMessage({
- body: `⏰ 𝗧𝗶𝗺𝗲 : ${timeString} | ${dateString}\n` +
+ body: `⏰ الوقت : ${timeString} | ${dateString}\n` +
  `━━━━━━━━━━━━━━\n` +
- `✨ 𝗪𝗶𝘀𝗱𝗼𝗺 𝗼𝗳 𝘁𝗵𝗲 𝗛𝗼𝘂𝗿 ✨\n` +
+ `✨ حكمة الساعة ✨\n` +
  `▸ ${message}\n\n` +
- `💎 𝗖𝗮𝘁𝗲𝗴𝗼𝗿𝘆: ${this.capitalizeFirstLetter(category)}\n` +
- `🌻 𝗔𝗳𝗳𝗶𝗿𝗺𝗮𝘁𝗶𝗼𝗻: "${this.generateAffirmation()}"`,
+ `💎 الفئة: ${this.capitalizeFirstLetter(category)}\n` +
+ `🌻 توكيد: "${this.generateAffirmation()}"`,
  mentions: [{
  tag: "@Community",
  id: event.senderID
@@ -77,19 +77,19 @@ module.exports = {
  if (!this.timeIntervals) this.timeIntervals = {};
  this.timeIntervals[threadID] = task;
 
- api.sendMessage("🌿 𝗛𝗼𝘂𝗿𝗹𝘆 𝗪𝗶𝘀𝗱𝗼𝗺 𝗔𝗰𝘁𝗶𝘃𝗮𝘁𝗲𝗱!\nExpect nourishing messages every hour with:\n• Time/Date\n• Motivational Quotes\n• Self-Growth Tips\n• Aura Boosters\n• Gratitude Prompts", threadID);
+ api.sendMessage("🌿 تم تفعيل حكمة كل ساعة!\nستصلك كل ساعة رسائل فيها:\n• الوقت والتاريخ\n• عبارات تحفيزية\n• نصائح للنمو\n• طاقة إيجابية\n• تذكير بالامتنان", threadID);
 
  } else if (action === "stop") {
  if (!this.timeIntervals || !this.timeIntervals[threadID]) {
- return api.sendMessage("❌ No active wisdom stream in this chat!", threadID);
+ return api.sendMessage("❌ لا توجد حكمة مفعلة في هذه المحادثة!", threadID);
  }
 
  this.timeIntervals[threadID].stop();
  delete this.timeIntervals[threadID];
- api.sendMessage("🕊️ Hourly wisdom paused. Use '{prefix}wisdom start' to resume.", threadID);
+ api.sendMessage("🕊️ تم إيقاف حكمة الساعة. استخدم '{prefix}حكمة start' للاستئناف.", threadID);
 
  } else {
- api.sendMessage("✍️ 𝗨𝘀𝗮𝗴𝗲:\n• {prefix}wisdom start - Begin hourly wisdom\n• {prefix}wisdom stop - Pause messages", threadID);
+ api.sendMessage("✍️ الاستخدام:\n• {prefix}حكمة start - بدء حكمة كل ساعة\n• {prefix}حكمة stop - إيقافها", threadID);
  }
  },
 
@@ -100,11 +100,11 @@ module.exports = {
 
  generateAffirmation: function() {
  const affirmations = [
- "I attract positive energy effortlessly",
- "My challenges are opportunities in disguise",
- "I grow wiser with each experience",
- "My presence brings calm to others",
- "I am the architect of my destiny"
+ "أجذب الطاقة الإيجابية بسهولة",
+ "تحدياتي فرص متنكرة",
+ "أزداد حكمة مع كل تجربة",
+ "وجودي يمنح الآخرين الهدوء",
+ "أنا من يصنع مصيري"
  ];
  return affirmations[Math.floor(Math.random() * affirmations.length)];
  },

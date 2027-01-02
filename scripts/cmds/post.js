@@ -84,7 +84,7 @@ module.exports = {
  "canUserManageOffers": false
  };
 
- return api.sendMessage(`💖 𝓦𝓱𝓸 𝓬𝓪𝓷 𝓼𝓮𝓮 𝔂𝓸𝓾𝓻 𝓹𝓸𝓼𝓽? 🌟\n\n🎀 ➊ 𝔼𝓋𝓮𝓇𝔂𝑜𝓃𝑒 🌍\n🧸 ➋ 𝔽𝓇𝒾𝑒𝓃𝒹𝓈 🤝\n🛡️ ➌ 𝕺𝓷𝓵𝔂 𝕄𝓮 🔒`, threadID, (e, info) => {
+ return api.sendMessage(`💖 من يمكنه رؤية منشورك؟ 🌟\n\n🎀 ➊ الجميع 🌍\n🧸 ➋ الأصدقاء 🤝\n🛡️ ➌ أنا فقط 🔒`, threadID, (e, info) => {
  global.GoatBot.onReply.set(info.messageID, {
  commandName,
  messageID: info.messageID,
@@ -115,10 +115,10 @@ module.exports = {
  }
 
  if (type == "whoSee") {
- if (!["1", "2", "3"].includes(body)) return api.sendMessage('⏳ 𝓟𝓵𝓮𝓪𝓼𝓮 𝓬𝓱𝓸𝓸𝓼𝓮 ✨ ➊, ➋ 𝓸𝓻 ➌! 🌟', threadID, messageID);
+ if (!["1", "2", "3"].includes(body)) return api.sendMessage("⏳ اختر ✨ ➊ أو ➋ أو ➌! 🌟", threadID, messageID);
  formData.input.audience.privacy.base_state = body == 1 ? "EVERYONE" : body == 2 ? "FRIENDS" : "SELF";
  api.unsendMessage(handleReply.messageID, () => {
- api.sendMessage(`💌 𝓡𝓮𝓹𝓵𝔂 𝔀𝓲𝓽𝓱 𝔂𝓸𝓾𝓻 𝓹𝓸𝓼𝓽 𝓽𝓮𝔁𝓽 ✨\n🍥 𝓘𝓯 𝔂𝓸𝓾 𝔀𝓪𝓷𝓽 𝓽𝓸 𝓵𝓮𝓪𝓿𝓮 𝓲𝓽 𝓫𝓵𝓪𝓷𝓴, 𝓻𝓮𝓹𝓵𝔂 𝔀𝓲𝓽𝓱 𝟢 🌸`, threadID, (e, info) => {
+ api.sendMessage(`💌 رد بنص منشورك ✨\n🍥 إذا تريده فارغًا رد بـ 0 🌸`, threadID, (e, info) => {
  global.GoatBot.onReply.set(info.messageID, {
  commandName,
  messageID: info.messageID,
@@ -131,7 +131,7 @@ module.exports = {
  } else if (type == "content") {
  if (event.body != "0") formData.input.message.text = event.body;
  api.unsendMessage(handleReply.messageID, () => {
- api.sendMessage(`🌸・ﾟ☆━༺💌༻━☆ﾟ・🌸\n\n✨ 𝓟𝓵𝓮𝓪𝓼𝓮 𝓻𝓮𝓹𝓵𝔂 𝔀𝓲𝓽𝓱 「𝟢」\n🌸 𝓽𝓸 𝓬𝓸𝓷𝓯𝓲𝓻𝓶 & 𝓬𝓸𝓷𝓽𝓲𝓷𝓾𝓮 𝔂𝓸𝓾𝓻 𝓹𝓸𝓼𝓽𝓲𝓷𝓰~ 🐰💭\n\n🌸・ﾟ☆━༺🌸༻━☆ﾟ・🌸`, threadID, (e, info) => {
+ api.sendMessage(`🌸・ﾟ☆━༺💌༻━☆ﾟ・🌸\n\n✨ رد بـ 「0」\n🌸 للتأكيد ومتابعة النشر~ 🐰💭\n\n🌸・ﾟ☆━༺🌸༻━☆ﾟ・🌸`, threadID, (e, info) => {
  global.GoatBot.onReply.set(info.messageID, {
  commandName,
  messageID: info.messageID,
@@ -190,10 +190,10 @@ module.exports = {
  fs.unlinkSync(__dirname + "/cache/imagePost.png");
  fs.unlinkSync(__dirname + "/cache/videoPost.mp4");
  } catch (e) {}
- return api.sendMessage(`» 🌸𝓟𝓸𝓼𝓽 𝓬𝓻𝓮𝓪𝓽𝓮𝓭 𝓼𝓾𝓬𝓬𝓮𝓼𝓼𝓯𝓾𝓵𝓵𝔂!\n🪄 𝓘𝓓: ${postID}\n🔗 𝓤𝓡𝓛: ${urlPost}`, threadID, messageID);
+ return api.sendMessage(`» 🌸 تم إنشاء المنشور!\n🪄 المعرف: ${postID}\n🔗 الرابط: ${urlPost}`, threadID, messageID);
  } catch (e) {
  // Handle any errors that may occur during the post creation.
- return api.sendMessage(`❌ 𝓟𝓸𝓼𝓽 𝓬𝓻𝓮𝓪𝓽𝓲𝓸𝓷 𝓯𝓪𝓲𝓵𝓮𝓭. 𝓟𝓵𝓮𝓪𝓼𝓮 𝓽𝓻𝔂 𝓪𝓰𝓪𝓲𝓷.`, threadID, messageID);
+ return api.sendMessage(`❌ فشل إنشاء المنشور، حاول مجددًا.`, threadID, messageID);
  }
  });
  }

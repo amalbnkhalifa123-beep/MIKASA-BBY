@@ -31,7 +31,7 @@ module.exports = {
       for (const user of members) {
         if (!usersInGroup.includes(user.userID)) continue;
         arraySort.push({ 
-          name: user.name || "Facebook User", 
+          name: user.name || "مستخدم فيسبوك", 
           count: parseInt(user.count) || 0, 
           uid: user.userID 
         });
@@ -56,9 +56,9 @@ module.exports = {
         if (selfUser) targetUsers.push(selfUser);
       }
 
-      if (targetUsers.length === 0) return message.reply("❌ Baby, I couldn't find anyone!");
+      if (targetUsers.length === 0) return message.reply("❌ لم أجد أحدًا!");
 
-      const processingMsg = await message.reply("⏳ Drawing your leaderboard, Baby...");
+      const processingMsg = await message.reply("⏳ أرسم لوحة المتصدرين...");
 
       const filePath = await drawLeaderboard(targetUsers, arraySort.length);
       
@@ -75,7 +75,7 @@ module.exports = {
       
     } catch (err) {
       console.error(err);
-      return message.reply(`❌ Error: ${err.message}, Baby.`);
+      return message.reply(`❌ خطأ: ${err.message}.`);
     }
   },
 
@@ -88,7 +88,7 @@ module.exports = {
     const index = members.findIndex(u => u.userID == senderID);
 
     if (index === -1) {
-      const name = await usersData.getName(senderID) || "Facebook User";
+      const name = await usersData.getName(senderID) || "مستخدم فيسبوك";
       members.push({ userID: senderID, name: name, count: 1 });
     } else {
       members[index].count = (parseInt(members[index].count) || 0) + 1;
@@ -110,7 +110,7 @@ async function drawLeaderboard(users, total) {
   ctx.fillStyle = "#00ff88";
   ctx.font = "bold 45px Arial";
   ctx.textAlign = "center";
-  ctx.fillText("MESSAGE RANKING", width / 2, 65);
+  ctx.fillText("ترتيب الرسائل", width / 2, 65);
 
   ctx.textAlign = "left";
   for (let i = 0; i < users.length; i++) {
@@ -137,7 +137,7 @@ async function drawLeaderboard(users, total) {
     
     ctx.fillStyle = "#00d1ff";
     ctx.font = "28px Arial";
-    ctx.fillText(`Messages: ${user.count.toLocaleString()}`, 140, y + 105);
+    ctx.fillText(`الرسائل: ${user.count.toLocaleString()}`, 140, y + 105);
 
     try {
       // Using your token again Baby!

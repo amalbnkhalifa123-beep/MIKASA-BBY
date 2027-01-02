@@ -36,7 +36,7 @@ module.exports = {
 
       // BROKE CHECK Baby
       if (balance < COST) {
-        return message.reply(`‎🎀\n > ${senderName}\n\n` + formatText(`• Baby, You need ${COST} coin to use this command! Use /quiz and earn more Baby!`));
+        return message.reply(`‎🎀\n > ${senderName}\n\n` + formatText(`• تحتاج ${COST} عملة لاستخدام هذا الأمر! العب المسابقات واكسب المزيد!`));
       }
 
       // Target detection Baby
@@ -50,10 +50,10 @@ module.exports = {
       } else if (event.type === "message_reply") {
         targetID = event.messageReply.senderID;
       } else {
-        return message.reply(formatText("• Please tag or reply to someone, Baby!"));
+        return message.reply(formatText("• منشن أو رد على شخص!"));
       }
 
-      if (!targetID || targetID === senderID) return message.reply(formatText("• You can't spank yourself, Baby!"));
+      if (!targetID || targetID === senderID) return message.reply(formatText("• لا يمكنك صفع نفسك!"));
 
       api.setMessageReaction("⏳", event.messageID, (err) => {}, true);
 
@@ -75,9 +75,9 @@ module.exports = {
       api.setMessageReaction("✅", event.messageID, (err) => {}, true);
 
       const styledMsg = `‎🎀\n > ${senderName}\n\n` +
-        `• ` + formatText(`${senderName} gave ${targetName} a spicy spank!`) + `\n` +
-        `• ` + formatText(`Deducted: ${COST}`) + `\n` +
-        `• ` + formatText(`Balance: ${remaining} Baby`);
+        `• ` + formatText(`${senderName} صفع ${targetName} صفعة قوية!`) + `\n` +
+        `• ` + formatText(`المخصوم: ${COST}`) + `\n` +
+        `• ` + formatText(`الرصيد: ${remaining}`);
 
       await message.reply({
         body: styledMsg,
@@ -89,7 +89,7 @@ module.exports = {
     } catch (err) {
       api.setMessageReaction("❌", event.messageID, (err) => {}, true);
       console.error(err);
-      message.reply(formatText("• Something went wrong, Baby!"));
+      message.reply(formatText("• حدث خطأ!"));
     }
   }
 };

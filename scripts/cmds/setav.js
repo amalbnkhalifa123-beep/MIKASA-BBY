@@ -34,7 +34,7 @@ module.exports = {
     }
 
     if (!imageUrl) {
-      return api.sendMessage("📸 Reply to a photo or give a direct image URL.", threadID, messageID);
+      return api.sendMessage("📸 رد على صورة أو أرسل رابطها المباشر.", threadID, messageID);
     }
 
     try {
@@ -43,11 +43,11 @@ module.exports = {
       fs.writeFileSync(filePath, res.data);
 
       await api.changeAvatar(fs.createReadStream(filePath));
-      api.sendMessage("✅ Bot-er profile picture successfully changed!", threadID, messageID);
+      api.sendMessage("✅ تم تغيير صورة البوت!", threadID, messageID);
       fs.unlinkSync(filePath); // cleanup
     } catch (err) {
       console.error(err);
-      api.sendMessage("❌ Profile pic change failed.", threadID, messageID);
+      api.sendMessage("❌ فشل تغيير الصورة.", threadID, messageID);
     }
   }
 };

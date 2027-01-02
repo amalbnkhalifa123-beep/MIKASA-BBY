@@ -20,7 +20,7 @@ module.exports = {
     const [arg1] = args;
 
     if (!arg1) {
-      message.reply("If you want to play Truth or Dare, please specify either 'truth' or 'dare'.");
+      message.reply("إذا أردت لعب صراحة أو تحدي، حدد 'صراحة' أو 'تحدي'.");
       return;
     }
 
@@ -29,15 +29,15 @@ module.exports = {
       const randomIndex = Math.floor(Math.random() * truthQuestions.length);
       const randomQuestion = truthQuestions[randomIndex];
 
-      message.reply(`Here's your truth question: ${randomQuestion}`);
+      message.reply(`سؤال الصراحة: ${randomQuestion}`);
     } else if (arg1.toLowerCase() === 'dare') {
       const dareChallenges = JSON.parse(fs.readFileSync(`${__dirname}/assist_json/DAREQN.json`));
       const randomIndex = Math.floor(Math.random() * dareChallenges.length);
       const randomChallenge = dareChallenges[randomIndex];
 
-      message.reply(`Here's your dare challenge: ${randomChallenge}`);
+      message.reply(`تحديك: ${randomChallenge}`);
     } else {
-      message.reply("Invalid input. Please use '/T&D truth' for a truth question or '/T&D dare' for a dare challenge.");
+      message.reply("إدخال غير صالح. استخدم 'صراحة' لسؤال أو 'تحدي' لتحدٍ.");
     }
   }
 };

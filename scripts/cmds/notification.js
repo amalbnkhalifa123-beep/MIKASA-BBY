@@ -28,15 +28,15 @@ module.exports = {
 
 		const formSend = {
 			body:
-`🎀 𝐀𝐃𝐌𝐈𝐍 𝐍𝐎𝐓𝐈𝐅𝐈𝐂𝐀𝐓𝐈𝐎𝐍
+`🎀 إشعار من الإدارة
 ━━━━━━━━━━━━━━━━
-𝐒𝐞𝐧𝐝𝐞𝐫: ${senderName}
+المرسل: ${senderName}
 
-𝐌𝐞𝐬𝐬𝐚𝐠𝐞:
+الرسالة:
 ${args.join(" ")}
 
 ━━━━━━━━━━━━━━━━
-𝐘𝐨𝐮𝐫 𝐌𝐢𝐤𝐚𝐬𝐚 𝐁𝐚𝐛𝐲`,
+ميكاسا بيبي`,
 			attachment: await getStreamsFromAttachment(
 				[
 					...event.attachments,

@@ -28,7 +28,7 @@ module.exports = {
 
 		if (args[0] == 'reset') {
 			await threadsData.set(event.threadID, null, "data.prefix");
-			return message.reply(`𝐏𝐫𝐞𝐟𝐢𝐱 𝐫𝐞𝐬𝐞𝐭 𝐭𝐨 𝐝𝐞𝐟𝐚𝐮𝐥𝐭: ${global.GoatBot.config.prefix}`);
+			return message.reply(`تمت إعادة البادئة إلى الافتراضية: ${global.GoatBot.config.prefix}`);
 		}
 
 		const newPrefix = args[0];
@@ -69,7 +69,7 @@ module.exports = {
 
 	onChat: async function ({ event, message, usersData }) {
 
-		if (event.body && event.body.toLowerCase() === "prefix") {
+		if (event.body && ["prefix", "البادئة", "البادئه"].includes(event.body.toLowerCase())) {
 
 			const adminName = "ORVEN";
 

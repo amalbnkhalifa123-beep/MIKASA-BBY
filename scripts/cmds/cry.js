@@ -35,7 +35,7 @@ module.exports = {
 
       // UPDATED BROKE CHECK Baby
       if (balance < COST) {
-        return message.reply(`‎🎀\n > ${senderName}\n\n` + fancy(`• Baby, You need ${COST} coins to use this command! Use daily /quiz and other games to earn more and come back, Baby!`));
+        return message.reply(`‎🎀\n > ${senderName}\n\n` + fancy(`• تحتاج ${COST} عملة لاستخدام هذا الأمر! العب المسابقات لتكسب المزيد!`));
       }
 
       // Determine target Baby
@@ -47,7 +47,7 @@ module.exports = {
       } else {
         const threadInfo = await api.getThreadInfo(event.threadID);
         const participants = threadInfo.participantIDs.filter(id => id != senderID && id != api.getCurrentUserID());
-        if (participants.length === 0) return message.reply(fancy("• No one else is here to make you cry, Baby!"));
+        if (participants.length === 0) return message.reply(fancy("• لا يوجد أحد يبكيك!"));
         targetID = participants[Math.floor(Math.random() * participants.length)];
       }
 
@@ -72,9 +72,9 @@ module.exports = {
       api.setMessageReaction("✅", event.messageID, (err) => {}, true);
 
       const styledMsg = `‎🎀\n > ${senderName}\n\n` +
-        `• ` + fancy(`Baby, you are crying looking at @${targetName}'s photo!`) + `\n` +
-        `• ` + fancy(`Deducted: ${COST}`) + `\n` +
-        `• ` + fancy(`Balance: ${remaining} Baby`);
+        `• ` + fancy(`أنت تبكي على صورة @${targetName}!`) + `\n` +
+        `• ` + fancy(`المخصوم: ${COST}`) + `\n` +
+        `• ` + fancy(`الرصيد: ${remaining}`);
 
       await message.reply({
         body: styledMsg,
@@ -87,7 +87,7 @@ module.exports = {
     } catch (err) {
       api.setMessageReaction("❌", event.messageID, (err) => {}, true);
       console.error(err);
-      return message.reply(fancy("• Failed to generate image, Baby!"));
+      return message.reply(fancy("• تعذر إنشاء الصورة!"));
     }
   }
 };

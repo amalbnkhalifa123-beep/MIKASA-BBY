@@ -53,10 +53,10 @@ function cleanEnum(v) {
 
 function creditStatus(score) {
   if (typeof score !== "number") return "Unknown";
-  if (score >= 90) return "Excellent 🟢";
-  if (score >= 70) return "Good 🟡";
-  if (score >= 50) return "Average 🟠";
-  return "Low 🔴";
+  if (score >= 90) return "ممتاز 🟢";
+  if (score >= 70) return "جيد 🟡";
+  if (score >= 50) return "متوسط 🟠";
+  return "منخفض 🔴";
 }
 
 module.exports = {
@@ -84,9 +84,9 @@ module.exports = {
 
     if (!uid || !serverKey) {
       return api.sendMessage(
-        `❌ Server is REQUIRED!\n\n` +
-        `✅ Usage:\nff <uid> | <server>\n\n` +
-        `🌍 Available Servers:\n${Object.keys(SERVERS).join(", ")}`,
+        `❌ السيرفر مطلوب!\n\n` +
+        `✅ الاستخدام:\nff <uid> | <server>\n\n` +
+        `🌍 السيرفرات المتاحة:\n${Object.keys(SERVERS).join(", ")}`,
         event.threadID,
         event.messageID
       );
@@ -94,8 +94,8 @@ module.exports = {
 
     if (!SERVERS[serverKey]) {
       return api.sendMessage(
-        `❌ Invalid server: ${serverKey}\n\n` +
-        `🌍 Valid Servers:\n${Object.keys(SERVERS).join(", ")}`,
+        `❌ سيرفر غير صالح: ${serverKey}\n\n` +
+        `🌍 السيرفرات الصحيحة:\n${Object.keys(SERVERS).join(", ")}`,
         event.threadID,
         event.messageID
       );
@@ -111,7 +111,7 @@ module.exports = {
 
       if (!data?.basicinfo) {
         api.setMessageReaction("❌", event.messageID, () => {}, true);
-        return api.sendMessage("❌ Player not found!", event.threadID, event.messageID);
+        return api.sendMessage("❌ اللاعب غير موجود!", event.threadID, event.messageID);
       }
 
       const b = data.basicinfo;
@@ -124,98 +124,98 @@ module.exports = {
       const petName = PET_NAMES[p.id] || "Unknown";
 
       const msg =
-`🌍 Server: ${serverKey}
+`🌍 السيرفر: ${serverKey}
 
 ━━━━━━━━━━━━━
-👤 ACCOUNT
-• Nickname: ${b.nickname}
-• UID: ${b.accountid}
-• Region: ${b.region}
-• Account Type: ${b.accounttype}
-• Level: ${b.level}
-• EXP: ${b.exp}
-• Likes: ❤️ ${b.liked}
-• Title ID: ${b.title}
-• Banner ID: ${b.bannerid}
-• Avatar Frame: ${b.avatarframe}
-• Created: ${unix(b.createat)}
-• Last Login: ${unix(b.lastloginat)}
-• Game Version: ${b.releaseversion}
+👤 الحساب
+• الاسم: ${b.nickname}
+• المعرف: ${b.accountid}
+• المنطقة: ${b.region}
+• نوع الحساب: ${b.accounttype}
+• المستوى: ${b.level}
+• الخبرة: ${b.exp}
+• الإعجابات: ❤️ ${b.liked}
+• معرف اللقب: ${b.title}
+• معرف البانر: ${b.bannerid}
+• إطار الصورة: ${b.avatarframe}
+• تاريخ الإنشاء: ${unix(b.createat)}
+• آخر دخول: ${unix(b.lastloginat)}
+• إصدار اللعبة: ${b.releaseversion}
 
 ━━━━━━━━━━━━━
-🎖 BADGES
-• Total Badges: ${b.badgecnt}
-• Badge ID: ${b.badgeid}
+🎖 الشارات
+• عدد الشارات: ${b.badgecnt}
+• معرف الشارة: ${b.badgeid}
 
 ━━━━━━━━━━━━━
-🏆 RANKS
-• BR Rank: ${b.rank}
-• BR Points: ${b.rankingpoints}
-• Max BR Rank: ${b.maxrank}
-• CS Rank: ${b.csrank}
-• CS Points: ${b.csrankingpoints}
-• Max CS Rank: ${b.csmaxrank}
-• Season ID: ${b.seasonid}
+🏆 الرتب
+• رتبة BR: ${b.rank}
+• نقاط BR: ${b.rankingpoints}
+• أعلى رتبة BR: ${b.maxrank}
+• رتبة CS: ${b.csrank}
+• نقاط CS: ${b.csrankingpoints}
+• أعلى رتبة CS: ${b.csmaxrank}
+• معرف الموسم: ${b.seasonid}
 
 ━━━━━━━━━━━━━
-🎯 ADVANCED RANK DATA
-• Hippo Rank: ${b.hipporank}
-• Hippo Points: ${b.hipporankingpoints}
-• CS Peak Tournament Rank: ${b.cspeaktournamentrankpos}
+🎯 بيانات متقدمة
+• رتبة Hippo: ${b.hipporank}
+• نقاط Hippo: ${b.hipporankingpoints}
+• رتبة بطولة CS: ${b.cspeaktournamentrankpos}
 
 ━━━━━━━━━━━━━
-🧬 PROFILE
-• Avatar ID: ${pr.avatarid}
-• Head Pic ID: ${b.headpic}
-• Equipped Skills Count: ${pr.equipedskills?.length || 0}
-• Skill IDs: ${pr.equipedskills?.join(", ") || "N/A"}
-• Clothes Count: ${pr.clothes?.length || 0}
-• PvE Weapon: ${pr.pveprimaryweapon}
+🧬 الملف الشخصي
+• معرف الشخصية: ${pr.avatarid}
+• معرف صورة الرأس: ${b.headpic}
+• عدد المهارات: ${pr.equipedskills?.length || 0}
+• معرفات المهارات: ${pr.equipedskills?.join(", ") || "N/A"}
+• عدد الملابس: ${pr.clothes?.length || 0}
+• سلاح PvE: ${pr.pveprimaryweapon}
 
 ━━━━━━━━━━━━━
-🐾 PET
-• Name: ${petName}
-• Pet ID: ${p.id || "N/A"}
-• Level: ${p.level || "N/A"}
-• EXP: ${p.exp || "N/A"}
-• Skin ID: ${p.skinid || "N/A"}
-• Skill ID: ${p.selectedskillid || "N/A"}
-• Selected: ${p.isselected ? "Yes" : "No"}
+🐾 الحيوان الأليف
+• الاسم: ${petName}
+• المعرف: ${p.id || "N/A"}
+• المستوى: ${p.level || "N/A"}
+• الخبرة: ${p.exp || "N/A"}
+• معرف المظهر: ${p.skinid || "N/A"}
+• معرف المهارة: ${p.selectedskillid || "N/A"}
+• مختار: ${p.isselected ? "Yes" : "No"}
 
 ━━━━━━━━━━━━━
-🏰 CLAN
-• Clan Name: ${clan.clanname || "Not in clan"}
-• Clan ID: ${clan.clanid || "N/A"}
-• Clan Level: ${clan.clanlevel || "N/A"}
+🏰 العشيرة
+• اسم العشيرة: ${clan.clanname || "ليس في عشيرة"}
+• معرف العشيرة: ${clan.clanid || "N/A"}
+• مستوى العشيرة: ${clan.clanlevel || "N/A"}
 
 ━━━━━━━━━━━━━
-🌐 SOCIAL
-• Gender: ${cleanEnum(s.gender)}
-• Language: ${cleanEnum(s.language)}
-• Active Time: ${cleanEnum(s.timeactive)}
-• Preferred Mode: ${cleanEnum(s.modeprefer)}
-• Rank Show Mode: ${cleanEnum(s.rankshow)}
+🌐 اجتماعي
+• الجنس: ${cleanEnum(s.gender)}
+• اللغة: ${cleanEnum(s.language)}
+• وقت النشاط: ${cleanEnum(s.timeactive)}
+• الوضع المفضل: ${cleanEnum(s.modeprefer)}
+• عرض الرتبة: ${cleanEnum(s.rankshow)}
 
-📝 SIGNATURE
+📝 التوقيع
 ${s.signature || "None"}
 
 ━━━━━━━━━━━━━
-🛡 TRUST & SECURITY
-• Credit Score: ${c.creditscore || "N/A"}
-• Credit Status: ${creditStatus(c.creditscore)}
-• Reward State: ${cleanEnum(c.rewardstate)}
-• Period Ends: ${unix(c.periodicsummaryendtime)}
-• Safe Account: ${
+🛡 الأمان
+• نقاط الثقة: ${c.creditscore || "N/A"}
+• حالة الثقة: ${creditStatus(c.creditscore)}
+• حالة المكافأة: ${cleanEnum(c.rewardstate)}
+• نهاية الفترة: ${unix(c.periodicsummaryendtime)}
+• حساب آمن: ${
   typeof c.creditscore === "number"
     ? c.creditscore >= 90 ? "Yes ✅" : "No ⚠️"
     : "Unknown"
 }
 
 ━━━━━━━━━━━━━
-📦 VISIBILITY
-• Show BR Rank: ${b.showbrrank}
-• Show CS Rank: ${b.showcsrank}
-• Weapon Skins Shown: ${b.weaponskinshows?.length || 0}
+📦 الظهور
+• إظهار رتبة BR: ${b.showbrrank}
+• إظهار رتبة CS: ${b.showcsrank}
+• مظاهر الأسلحة المعروضة: ${b.weaponskinshows?.length || 0}
 `;
 
       let attachment;
@@ -244,7 +244,7 @@ ${s.signature || "None"}
 
     } catch (e) {
       console.error(e);
-      api.sendMessage("❌ Failed to fetch Free Fire data.", event.threadID, event.messageID);
+      api.sendMessage("❌ تعذر جلب بيانات فري فاير.", event.threadID, event.messageID);
       api.setMessageReaction("❌", event.messageID, () => {}, true);
     }
   }

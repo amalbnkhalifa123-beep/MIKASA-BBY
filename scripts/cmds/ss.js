@@ -27,12 +27,12 @@ module.exports = {
     const userUrl = args[0];
 
     if (!userUrl) {
-      return message.reply("❌ Please provide a URL to capture. Example: `!screenshot https://google.com`");
+      return message.reply("❌ أدخل رابطًا لتصويره. مثال: `!screenshot https://google.com`");
     }
 
     // Basic URL validation
     if (!userUrl.startsWith('http://') && !userUrl.startsWith('https://')) {
-        return message.reply("❌ Invalid URL. Please include `http://` or `https://`.");
+        return message.reply("❌ رابط غير صالح. أضف `http://` أو `https://`.");
     }
 
     if (!fs.existsSync(CACHE_DIR)) {
@@ -54,7 +54,7 @@ module.exports = {
       });
 
       if (imageDownloadResponse.status !== 200) {
-           throw new Error(`API request failed with status code ${imageDownloadResponse.status}.`);
+           throw new Error(`فشل الطلب برمز الحالة ${imageDownloadResponse.status}.`);
       }
 
       // Create a unique temporary file path
@@ -68,18 +68,18 @@ module.exports = {
       
       // Reply with the screenshot
       await message.reply({
-        body: `✨ Here is the screenshot for ${userUrl}`,
+        body: `✨ هذه لقطة ${userUrl}`,
         attachment: fs.createReadStream(tempFilePath)
       });
 
     } catch (error) {
       message.reaction("❌", event.messageID);
       
-      let errorMessage = "An error occurred during screenshot generation.";
+      let errorMessage = "حدث خطأ أثناء التقاط الشاشة.";
       if (error.response) {
-         errorMessage = `HTTP Error: ${error.response.status}. The URL may be invalid or unreachable.`;
+         errorMessage = `خطأ HTTP: ${error.response.status}. قد يكون الرابط غير صالح.`;
       } else if (error.code === 'ETIMEDOUT') {
-         errorMessage = `Request timed out (60 seconds).`;
+         errorMessage = `انتهت المهلة (60 ثانية).`;
       } else if (error.message) {
          errorMessage = `${error.message}`;
       }

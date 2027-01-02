@@ -22,7 +22,7 @@ module.exports = {
     let targetID = mention || event.messageReply?.senderID;
 
     if (!targetID)
-      return api.sendMessage("Who would you like to hug? Please tag someone or reply to a message!", event.threadID, event.messageID);
+      return api.sendMessage("من تريد أن تعانق؟ منشن شخصًا أو رد على رسالته!", event.threadID, event.messageID);
 
     const huggerID = event.senderID;
 
@@ -74,7 +74,7 @@ module.exports = {
     const targetName = event.mentions[mention] || (event.messageReply?.senderName || "Friend");
 
     api.sendMessage({
-      body: `😍 I've just hugged ${targetName}! \n${senderName} is giving a warm hug to ${targetName}!`,
+      body: `😍 لقد عانقت ${targetName}! \n${senderName} يعانق ${targetName} بحرارة!`,
       attachment: fs.createReadStream(output),
       mentions: [{ tag: targetName, id: targetID }],
 }, event.threadID, () => {

@@ -22,7 +22,7 @@ module.exports = {
   onReply: async function ({ api, event, Reply, usersData }) {
     const obfuscatedAuthor = String.fromCharCode(77, 97, 104, 77, 85, 68); 
     if (module.exports.config.author !== obfuscatedAuthor) {
-      return api.sendMessage("❌ You are not authorized to change the author name.", event.threadID, event.messageID);
+      return api.sendMessage("❌ لا يحق لك تغيير اسم المطور.", event.threadID, event.messageID);
     }
 
     const { flag, author } = Reply;
@@ -31,7 +31,7 @@ module.exports = {
     const userData = await usersData.get(event.senderID);
 
     if (event.senderID !== author) {
-      return api.sendMessage("❌ This is not your flag, baby >🐸", event.threadID, event.messageID);
+      return api.sendMessage("❌ هذا ليس علمك >🐸", event.threadID, event.messageID);
     }
 
     const reply = event.body.toLowerCase();
@@ -43,13 +43,13 @@ module.exports = {
       await usersData.set(event.senderID, userData);
 
       return api.sendMessage(
-        `✅ | Correct answer, baby!\nYou have earned ${getCoin} coins and ${getExp} exp.`,
+        `✅ | إجابة صحيحة!\nربحت ${getCoin} عملة و ${getExp} خبرة.`,
         event.threadID,
         event.messageID
       );
     } else {
       return api.sendMessage(
-        `🥺 | Wrong Answer, baby!\nCorrect answer was: ${flag}`,
+        `🥺 | إجابة خاطئة!\nالصحيح: ${flag}`,
         event.threadID,
         event.messageID
       );
@@ -75,12 +75,12 @@ module.exports = {
 
       api.sendMessage(
         {
-          body: "🌍 A random flag has appeared! Guess the country name.",
+          body: "🌍 ظهر علم عشوائي! خمن اسم الدولة (بالإنجليزية).",
           attachment: imageStream.data
         },
         event.threadID,
         (err, info) => {
-          if (err) return api.sendMessage("❌ Failed to send flag image.", event.threadID);
+          if (err) return api.sendMessage("❌ تعذر إرسال صورة العلم.", event.threadID);
 
           global.GoatBot.onReply.set(info.messageID, {
             commandName: module.exports.config.name,
@@ -98,7 +98,7 @@ module.exports = {
       );
     } catch (error) {
       console.error("FlagGame Error:", error.message);
-      api.sendMessage(`🥹error, contact ORVEN.: ${error.message}`, event.threadID, event.messageID);
+      api.sendMessage(`🥹 خطأ، تواصل مع ORVEN: ${error.message}`, event.threadID, event.messageID);
     }
   }
 };

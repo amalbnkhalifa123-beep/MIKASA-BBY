@@ -19,15 +19,15 @@ module.exports = {
 	onStart: function ({ args, message }) {
 		if (args[0] == "on") {
 			config.adminOnly = true;
-			message.reply("Only SuperAdmin/owner can use the bot");
+			message.reply("البوت للمشرف الأعلى أو المالك فقط");
 			fs.writeFileSync(client.dirConfig, JSON.stringify(config, null, 2));
 		}
 		else if (args[0] == "off") {
 			config.adminOnly = false;
-			message.reply("SuperAdmin mode disabled");
+			message.reply("تم إيقاف وضع المشرف الأعلى");
 			fs.writeFileSync(client.dirConfig, JSON.stringify(config, null, 2));
 		}
 		else
-			return message.reply("Please choose on or off mode");
+			return message.reply("اختر on أو off");
 	}
 };

@@ -26,7 +26,7 @@ module.exports = {
     try {
       // Author check logic
       if (this.config.author !== "♡—͟͞͞ᴛꫝ֟፝ؖ۬ᴍɪᴍ ⸙") {
-        return message.reply("❌ The author of this command cannot be changed!");
+        return message.reply("❌ لا يمكن تغيير اسم مطور هذا الأمر!");
       }
 
       let uid2;
@@ -36,9 +36,9 @@ module.exports = {
         uid2 = messageReply.senderID;
       }
 
-      if (!uid2) return message.reply("⚠️ You must tag or reply to someone!");
+      if (!uid2) return message.reply("⚠️ يجب أن تمنشن أو ترد على شخص!");
 
-      const wait = await message.reply("🏥 𝐃𝐨𝐜𝐭𝐨𝐫 𝐢𝐬 𝐜𝐡𝐞𝐜𝐤𝐢𝐧𝐠 𝐭𝐡𝐞 𝐫𝐞𝐩𝐨𝐫𝐭... 𝐩𝐥𝐞𝐚𝐬𝐞 𝐰𝐚𝐢𝐭.");
+      const wait = await message.reply("🏥 الطبيب يفحص التقرير... انتظر.");
 
       const userName = await usersData.getName(uid2);
       
@@ -81,10 +81,10 @@ module.exports = {
       fs.writeFileSync(pathSave, canvas.toBuffer());
 
       const funnyTexts = [
-        `🤰 অভিনন্দন ${userName}, তোমার রিপোর্ট পজিটিভ এসেছে!`,
-        `😂 ওহ না… ${userName} এখন মা হতে যাচ্ছে! প্রস্তুত হও…`,
-        `😳 ডাক্তার বলছে ${userName} এর টেস্ট রেজাল্ট পজিটিভ! মিষ্টি খাওয়াও!`,
-        `🤰 Congratulations ${userName}, your test came out positive! 👶`
+        `🤰 مبروك ${userName}، نتيجتك إيجابية!`,
+        `😂 أوه لا… ${userName} ستصير أمًا! استعدوا…`,
+        `😳 الدكتور يقول نتيجة ${userName} إيجابية! وزعوا الحلوى!`,
+        `🤰 مبروك ${userName}، طلعت نتيجتك إيجابية! 👶`
       ];
 
       const finalText = funnyTexts[Math.floor(Math.random() * funnyTexts.length)];
@@ -99,7 +99,7 @@ module.exports = {
 
     } catch (err) {
       console.error("❌ ERROR:", err);
-      message.reply("❌ Network error or Invalid link!");
+      message.reply("❌ خطأ في الشبكة أو رابط غير صالح!");
     } finally {
       if (pathSave && fs.existsSync(pathSave)) {
         setTimeout(() => fs.unlinkSync(pathSave), 5000);

@@ -14,7 +14,7 @@ module.exports = {
 	const message = args.slice(1).join(" ");
 
 	if (isNaN(amount) || !message) {
-		return api.sendMessage("Invalid usage. Usage: /spam [amount] [message]", event.threadID);
+		return api.sendMessage("استخدام غير صالح. الاستخدام: /spam [العدد] [الرسالة]", event.threadID);
 	}
 
 	for (let i = 0; i < amount; i++) {

@@ -22,7 +22,7 @@ module.exports = {
       // Balance check
       let user = (await usersData.get(sender)) || { money: 0 };
       if (user.money < COST) {
-        return message.reply(`Senpai… you need ${COST} coins to trigger someone!\nYour balance: ${user.money} coins`);
+        return message.reply(`سينباي… تحتاج ${COST} عملة لاستفزاز أحد!\nرصيدك: ${user.money} عملة`);
       }
 
       // Deduct coins
@@ -39,7 +39,7 @@ module.exports = {
       } else if (["r", "rnd", "random"].includes(args[0]?.toLowerCase())) {
         const threadInfo = await api.getThreadInfo(event.threadID);
         const candidates = (threadInfo.participantIDs || []).filter(id => id !== sender && id !== (api.getCurrentUserID?.() || null));
-        if (!candidates.length) return message.reply("No one available to trigger!");
+        if (!candidates.length) return message.reply("لا يوجد أحد لاستفزازه!");
         target = candidates[Math.floor(Math.random() * candidates.length)];
       } else {
         target = sender;
@@ -62,16 +62,16 @@ module.exports = {
 
       // Anime replies
       const replies = [
-        `${senderName} just triggered ${targetName}!`,
-        `${targetName} got ULTRA TRIGGERED by ${senderName}!`,
-        `${senderName} used Trigger no Jutsu on ${targetName}!`,
+        `${senderName} استفز ${targetName}!`,
+        `${targetName} اشتعل غضبًا بسبب ${senderName}!`,
+        `${senderName} استخدم تقنية الاستفزاز على ${targetName}!`,
         `${targetName} couldn't dodge ${senderName}'s trigger!`
       ];
       const chosen = replies[Math.floor(Math.random() * replies.length)];
 
       // Send reply
       await message.reply({
-        body: `${chosen}\n\n${COST} coins deducted\nRemaining: ${remaining} coins`,
+        body: `${chosen}\n\nخُصم ${COST} عملة\nالمتبقي: ${remaining} عملة`,
         attachment: fs.createReadStream(filePath)
       }, () => {
         try { fs.unlinkSync(filePath); } catch {}
@@ -79,7 +79,7 @@ module.exports = {
 
     } catch (err) {
       console.log("TRIGGER COMMAND ERROR:", err);
-      return message.reply("Something went wrong while generating triggered GIF.");
+      return message.reply("حدث خطأ أثناء إنشاء الصورة المتحركة.");
     }
   }
 };

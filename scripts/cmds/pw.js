@@ -44,9 +44,9 @@ module.exports = {
     // STATUS
     if (sub === "status") {
       if (list.length === 0)
-        return api.sendMessage("এই গ্রুপে কারো PW চলছে না।", threadID, messageID);
+        return api.sendMessage("لا يوجد PW شغال على أحد في هذه المجموعة.", threadID, messageID);
 
-      let msg = "বর্তমানে PW চলছে:\n\n";
+      let msg = "الـ PW الشغال حاليًا:\n\n";
       for (let i = 0; i < list.length; i++) {
         let name = await usersData.getName(list[i]);
         msg += `${i + 1}. ${name} (${list[i]})\n`;
@@ -68,7 +68,7 @@ module.exports = {
         targetID = args[1];
 
       if (!targetID)
-        return api.sendMessage("reply/tag/uid দিয়ে আবার চেষ্টা করুন।", threadID, messageID);
+        return api.sendMessage("حاول مجددًا بالرد أو المنشن أو المعرف.", threadID, messageID);
 
       if (!list.includes(targetID))
         list.push(targetID);
@@ -77,7 +77,7 @@ module.exports = {
 
       const name = await usersData.getName(targetID);
       return api.sendMessage(
-        `Auto-Propose চালু হয়েছে।\nTarget: ${name}`,
+        `تم تشغيل الغزل التلقائي.\nالهدف: ${name}`,
         threadID,
         messageID
       );
@@ -86,9 +86,9 @@ module.exports = {
     // OFF → Global PW OFF
     if (sub === "off") {
       if (list.length === 0)
-        return api.sendMessage("এই গ্রুপে কারো PW চালু নেই।", threadID, messageID);
+        return api.sendMessage("لا يوجد PW مفعل على أحد هنا.", threadID, messageID);
 
-      let msg = "যার PW বন্ধ করতে চান তার নম্বর রিপ্লাই দিন:\n\n";
+      let msg = "رد برقم من تريد إيقاف الـ PW عنه:\n\n";
       for (let i = 0; i < list.length; i++) {
         let n = await usersData.getName(list[i]);
         msg += `${i + 1}. ${n}\n`;
@@ -105,7 +105,7 @@ module.exports = {
       });
     }
 
-    return api.sendMessage("Use pw on/off/status", threadID, messageID);
+    return api.sendMessage("استخدم pw on/off/status", threadID, messageID);
   },
 
   // =====================================================
@@ -124,7 +124,7 @@ module.exports = {
     const choice = parseInt(event.body.trim());
 
     if (!choice || choice < 1 || choice > list.length)
-      return api.sendMessage("ভুল নাম্বার দিয়েছেন।", threadID, event.messageID);
+      return api.sendMessage("رقم خاطئ.", threadID, event.messageID);
 
     const targetID = list[choice - 1];
     const name = await usersData.getName(targetID);
@@ -139,7 +139,7 @@ module.exports = {
     this.saveData(data);
 
     return api.sendMessage(
-      `${name}-এর PW সব গ্রুপ থেকে OFF করা হলো।`,
+      `تم إيقاف PW الخاص بـ ${name} في كل المجموعات.`,
       threadID,
       event.messageID
     );
@@ -169,46 +169,46 @@ module.exports = {
 
     // 40+ CAPTIONS
     const captions = [
-      `${targetName}, তোমাকে ছাড়া পৃথিবীটা অসম্পূর্ণ লাগে।`,
-      `${targetName}, তোমার চোখে তাকালে মনে হয় এটাই আমার ঘর।`,
-      `${targetName}, তোমার কথা ভাবলেই মনটা নরম হয়ে যায়।`,
-      `${targetName}, তুমি থাকলে আমার সব ভয় হারায়।`,
-      `${targetName}, তুমি আমার অনুভূতির সবচেয়ে সত্যি অংশ।`,
-      `${targetName}, তোমাকে ছাড়া অন্য কাউকে ভাবতে পারি না।`,
-      `${targetName}, তোমাকে হারানোর ভয়টাই আমার দুর্বলতা।`,
-      `${targetName}, তুমি থাকলে জীবনটা সুন্দর হয়ে যায়।`,
-      `${targetName}, তোমার হাসিটা আমার দিনের শান্তি।`,
-      `${targetName}, তুমি চাইলে আমি পুরো জীবন বদলে দিতে পারি।`,
-      `${targetName}, তোমাকে ছাড়া কিছুই সম্পূর্ণ লাগে না।`,
-      `${targetName}, তোমাকে ভাবলেই মনে হয় সব ঠিক হয়ে যাবে।`,
-      `${targetName}, তুমি আমার কাছে অনুভূতির নামে পরিচিত।`,
-      `${targetName}, তোমার কাছেই আমার মনটা আটকে থাকে।`,
-      `${targetName}, তোমার কথা না ভাবার চেষ্টা করেও পারি না।`,
-      `${targetName}, তুমি থাকলে পৃথিবীটা অন্যরকম লাগে।`,
-      `${targetName}, তোমার কণ্ঠটাই আমার সবচেয়ে প্রিয় শব্দ।`,
-      `${targetName}, তোমার কাছে একটু জায়গা চাই… খুব ছোট্ট, কিন্তু সত্যি।`,
-      `${targetName}, তুমি আরেকটু কাছে এলে আমি বদলে যাই।`,
-      `${targetName}, তোমার জন্য আমার মনটা প্রতিদিন নরম হয়।`,
-      `${targetName}, তুমি বুঝতে পারো না, তোমাকে কতটা ভালোবাসি।`,
-      `${targetName}, তোমার নামটা শোনার পরই মন ভালো হয়ে যায়।`,
-      `${targetName}, তুমি থাকলে সব দুঃখ ভুলে যাই।`,
-      `${targetName}, তোমাকেই চাই… আজ, কাল, সবসময়।`,
-      `${targetName}, তোমার অস্তিত্বই আমার জীবনের শান্তি।`,
-      `${targetName}, তোমার জন্য মনটা প্রতিদিন একটু করে বদলায়।`,
-      `${targetName}, তুমি পাশে থাকলে সব সহজ হয়ে যায়।`,
-      `${targetName}, তোমার কাছেই আমার মন বারবার ফিরে আসে।`,
-      `${targetName}, তোমাকে ছাড়া আমার কিছুই ভালো লাগে না।`,
-      `${targetName}, তুমি আমার জীবনের সবচেয়ে সুন্দর প্রয়োজন।`,
-      `${targetName}, তোমার presence আমার vibe পুরো বদলে দেয়।`,
-      `${targetName}, তোমার একটা মেসেজেই পুরো mood ঠিক হয়ে যায়।`,
-      `${targetName}, তুমি হাসলে আমার পৃথিবী হালকা লাগে।`,
-      `${targetName}, তুমি না থাকলে সবকিছু ফাঁকা লাগে।`,
-      `${targetName}, তোমাকে ছাড়া দিনটা অসম্পূর্ণ থাকে।`,
-      `${targetName}, তুমি আমার মনকে শান্ত করার মানুষ।`,
-      `${targetName}, তোমার কথা মনে পড়লে চোখে হাসি চলে আসে।`,
-      `${targetName}, তোমাকে দেখলে মনে হয়—হ্যাঁ, এটাই আমার!`,
-      `${targetName}, তুমি আমার সবচেয়ে প্রিয় অভ্যাস।`,
-      `${targetName}, তোমাকে পেলে—সব পেয়ে যাই।`
+      `${targetName}، العالم ناقص من دونك.`,
+      `${targetName}، حين أنظر في عينيك أشعر أنك بيتي.`,
+      `${targetName}، قلبي يلين كلما فكرت فيك.`,
+      `${targetName}، معك تختفي كل مخاوفي.`,
+      `${targetName}، أنت أصدق جزء في مشاعري.`,
+      `${targetName}، لا أقدر أفكر في غيرك.`,
+      `${targetName}، خوفي من فقدانك هو نقطة ضعفي.`,
+      `${targetName}، معك تصير الحياة أجمل.`,
+      `${targetName}، ابتسامتك سلام يومي.`,
+      `${targetName}، لو أردت أغير حياتي كلها.`,
+      `${targetName}، لا شيء يكتمل من دونك.`,
+      `${targetName}، حين أفكر فيك أشعر أن كل شيء سيكون بخير.`,
+      `${targetName}، أنت عندي اسم آخر للمشاعر.`,
+      `${targetName}، قلبي عالق عندك.`,
+      `${targetName}، أحاول ألا أفكر فيك ولا أقدر.`,
+      `${targetName}، معك يبدو العالم مختلفًا.`,
+      `${targetName}، صوتك أحب صوت إلي.`,
+      `${targetName}، أريد مكانًا صغيرًا عندك… صغير لكنه حقيقي.`,
+      `${targetName}، كلما اقتربت أكثر تغيرت.`,
+      `${targetName}، قلبي يلين لأجلك كل يوم.`,
+      `${targetName}، لا تدري كم أحبك.`,
+      `${targetName}، مجرد سماع اسمك يحسن مزاجي.`,
+      `${targetName}، معك أنسى كل حزن.`,
+      `${targetName}، أنت من أريد… اليوم وغدًا ودائمًا.`,
+      `${targetName}، وجودك هو سلام حياتي.`,
+      `${targetName}، قلبي يتغير لأجلك كل يوم قليلًا.`,
+      `${targetName}، بجانبك يصير كل شيء أسهل.`,
+      `${targetName}، قلبي يعود إليك مرة بعد مرة.`,
+      `${targetName}، من دونك لا يعجبني شيء.`,
+      `${targetName}، أنت أجمل حاجة في حياتي.`,
+      `${targetName}، حضورك يغير أجوائي كلها.`,
+      `${targetName}، رسالة واحدة منك تعدل مزاجي.`,
+      `${targetName}، حين تضحك يخف العالم.`,
+      `${targetName}، من دونك كل شيء فارغ.`,
+      `${targetName}، اليوم ناقص من دونك.`,
+      `${targetName}، أنت من يهدئ قلبي.`,
+      `${targetName}، أبتسم كلما تذكرتك.`,
+      `${targetName}، حين أراك أقول: نعم، هذا لي!`,
+      `${targetName}، أنت أحب عاداتي.`,
+      `${targetName}، إذا نلتك نلت كل شيء.`
     ];
 
     const pick = captions[Math.floor(Math.random() * captions.length)];

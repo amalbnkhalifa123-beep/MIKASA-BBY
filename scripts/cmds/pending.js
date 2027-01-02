@@ -38,10 +38,10 @@ module.exports = {
 
     const { body, threadID } = event;
 
-    if (body.trim().toLowerCase() === "c") {
+    if (["c", "الغاء", "إلغاء"].includes(body.trim().toLowerCase())) {
       try {
         await api.unsendMessage(messageID);
-        await api.sendMessage(formatText("❌ Operation cancelled! 🐇"), threadID);
+        await api.sendMessage(formatText("❌ تم إلغاء العملية! 🐇"), threadID);
       } catch {
         return;
       }
@@ -53,17 +53,17 @@ module.exports = {
     if (isNaN(indexes[0])) {
       try {
         await api.editMessage(
-          formatText("⚠ Invalid input! Try again 🦋"),
+          formatText("⚠ إدخال غير صالح! حاول مجددًا 🦋"),
           messageID
         );
       } catch {
-        await api.sendMessage(formatText("⚠ Invalid input! Try again 🦋"), threadID);
+        await api.sendMessage(formatText("⚠ إدخال غير صالح! حاول مجددًا 🦋"), threadID);
       }
       return;
     }
 
     let count = 0;
-    let processingMsg = formatText("⏳ Processing your request... 🐇");
+    let processingMsg = formatText("⏳ جارٍ تنفيذ طلبك... 🐇");
 
     try {
       // Edit original message to show processing
@@ -79,7 +79,7 @@ module.exports = {
 
       try {
         await api.sendMessage(
-          formatText("✅ Group approved by Senpai! 🐇💌\n✨ Enjoy your new adventure! 🦄"),
+          formatText("✅ تمت الموافقة على المجموعة! 🐇💌\n✨ استمتعوا بالمغامرة! 🦄"),
           group.threadID
         );
 
@@ -102,7 +102,7 @@ module.exports = {
     }
 
     // Edit the processing message with result
-    const resultMsg = formatText(`🎉 Successfully approved ${count} group(s)/user(s)! 🐇💖`);
+    const resultMsg = formatText(`🎉 تمت الموافقة على ${count} مجموعة/مستخدم! 🐇💖`);
     try {
       await api.editMessage(resultMsg, messageID);
     } catch {
@@ -115,7 +115,7 @@ module.exports = {
     const adminBot = global.GoatBot.config.adminBot;
 
     if (!adminBot.includes(event.senderID)) {
-      return api.sendMessage(formatText("⚠ No permission baka! 🐇"), threadID, messageID);
+      return api.sendMessage(formatText("⚠ ليست لديك صلاحية يا باكا! 🐇"), threadID, messageID);
     }
 
     try {
@@ -125,26 +125,26 @@ module.exports = {
 
       if (allList.length === 0) {
         return api.sendMessage(
-          formatText("📭 PENDING LIST\n\n") +
-          formatText("No pending requests found! 🥹\n") +
-          formatText("Everything is clean! 🎀"),
+          formatText("📭 قائمة الانتظار\n\n") +
+          formatText("لا توجد طلبات معلقة! 🥹\n") +
+          formatText("كل شيء نظيف! 🎀"),
           threadID, messageID
         );
       }
 
-      let msg = formatText("📭 PENDING LIST\n\n");
+      let msg = formatText("📭 قائمة الانتظار\n\n");
       let index = 1;
       
       for (const single of allList) {
         const name = single.name || (await usersData.getName(single.threadID)) || formatText("Unknown");
-        const type = single.isGroup ? formatText("👥 Group") : formatText("👤 User");
+        const type = single.isGroup ? formatText("👥 مجموعة") : formatText("👤 مستخدم");
         msg += formatText(`[${index}] ${type} - ${name}\n`);
         index++;
       }
 
-      msg += formatText(`\n🎀 Total: ${allList.length} pending\n`);
-      msg += formatText(`✨ Reply with number(s) to approve 🐇\n`);
-      msg += formatText(`❌ Reply "c" to cancel, senpai 💌`);
+      msg += formatText(`\n🎀 المجموع: ${allList.length} معلق\n`);
+      msg += formatText(`✨ رد بالأرقام للموافقة 🐇\n`);
+      msg += formatText(`❌ رد بـ "الغاء" للإلغاء 💌`);
 
       const sentMsg = await api.sendMessage(
         msg,
@@ -165,7 +165,7 @@ module.exports = {
       setTimeout(async () => {
         try {
           // Update message with some animation or status
-          const updatedMsg = msg + formatText(`\n\n🕐 Last updated: Just now`);
+          const updatedMsg = msg + formatText(`\n\n🕐 آخر تحديث: الآن`);
           await api.editMessage(updatedMsg, sentMsg.messageID);
         } catch (error) {
           console.error("Failed to edit message:", error);
@@ -175,9 +175,9 @@ module.exports = {
     } catch (error) {
       console.error("Pending Error:", error);
       return api.sendMessage(
-        formatText("❌ ERROR\n\n") +
-        formatText("Failed to retrieve pending list!\n") +
-        formatText("Please try again later."), 
+        formatText("❌ خطأ\n\n") +
+        formatText("تعذر جلب قائمة الانتظار!\n") +
+        formatText("حاول لاحقًا."), 
         threadID, 
         messageID
       );

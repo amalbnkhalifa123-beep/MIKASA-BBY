@@ -25,7 +25,7 @@ module.exports = {
     } else {
       const mention = Object.keys(event.mentions);
       if (mention.length === 0) {
-        return message.reply("❗ Please mention someone or reply to their message.");
+        return message.reply("❗ منشن شخصًا أو رد على رسالته.");
       }
       targetID = mention[0];
     }
@@ -102,8 +102,8 @@ module.exports = {
       // 💬 Message text
       const text =
         senderID === targetID
-          ? "Did you just propose to yourself? 😂💍"
-          : `💍 ${nameSender} just proposed to ${nameTarget}! ❤️🥰`;
+          ? "هل طلبت الزواج من نفسك؟ 😂💍"
+          : `💍 ${nameSender} طلب يد ${nameTarget}! ❤️🥰`;
 
       // ✉️ Send
       await message.reply(
@@ -120,7 +120,7 @@ module.exports = {
 
     } catch (err) {
       console.error("Error in biye command:", err);
-      message.reply(`⚠️ Something went wrong!\n${err.message}`);
+      message.reply(`⚠️ حدث خطأ!\n${err.message}`);
     }
   }
 };

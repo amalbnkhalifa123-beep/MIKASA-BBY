@@ -17,6 +17,7 @@ module.exports = {
     const { author, listRequest, messageID } = Reply;
     if (author !== event.senderID) return;
     const args = event.body.replace(/ +/g, " ").toLowerCase().split(" ");
+    require("../../languages/arabic.js").translateArgs(args, module.exports);
 
     clearTimeout(Reply.unsendTimeout); // Clear the timeout if the user responds within the countdown duration
 
@@ -46,7 +47,7 @@ module.exports = {
       form.doc_id = "4108254489275063";
     }
     else {
-      return api.sendMessage("Please select <add | del > <target number | or \"all\">", event.threadID, event.messageID);
+      return api.sendMessage("اكتب: <اضافة | حذف> <رقم الطلب | أو \"الكل\">", event.threadID, event.messageID);
     }
 
     let targetIDs = args.slice(1);
@@ -63,7 +64,7 @@ module.exports = {
     for (const stt of targetIDs) {
       const u = listRequest[parseInt(stt) - 1];
       if (!u) {
-        failed.push(`Can't find stt ${stt} in the list`);
+        failed.push(`تعذر العثور على الرقم ${stt} في القائمة`);
         continue;
       }
       form.variables.input.friend_requester_id = u.node.id;
@@ -90,10 +91,10 @@ module.exports = {
     }
 
     if (success.length > 0) {
-      api.sendMessage(`» The ${args[0] === 'add' ? 'friend request' : 'friend request deletion'} has been processed for ${success.length} people:\n\n${success.join("\n")}${failed.length > 0 ? `\n» The following ${failed.length} people encountered errors: ${failed.join("\n")}` : ""}`, event.threadID, event.messageID);
+      api.sendMessage(`» تمت معالجة ${args[0] === 'add' ? 'طلب الصداقة' : 'حذف طلب الصداقة'} لـ ${success.length} شخص:\n\n${success.join("\n")}${failed.length > 0 ? `\n» حدثت أخطاء مع ${failed.length} شخص: ${failed.join("\n")}` : ""}`, event.threadID, event.messageID);
     } else {
       api.unsendMessage(messageID); // Unsend the message if the response is incorrect
-      return api.sendMessage("Invalid response. Please provide a valid response.", event.threadID);
+      return api.sendMessage("رد غير صالح، أرسل ردًا صحيحًا.", event.threadID);
     }
 
     api.unsendMessage(messageID); // Unsend the message after it has been processed
@@ -114,10 +115,10 @@ module.exports = {
       i++;
       msg += (`\n${i}. Name: ${user.node.name}`
         + `\nID: ${user.node.id}`
-        + `\nUrl: ${user.node.url.replace("www.facebook", "fb")}`
-        + `\nTime: ${moment(user.time * 1009).tz("Africa/Tunis").format("DD/MM/YYYY HH:mm:ss")}\n`);
+        + `\nالرابط: ${user.node.url.replace("www.facebook", "fb")}`
+        + `\nالوقت: ${moment(user.time * 1009).tz("Africa/Tunis").format("DD/MM/YYYY HH:mm:ss")}\n`);
     }
-    api.sendMessage(`${msg}\nReply to this message with content: <add | del> <comparison | or "all"> to take action`, event.threadID, (e, info) => {
+    api.sendMessage(`${msg}\nرد على هذه الرسالة بـ: <اضافة | حذف> <الرقم | أو "الكل">`, event.threadID, (e, info) => {
       global.GoatBot.onReply.set(info.messageID, {
         commandName,
         messageID: info.messageID,

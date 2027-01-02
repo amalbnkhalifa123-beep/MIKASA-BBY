@@ -22,7 +22,7 @@ module.exports = {
 
       if (balance < COST) {
         return api.sendMessage(
-          `❌ এই কমান্ড চালাতে ${COST} coins লাগে!\n💰 তোমার কাছে আছে: ${balance} coins`,
+          `❌ هذا الأمر يحتاج ${COST} عملة!\n💰 رصيدك: ${balance} عملة`,
           event.threadID,
           event.messageID
         );
@@ -72,51 +72,51 @@ module.exports = {
 
       const predictions = {
         death: [
-          `⚰️ ${targetName}, তুমি মারা যাবে ${random(30, 90)} বছর বয়সে…`,
-          `⚰️ ${targetName}, তোমার মৃত্যু হবে খুব নীরবে… একা…`,
-          `⚰️ ${targetName}, মৃত্যুর সময় তোমার পাশে থাকবে মাত্র ১ জন মানুষ…`
+          `⚰️ ${targetName}، ستموت في عمر ${random(30, 90)}…`,
+          `⚰️ ${targetName}، سيكون موتك هادئًا جدًا… وحدك…`,
+          `⚰️ ${targetName}، لن يكون بجانبك عند موتك إلا شخص واحد…`
         ],
 
         love: [
-          `💖 ${targetName}, তুমি প্রেমে পড়বে ${random(15, 35)} বছর বয়সে!`,
-          `💘 তোমার future partner হবে ${random(1, 12)} বছরের বড়/ছোট`,
-          `💞 তোমার প্রেম খুব toxic হবে… কিন্তু তুমি ছাড়তে পারবে না।`
+          `💖 ${targetName}، ستقع في الحب في عمر ${random(15, 35)}!`,
+          `💘 شريكك المستقبلي يكبرك/يصغرك بـ ${random(1, 12)} سنة`,
+          `💞 سيكون حبك سامًا جدًا… لكنك لن تقدر على تركه.`
         ],
 
         children: [
-          `👶 ${targetName}, তোমার ভবিষ্যতে থাকবে ${random(0, 5)} সন্তান`,
-          `🍼 তোমার প্রথম সন্তান আসবে ${random(20, 40)} বছর বয়সে`,
-          `👼 তোমার এক সন্তান তোমাকে খুব কষ্ট দেবে…`
+          `👶 ${targetName}، سيكون عندك ${random(0, 5)} أطفال`,
+          `🍼 سيأتي طفلك الأول في عمر ${random(20, 40)}`,
+          `👼 أحد أطفالك سيتعبك كثيرًا…`
         ],
 
         fortune: [
-          `💸 ${targetName}, জীবনে তুমি আয় করবে মোট ${random(1, 200)} লাখ টাকা`,
-          `💰 তোমার ভাগ্যে বড়লোক হওয়া নেই… তবে শান্তি থাকবে`,
-          `📉 তুমি জীবনে একবার খুব বড় financial loss খাবে`
+          `💸 ${targetName}، ستكسب في حياتك ${random(1, 200)} مليونًا`,
+          `💰 الغنى ليس في حظك… لكن السلام سيكون`,
+          `📉 ستتعرض لخسارة مالية كبيرة مرة في حياتك`
         ],
 
         health: [
-          `💊 ${targetName}, তোমার future এ ${random(1, 10)} বার বড় অসুখ হবে`,
-          `🤒 বিশেষ করে ${["হৃদরোগ", "লিভার", "কিডনি", "মাইগ্রেন"][random(0, 3)]} সমস্যা দেখা দেবে`,
-          `🏥 হাসপাতালে ভর্তি হতে হবে মোট ${random(1, 5)} বার`
+          `💊 ${targetName}، ستمرض مرضًا شديدًا ${random(1, 10)} مرات`,
+          `🤒 خصوصًا مشاكل ${["القلب", "الكبد", "الكلى", "الصداع النصفي"][random(0, 3)]}`,
+          `🏥 ستدخل المستشفى ${random(1, 5)} مرات`
         ]
       };
 
       const finalMsg =
-        `🔮 *${targetName} এর ভবিষ্যৎ বিশ্লেষণ:* 🔮\n\n` +
-        `মৃত্যু: ${predictions.death[random(0, predictions.death.length - 1)]}\n\n` +
-        `প্রেম: ${predictions.love[random(0, predictions.love.length - 1)]}\n\n` +
-        `সন্তান: ${predictions.children[random(0, predictions.children.length - 1)]}\n\n` +
-        `অর্থ: ${predictions.fortune[random(0, predictions.fortune.length - 1)]}\n\n` +
-        `স্বাস্থ্য: ${predictions.health[random(0, predictions.health.length - 1)]}\n\n` +
-        `💸 *${COST} coins deducted *\n💳 *Remaining Balance:* ${remaining} coins`;
+        `🔮 *تحليل مستقبل ${targetName}:* 🔮\n\n` +
+        `الموت: ${predictions.death[random(0, predictions.death.length - 1)]}\n\n` +
+        `الحب: ${predictions.love[random(0, predictions.love.length - 1)]}\n\n` +
+        `الأطفال: ${predictions.children[random(0, predictions.children.length - 1)]}\n\n` +
+        `المال: ${predictions.fortune[random(0, predictions.fortune.length - 1)]}\n\n` +
+        `الصحة: ${predictions.health[random(0, predictions.health.length - 1)]}\n\n` +
+        `💸 *خُصم ${COST} عملة*\n💳 *الرصيد المتبقي:* ${remaining} عملة`;
 
       // ================= SEND MESSAGE =================
       return api.sendMessage(finalMsg, event.threadID);
 
     } catch (err) {
       console.log(err);
-      return api.sendMessage("❌ Error!", event.threadID);
+      return api.sendMessage("❌ خطأ!", event.threadID);
     }
   }
 };

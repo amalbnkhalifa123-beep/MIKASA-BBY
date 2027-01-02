@@ -29,13 +29,13 @@ module.exports = {
 
     // Check if there's already an ongoing fight in this thread
     if (ongoingFights.has(threadID)) {
-      return message.send("⚔️ A fight is already in progress in this group.");
+      return message.send("⚔️ يوجد قتال جارٍ في هذه المجموعة.");
     }
 
     const mention = Object.keys(event.mentions);
 
     if (mention.length !== 1) {
-      return message.send("🤔 Please mention one person to start a fight with.");
+      return message.send("🤔 منشن شخصًا واحدًا لبدء القتال.");
     }
 
     const challengerID = event.senderID;
@@ -99,7 +99,8 @@ module.exports = {
       (p) => p.id === currentPlayerID
     );
 
-    const attack = event.body.trim().toLowerCase();
+    const typed = event.body.trim().toLowerCase();
+    const attack = Object.keys(ATTACKS).find(en => ATTACKS[en] === typed) || typed;
 
     // Check if the message sender is one of the current players
     const isCurrentPlayer = event.senderID === currentPlayerID;
@@ -107,13 +108,13 @@ module.exports = {
     // Check if the opponent has attacked already
     if (gameInstance.lastAttack !== null && !isCurrentPlayer) {
       // Inform the current player that it's their opponent's turn
-      message.reply(`😒 It's ${currentPlayer.name}'s turn currently. You can't attack until they make a move.`);
+      message.reply(`😒 الدور الآن لـ ${currentPlayer.name}. لا تهجم قبل أن يلعب.`);
       return;
     }
 
     // Check if the opponent is trying to attack when it's not their turn
     if (!isCurrentPlayer && gameInstance.lastPlayer.id === event.senderID) {
-      message.send(`👎 It's ${currentPlayer.name}'s turn currently. You can't attack until they make a move.`);
+      message.send(`👎 الدور الآن لـ ${currentPlayer.name}. لا تهجم قبل أن يلعب.`);
       return;
     }
 
@@ -123,7 +124,7 @@ module.exports = {
       if (!gameInstance.turnMessageSent) {
         // Prepare the message, but don't send it yet
         const opponentName = gameInstance.fight.participants.find(p => p.id !== event.senderID).name;
-        const turnMessage = `It's ${currentPlayer.name}'s turn.`;
+        const turnMessage = `الدور الآن لـ ${currentPlayer.name}.`;
         message.prepare(turnMessage, event.senderID);
 
         // Remember that the turn message has been sent
@@ -138,7 +139,7 @@ module.exports = {
       const opponent = gameInstance.fight.participants.find(
         (p) => p.id !== currentPlayerID
       ).name;
-      message.send(`🏃 ${forfeiter} forfeits the match! ${opponent} wins!`);
+      message.send(`🏃 ${forfeiter} انسحب! الفائز ${opponent}!`);
       endFight(threadID);
     } else if (["kick", "punch", "slap"].includes(attack)) {
       // Calculate damage (with 10% chance to miss)
@@ -150,14 +151,14 @@ module.exports = {
 
       // Display damage dealt message
       message.send(
-        `🥊 ${currentPlayer.name} attacks ${opponent.name} with ${attack} and deals ${damage} damage.\n\nNow, ${opponent.name} has ${opponent.hp} HP, and ${currentPlayer.name} has ${currentPlayer.hp} HP.`
+        `🥊 ${currentPlayer.name} هاجم ${opponent.name} بـ ${ATTACKS[attack]} وألحق ${damage} ضرر.\n\nصحة ${opponent.name} الآن ${opponent.hp}، وصحة ${currentPlayer.name} ${currentPlayer.hp}.`
       );
 
       // Check if the game is over
       if (opponent.hp <= 0) {
         const winner = currentPlayer.name;
         const loser = opponent.name;
-        message.send(`⏰ Time's up! The game is over. ${winner} wins! ${loser} is defeated.`);
+        message.send(`⏰ انتهى الوقت! فاز ${winner} وهُزم ${loser}.`);
         endFight(threadID);
       } else {
         // Switch turns within the pair
@@ -175,16 +176,18 @@ module.exports = {
         gameInstance.turnMessageSent = false;
 
         // Display whose turn it is now
-        message.send(`🥲 It's ${newCurrentPlayer.name}'s turn currently.`);
+        message.send(`🥲 الدور الآن لـ ${newCurrentPlayer.name}.`);
       }
     } else {
       message.reply(
-        "❌ Invalid attack! Use 'kick', 'punch', 'slap', or 'forfeit'."
+        "❌ هجوم غير صالح! استخدم 'ركلة' أو 'لكمة' أو 'صفعة' أو 'انسحاب'."
       );
     }
   },
 
 };
+
+const ATTACKS = { kick: "ركلة", punch: "لكمة", slap: "صفعة", forfeit: "انسحاب" };
 
 // Function to start a fight
 function startFight(message, fight) {
@@ -193,11 +196,8 @@ function startFight(message, fight) {
   const currentPlayer = fight.participants.find(p => p.id === fight.currentPlayer);
   const opponent = fight.participants.find(p => p.id !== fight.currentPlayer);
 
-  // List of available attacks
-  const attackList = ["kick", "punch", "slap", "forfeit"];
-
   message.send(
-    `${currentPlayer.name} has challenged ${opponent.name} to a duel!\n\n${currentPlayer.name} has ${currentPlayer.hp} HP, and ${opponent.name} has ${opponent.hp} HP.\n\nIt's ${currentPlayer.name}'s turn currently.\n\nAvailable attacks: ${attackList.join(', ')}`
+    `${currentPlayer.name} تحدى ${opponent.name}!\n\nصحة ${currentPlayer.name}: ${currentPlayer.hp}، وصحة ${opponent.name}: ${opponent.hp}.\n\nالدور الآن لـ ${currentPlayer.name}.\n\nالهجمات: ${Object.values(ATTACKS).join("، ")}`
   );
 }
 
@@ -216,7 +216,7 @@ function startTimeout(threadID, message) {
       const loser = currentPlayer.hp > opponent.hp ? opponent : currentPlayer;
 
       message.send(
-        `Time's up! The game is over. ${winner.name} has more HP, so ${winner.name} wins! ${loser.name} is defeated.`
+        `انتهى الوقت! ${winner.name} صحته أكثر ففاز! وهُزم ${loser.name}.`
       );
 
       // End the fight

@@ -37,12 +37,12 @@ module.exports = {
 
       // BROKE CHECK Baby
       if (balance < COST) {
-        return message.reply(`‎🎀\n > ${senderName}\n\n` + formatText(`• Baby, You need ${COST} coin to use this command! Use daily /quiz and Other game and come again!`));
+        return message.reply(`‎🎀\n > ${senderName}\n\n` + formatText(`• تحتاج ${COST} عملة لاستخدام هذا الأمر! العب المسابقات وارجع!`));
       }
 
       let prompt = args.join(" ");
       if (!prompt) {
-        return message.reply(formatText("• Baby, please provide a prompt to draw!"));
+        return message.reply(formatText("• اكتب وصف ما تريد رسمه!"));
       }
 
       api.setMessageReaction("⏳", event.messageID, (err) => {}, true);
@@ -69,9 +69,9 @@ module.exports = {
       api.setMessageReaction("✅", event.messageID, (err) => {}, true);
 
       const styledMsg = `‎🎀\n > ${senderName}\n\n` +
-        `• ` + formatText(`Baby, Your Art is Ready!`) + `\n` +
-        `• ` + formatText(`Deducted: ${COST}`) + `\n` +
-        `• ` + formatText(`Balance: ${remaining} Baby`);
+        `• ` + formatText(`لوحتك جاهزة!`) + `\n` +
+        `• ` + formatText(`المخصوم: ${COST}`) + `\n` +
+        `• ` + formatText(`الرصيد: ${remaining}`);
 
       await message.reply({
         body: styledMsg,
@@ -82,7 +82,7 @@ module.exports = {
 
     } catch (error) {
       api.setMessageReaction("❌", event.messageID, (err) => {}, true);
-      message.reply(formatText("• Generation failed, try a different prompt Baby!"));
+      message.reply(formatText("• فشل التوليد، جرب وصفًا آخر!"));
       console.error(error);
     }
   }

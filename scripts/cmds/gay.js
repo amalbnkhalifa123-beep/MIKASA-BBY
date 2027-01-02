@@ -26,7 +26,7 @@ module.exports = {
 
       if (balance < COST) {
         return api.sendMessage(
-          `🌸 𝘚𝘦𝘯𝘱𝘢𝘪… 𝘠𝘰𝘶 𝘯𝘦𝘦𝘥 ${COST} 𝘤𝘰𝘪𝘯𝘴!\n💰 𝘠𝘰𝘶𝘳 𝘉𝘢𝘭𝘢𝘯𝘤𝘦: ${balance}`,
+          `🌸 سينباي… تحتاج ${COST} عملة!\n💰 رصيدك: ${balance}`,
           event.threadID,
           event.messageID
         );
@@ -53,7 +53,7 @@ module.exports = {
           id => id !== sender && id !== api.getCurrentUserID()
         );
         if (!list.length)
-          return api.sendMessage("🌈 𝘕𝘺𝘢𝘢~ 𝘕𝘰 𝘰𝘯𝘦 𝘵𝘰 𝘤𝘩𝘦𝘤𝘬!", event.threadID, messageID);
+          return api.sendMessage("🌈 نياا~ لا يوجد أحد لفحصه!", event.threadID, messageID);
 
         target = list[Math.floor(Math.random() * list.length)];
         targetName = await usersData.getName(target);
@@ -61,7 +61,7 @@ module.exports = {
 
       if (target === sender)
         return api.sendMessage(
-          "😳 𝘈𝘳𝘢 𝘢𝘳𝘢~ 𝘠𝘰𝘶 𝘤𝘢𝘯’𝘵 𝘤𝘩𝘦𝘤𝘬 𝘺𝘰𝘶𝘳𝘴𝘦𝘭𝘧!",
+          "😳 آرا آرا~ لا يمكنك فحص نفسك!",
           event.threadID,
           messageID
         );
@@ -84,10 +84,10 @@ module.exports = {
       // ===== Fancy Reply =====
       const senderName = await usersData.getName(sender);
       const replies = [
-        `🌈 𝘕𝘺𝘢𝘢~ ${senderName} 𝘥𝘦𝘵𝘦𝘤𝘵𝘦𝘥 ${targetName} 𝘢𝘴 𝘧𝘶𝘭𝘭 𝘳𝘢𝘪𝘯𝘣𝘰𝘸!`,
-        `✨ 𝘈𝘳𝘢 𝘢𝘳𝘢~ ${targetName} 𝘪𝘴 𝘴𝘱𝘢𝘳𝘬𝘭𝘪𝘯𝘨 𝘵𝘰𝘥𝘢𝘺!`,
-        `💖 𝘚𝘶𝘨𝘰𝘪𝘪𝘪~ ${targetName} 𝘩𝘢𝘴 𝘳𝘢𝘪𝘯𝘣𝘰𝘸 𝘷𝘪𝘣𝘦𝘴!`,
-        `😼 𝘉𝘢𝘬𝘢~ ${targetName} 𝘪𝘴 𝘴𝘩𝘪𝘯𝘪𝘯𝘨 𝘸𝘪𝘵𝘩 𝘭𝘰𝘷𝘦!`
+        `🌈 نياا~ ${senderName} اكتشف أن ${targetName} قوس قزح كامل!`,
+        `✨ آرا آرا~ ${targetName} يتلألأ اليوم!`,
+        `💖 سوغوي~ ${targetName} عنده أجواء قوس قزح!`,
+        `😼 باكا~ ${targetName} يشع بالحب!`
       ];
 
       const text = replies[Math.floor(Math.random() * replies.length)];
@@ -95,7 +95,7 @@ module.exports = {
       // ===== Send AS REPLY =====
       await api.sendMessage(
         {
-          body: `${text}\n\n💸 𝘊𝘰𝘪𝘯𝘴 𝘥𝘦𝘥𝘶𝘤𝘵𝘦𝘥: ${COST}\n💳 𝘙𝘦𝘮𝘢𝘪𝘯𝘪𝘯𝘨: ${remaining}`,
+          body: `${text}\n\n💸 المخصوم: ${COST}\n💳 المتبقي: ${remaining}`,
           attachment: fs.createReadStream(filePath)
         },
         event.threadID,
@@ -106,7 +106,7 @@ module.exports = {
     } catch (err) {
       console.log(err);
       api.sendMessage(
-        "💦 𝘜𝘸𝘶𝘶~ 𝘚𝘰𝘮𝘦𝘵𝘩𝘪𝘯𝘨 𝘸𝘦𝘯𝘵 𝘸𝘳𝘰𝘯𝘨!",
+        "💦 أووو~ حدث خطأ ما!",
         event.threadID,
         event.messageID
       );

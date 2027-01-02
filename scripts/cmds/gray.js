@@ -24,7 +24,7 @@ module.exports = {
       let user = await usersData.get(sender);
       let balance = user.money || 0;
       if (balance < COST) {
-        return message.reply(`🌸 Senpai… you need **${COST} coins** to use this command!\n💰 Your balance: ${balance} coins`);
+        return message.reply(`🌸 سينباي… تحتاج **${COST} عملة** لاستخدام هذا الأمر!\n💰 رصيدك: ${balance} عملة`);
       }
 
       // Deduct coins
@@ -39,7 +39,7 @@ module.exports = {
       if (args[0] && ["r","rnd","random"].includes(args[0].toLowerCase())) {
         const threadInfo = await api.getThreadInfo(event.threadID);
         let candidates = threadInfo.participantIDs.filter(id => id !== sender && id !== api.getCurrentUserID());
-        if (candidates.length === 0) return message.reply("Nyaa~ No one to convert! ⚫");
+        if (candidates.length === 0) return message.reply("نياا~ لا يوجد أحد لتحويله! ⚫");
         uid = candidates[Math.floor(Math.random() * candidates.length)];
         targetName = await usersData.getName(uid);
       }
@@ -72,22 +72,22 @@ module.exports = {
       // ==== Anime-style replies ====
       const senderName = await usersData.getName(sender);
       const animeReplies = [
-        `Nyaa~ ${senderName}-kun converted ${targetName}-san to greyscale! ⚫`,
-        `Baka! ${targetName}-kun is now a shadow of their former self… 🌑`,
-        `Sugoiii~ ${senderName}-chan made ${targetName}-san look stylishly monochrome! ✨`,
-        `Ara ara~ ${targetName} is feeling artsy now! 🎨`,
-        `Nyaa~ ${senderName} sprinkled some grayscale magic on ${targetName}-kun! 🌸`
+        `نياا~ ${senderName} حوّل ${targetName} إلى أبيض وأسود! ⚫`,
+        `باكا! ${targetName} صار ظلًا من نفسه… 🌑`,
+        `سوغوي~ ${senderName} جعل ${targetName} أنيقًا بالأبيض والأسود! ✨`,
+        `آرا آرا~ ${targetName} صار فنانًا الآن! 🎨`,
+        `نياا~ ${senderName} رش سحر الرمادي على ${targetName}! 🌸`
       ];
       const chosenReply = animeReplies[Math.floor(Math.random() * animeReplies.length)];
 
       message.reply({
-        body: `${chosenReply}\n\n💸 ${COST} coins deducted!\n💳 Remaining: ${remaining} coins`,
+        body: `${chosenReply}\n\n💸 خُصم ${COST} عملة!\n💳 المتبقي: ${remaining} عملة`,
         attachment: fs.createReadStream(filePath)
       }, () => fs.unlinkSync(filePath));
 
     } catch (err) {
       console.error(err);
-      message.reply("❌ | Failed to generate greyscale image.");
+      message.reply("❌ | تعذر إنشاء الصورة الرمادية.");
     }
   }
 };

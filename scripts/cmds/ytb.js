@@ -26,18 +26,18 @@ module.exports = {
     let money = data.money || 0;
 
     if (money < COST)
-      return message.reply(`💸 You need **${COST} coins**, baka!\nYour balance: ${money}`);
+      return message.reply(`💸 تحتاج **${COST} عملة** يا باكا!\nرصيدك: ${money}`);
 
     const isAudio = args[0] === "-a";
     const isVideo = args[0] === "-v";
     const input = (isAudio || isVideo) ? args.slice(1).join(" ") : args.join(" ");
 
     if (!isAudio && !isVideo)
-      return message.reply("❌ Please specify `-a` for audio or `-v` for video.");
+      return message.reply("❌ حدد `-a` للصوت أو `-v` للفيديو.");
 
     const apiBaseUrl = await getYtbApi();
     if (!apiBaseUrl)
-      return message.reply("❌ Failed to fetch API URL.");
+      return message.reply("❌ تعذر الوصول إلى الخدمة.");
 
     const ytRegex = /^(https?:\/\/)?(www\.)?(youtube\.com|youtu\.be)\/.+$/i;
 
@@ -51,13 +51,13 @@ module.exports = {
       const results = search.videos.slice(0, 6);
 
       if (!results.length)
-        return message.reply("❌ No results found.");
+        return message.reply("❌ لا توجد نتائج.");
 
-      let msg = "🔎 YouTube Search Results:\n\n";
+      let msg = "🔎 نتائج البحث في يوتيوب:\n\n";
       results.forEach((v, i) => {
         msg += `${i + 1}. ${v.title}\n⏱ ${v.timestamp} | 👤 ${v.author.name}\n\n`;
       });
-      msg += "👉 Reply with a number to download.";
+      msg += "👉 رد برقم للتحميل.";
 
       const attachments = [];
       const tempThumbs = [];
@@ -90,7 +90,7 @@ module.exports = {
       );
     } catch (err) {
       console.error(err);
-      return message.reply("❌ YouTube search failed.");
+      return message.reply("❌ فشل البحث في يوتيوب.");
     }
   },
 
@@ -99,7 +99,7 @@ module.exports = {
     const choice = parseInt(event.body);
 
     if (isNaN(choice) || choice < 1 || choice > results.length)
-      return message.reply("❌ Invalid choice.");
+      return message.reply("❌ اختيار غير صالح.");
 
     const selected = results[choice - 1];
 
@@ -111,13 +111,13 @@ module.exports = {
     // Balance check again before final download
     let data = await usersData.get(author);
     let money = data.money || 0;
-    if (money < COST) return message.reply(`💸 You don't have enough coins. Need ${COST} coins!`);
+    if (money < COST) return message.reply(`💸 رصيدك لا يكفي. تحتاج ${COST} عملة!`);
 
     await deductBalance(author, COST, usersData);
 
     const apiBaseUrl = await getYtbApi();
     if (!apiBaseUrl)
-      return message.reply("❌ Failed to fetch API URL.");
+      return message.reply("❌ تعذر الوصول إلى الخدمة.");
 
     return await handleDownload(api, event, apiBaseUrl, selected.url, isAudio, COST, author, usersData);
   }
@@ -162,17 +162,17 @@ async function handleDownload(api, event, apiBaseUrl, videoUrl, isAudio, COST, u
       const remaining = dataUser.money || 0;
 
       api.sendMessage({
-        body: `🎬 ${data.title}\n👤 ${data.author}\n💸 Deducted: ${COST}\n💳 Remaining: ${remaining}`,
+        body: `🎬 ${data.title}\n👤 ${data.author}\n💸 المخصوم: ${COST}\n💳 المتبقي: ${remaining}`,
         attachment: fs.createReadStream(filePath)
       }, event.threadID, () => { try { fs.unlinkSync(filePath); } catch {} }, event.messageID);
     });
 
     writer.on("error", (err) => {
       console.error(err);
-      api.sendMessage("❌ Failed to save file.", event.threadID, event.messageID);
+      api.sendMessage("❌ تعذر حفظ الملف.", event.threadID, event.messageID);
     });
   } catch (err) {
     console.error(err);
-    return api.sendMessage("❌ Download failed.", event.threadID, event.messageID);
+    return api.sendMessage("❌ فشل التحميل.", event.threadID, event.messageID);
   }
 }

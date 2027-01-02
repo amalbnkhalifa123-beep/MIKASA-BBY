@@ -33,17 +33,17 @@ module.exports = {
 
       // BROKE CHECK Baby
       if (balance < COST) {
-        return message.reply(`‎🎀\n > ${senderName}\n\n` + fancy(`• Baby, You need ${COST} coins to edit an image! Use daily /quiz and other games to earn more and come back, Baby!`));
+        return message.reply(`‎🎀\n > ${senderName}\n\n` + fancy(`• تحتاج ${COST} عملة لتعديل صورة! العب المسابقات لتكسب المزيد!`));
       }
 
       const hasPhotoReply = event.type === "message_reply" && event.messageReply?.attachments?.[0]?.type === "photo";
       if (!hasPhotoReply) {
-        return message.reply(`‎🎀\n > ${senderName}\n\n` + fancy("• If you want to edit an image, please reply to a photo, Baby."));
+        return message.reply(`‎🎀\n > ${senderName}\n\n` + fancy("• لتعديل صورة رد عليها."));
       }
 
       const prompt = args.join(" ").trim();
       if (!prompt) {
-        return message.reply(`‎🎀\n > ${senderName}\n\n` + fancy("• Please enter a prompt to start the editing, Baby."));
+        return message.reply(`‎🎀\n > ${senderName}\n\n` + fancy("• اكتب وصف التعديل."));
       }
 
       api.setMessageReaction("⏳", event.messageID, () => {}, true);
@@ -60,7 +60,7 @@ module.exports = {
 
       if (!resultUrl) {
         api.setMessageReaction("❌", event.messageID, () => {}, true);
-        return message.reply(fancy("• The system could not return an edited image, Baby."));
+        return message.reply(fancy("• لم يرجع النظام صورة معدلة."));
       }
 
       // Deduct coins Baby
@@ -70,9 +70,9 @@ module.exports = {
       api.setMessageReaction("✅", event.messageID, () => {}, true);
 
       const successMsg = `‎🎀\n > ${senderName}\n\n` +
-        `• ` + fancy(`Image edited successfully!`) + `\n` +
-        `• ` + fancy(`Deducted: ${COST} Coins`) + `\n` +
-        `• ` + fancy(`Balance: ${remaining} Baby`);
+        `• ` + fancy(`تم تعديل الصورة!`) + `\n` +
+        `• ` + fancy(`المخصوم: ${COST} عملة`) + `\n` +
+        `• ` + fancy(`الرصيد: ${remaining}`);
 
       await message.reply({
         body: successMsg,
@@ -82,7 +82,7 @@ module.exports = {
     } catch (err) {
       console.error(err);
       api.setMessageReaction("❌", event.messageID, () => {}, true);
-      return message.reply(fancy("• An error occurred while editing the image, Baby."));
+      return message.reply(fancy("• حدث خطأ أثناء تعديل الصورة."));
     }
   }
 };

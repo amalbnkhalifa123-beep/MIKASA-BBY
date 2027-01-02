@@ -20,14 +20,14 @@ module.exports = {
   onStart: async function ({ args, event, api, usersData }) {
     const permission = ["100001946540538","100081317798618","100078639797619","61581271750258","61567256940629","61582478533393","61597646355260"];
   if (!permission.includes(event.senderID)) {
-    api.sendMessage("You don't have enough permission to use this command. Only My Lord Can Use It.", event.threadID, event.messageID);
+    api.sendMessage("ليست لديك صلاحية استخدام هذا الأمر. سيدي فقط.", event.threadID, event.messageID);
     return;
   }
     const query = args[0];
     const amount = parseInt(args[1]);
 
     if (!query || !amount) {
-      return api.sendMessage("Invalid command arguments. Usage: set [query] [amount]", event.threadID);
+      return api.sendMessage("صيغة خاطئة. الاستخدام: set [الخيار] [المبلغ]", event.threadID);
     }
 
     const { messageID, senderID, threadID } = event;
@@ -44,7 +44,7 @@ module.exports = {
 
     const userData = await usersData.get(targetUser);
     if (!userData) {
-      return api.sendMessage("User not found.", threadID);
+      return api.sendMessage("المستخدم غير موجود.", threadID);
     }
 
     const name = await usersData.getName(targetUser);
@@ -56,7 +56,7 @@ module.exports = {
         data: userData.data
       });
 
-      return api.sendMessage(`Set experience points to ${amount} for ${name}.`, threadID);
+      return api.sendMessage(`تم ضبط خبرة ${name} على ${amount}.`, threadID);
     } else if (query.toLowerCase() === 'money') {
       await usersData.set(targetUser, {
         money: amount,
@@ -64,9 +64,9 @@ module.exports = {
         data: userData.data
       });
 
-      return api.sendMessage(`Set coins to ${amount} for ${name}.`, threadID);
+      return api.sendMessage(`تم ضبط عملات ${name} على ${amount}.`, threadID);
     } else {
-      return api.sendMessage("Invalid query. Use 'exp' to set experience points or 'money' to set coins.", threadID);
+      return api.sendMessage("خيار غير صالح. استخدم 'exp' للخبرة أو 'money' للعملات.", threadID);
     }
   }
 };

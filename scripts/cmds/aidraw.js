@@ -29,7 +29,7 @@ module.exports = {
       // Send the image
       api.sendMessage(
         {
-          body: "🎨 Here's your AI-generated drawing!",
+          body: "🎨 هذه رسمتك من الذكاء الاصطناعي!",
           attachment: await global.utils.getStreamFromURL(imageUrl)
         },
         event.threadID,
@@ -37,7 +37,7 @@ module.exports = {
       );
     } catch (error) {
       console.error("Error fetching AI drawing:", error);
-      api.sendMessage("❌ Failed to fetch AI drawing. Please try again later.", event.threadID, event.messageID);
+      api.sendMessage("❌ تعذر جلب الرسمة، حاول لاحقًا.", event.threadID, event.messageID);
     }
   }
 };

@@ -32,7 +32,7 @@ module.exports = {
       const userData = await usersData.get(sender);
 
       if (userData.money < COST) {
-        return api.sendMessage(`🌸 Senpai… you need **${COST} coins** to use this!\n💰 Your balance: ${userData.money} coins`, event.threadID);
+        return api.sendMessage(`🌸 سينباي… تحتاج **${COST} عملة** لاستخدام هذا!\n💰 رصيدك: ${userData.money} عملة`, event.threadID);
       }
 
       await usersData.set(sender, { ...userData, money: userData.money - COST });
@@ -48,7 +48,7 @@ module.exports = {
           `${await baseApiUrl()}/ytDl3?link=${videoID}&format=mp3`
         );
         return api.sendMessage({
-          body: `✨ Nyaa~ Senpai downloaded a song!\n🎵 Title: ${title}\n💎 Coins used: ${COST}\n💰 Remaining balance: ${userData.money - COST}`,
+          body: `✨ نياا~ تم تحميل الأغنية!\n🎵 العنوان: ${title}\n💎 العملات المستخدمة: ${COST}\n💰 الرصيد المتبقي: ${userData.money - COST}`,
           attachment: await dipto(downloadLink, 'audio.mp3')
         }, event.threadID, () => fs.unlinkSync('audio.mp3'), event.messageID);
       }
@@ -61,22 +61,22 @@ module.exports = {
       try {
         result = ((await axios.get(`${await baseApiUrl()}/ytFullSearch?songName=${keyWord}`)).data).slice(0, maxResults);
       } catch (err) {
-        return api.sendMessage("❌ An error occurred:" + err.message, event.threadID, event.messageID);
+        return api.sendMessage("❌ حدث خطأ:" + err.message, event.threadID, event.messageID);
       }
 
       if (result.length == 0)
-        return api.sendMessage("⭕ No search results match the keyword:" + keyWord, event.threadID, event.messageID);
+        return api.sendMessage("⭕ لا توجد نتائج لكلمة البحث:" + keyWord, event.threadID, event.messageID);
 
       let msg = "";
       let i = 1;
       const thumbnails = [];
       for (const info of result) {
         thumbnails.push(diptoSt(info.thumbnail, 'photo.jpg'));
-        msg += `${i++}. ${info.title}\nTime: ${info.time}\nChannel: ${info.channel.name}\n\n`;
+        msg += `${i++}. ${info.title}\nالمدة: ${info.time}\nالقناة: ${info.channel.name}\n\n`;
       }
 
       api.sendMessage({
-        body: msg + "Reply to this message with a number of the song you want to listen ✨",
+        body: msg + "رد على هذه الرسالة برقم الأغنية التي تريد سماعها ✨",
         attachment: await Promise.all(thumbnails)
       }, event.threadID, (err, info) => {
         global.GoatBot.onReply.set(info.messageID, {
@@ -91,7 +91,7 @@ module.exports = {
 
     } catch (error) {
       console.log(error);
-      api.sendMessage("Uwuuu~ Something went wrong (>_<)💦", event.threadID);
+      api.sendMessage("أووو~ حدث خطأ (>_<)💦", event.threadID);
     }
   },
 
@@ -110,15 +110,15 @@ module.exports = {
 
         await api.unsendMessage(Reply.messageID);
         await api.sendMessage({
-          body: `🎶 Nyaa~ ${title} is ready!\n💎 Coins used: ${cost}\n💰 Remaining balance: ${userData.money - cost}`,
+          body: `🎶 نياا~ ${title} جاهزة!\n💎 العملات المستخدمة: ${cost}\n💰 الرصيد المتبقي: ${userData.money - cost}`,
           attachment: await dipto(downloadLink, 'audio.mp3')
         }, event.threadID, () => fs.unlinkSync('audio.mp3'), event.messageID);
       } else {
-        api.sendMessage("❌ Invalid choice. Please enter a number between 1 and 6.", event.threadID, event.messageID);
+        api.sendMessage("❌ اختيار غير صالح. أدخل رقمًا بين 1 و 6.", event.threadID, event.messageID);
       }
     } catch (error) {
       console.log(error);
-      api.sendMessage("⭕ Sorry, audio size was less than 26MB or an error occurred.", event.threadID, event.messageID);
+      api.sendMessage("⭕ عذرًا، حجم الصوت أكبر من المسموح أو حدث خطأ.", event.threadID, event.messageID);
     }
   }
 };

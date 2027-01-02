@@ -1,233 +1,233 @@
 const quotes = [
  {
  anime: "Naruto",
- character: "Naruto Uzumaki",
- quote: "I'm not gonna run away, I never go back on my word! That's my nindo: my ninja way!"
+ character: "ناروتو أوزوماكي",
+ quote: "لن أهرب ولن أتراجع عن كلمتي أبدًا! هذا هو طريقي كنينجا!"
  },
  {
- anime: "One Piece",
+ anime: "ون بيس",
  character: "Monkey D. Luffy",
- quote: "I don't want to conquer anything. I just think the guy with the most freedom in this whole ocean... is the Pirate King!"
+ quote: "لا أريد أن أسيطر على شيء، أكثر الناس حرية في هذا المحيط هو ملك القراصنة!"
  },
  {
- anime: "Attack on Titan",
- character: "Levi Ackerman",
- quote: "Give up on your dreams and die."
+ anime: "هجوم العمالقة",
+ character: "ليفاي أكرمان",
+ quote: "تخلَّ عن أحلامك ومت."
  },
  {
- anime: "Death Note",
+ anime: "مذكرة الموت",
  character: "L",
- quote: "I am justice!"
+ quote: "أنا العدالة!"
  },
  {
- anime: "Demon Slayer",
- character: "Tanjirou Kamado",
- quote: "Grit your teeth and look straight ahead!"
+ anime: "قاتل الشياطين",
+ character: "تانجيرو كامادو",
+ quote: "شد على أسنانك وانظر للأمام!"
  },
  {
- anime: "Jujutsu Kaisen",
- character: "Gojo Satoru",
- quote: "Throughout heaven and earth, I alone am the honored one."
+ anime: "جوجوتسو كايسن",
+ character: "غوجو ساتورو",
+ quote: "بين السماء والأرض، أنا وحدي المبجل."
  },
  {
- anime: "Tokyo Revengers",
+ anime: "منتقمو طوكيو",
  character: "Mikey",
- quote: "If you're weak, just get stronger!"
+ quote: "إن كنت ضعيفًا، فكن أقوى!"
  },
  {
- anime: "Chainsaw Man",
+ anime: "رجل المنشار",
  character: "Denji",
  quote: "I want to touch some boobs before I die!"
  },
  {
  anime: "Hunter x Hunter",
  character: "Hisoka",
- quote: "I'm not a villain. I'm just a little crazy."
+ quote: "لست شريرًا، أنا مجنون قليلًا فقط."
  },
  {
  anime: "Bleach",
- character: "Ichigo Kurosaki",
- quote: "I don't care about the future. I'll protect what's in front of me right now!"
+ character: "إيتشيغو كوروساكي",
+ quote: "لا يهمني المستقبل، سأحمي ما أمامي الآن!"
  },
  {
- anime: "Fullmetal Alchemist",
- character: "Roy Mustang",
- quote: "A lesson without pain is meaningless."
+ anime: "الخيميائي المعدني",
+ character: "روي موستانغ",
+ quote: "الدرس بلا ألم لا معنى له."
  },
  {
- anime: "My Hero Academia",
- character: "All Might",
- quote: "It's fine now. Why? Because I am here!"
+ anime: "أكاديمية بطلي",
+ character: "أول مايت",
+ quote: "كل شيء بخير الآن، لماذا؟ لأنني هنا!"
  },
  {
- anime: "Dragon Ball Z",
+ anime: "دراغون بول زد",
  character: "Vegeta",
- quote: "Power comes in response to a need, not a desire."
+ quote: "القوة تأتي استجابة للحاجة لا للرغبة."
  },
  {
- anime: "Code Geass",
+ anime: "كود غياس",
  character: "Lelouch",
- quote: "The only ones who should kill are those who are prepared to be killed."
+ quote: "لا يحق القتل إلا لمن هو مستعد أن يُقتل."
  },
  {
  anime: "Steins;Gate",
- character: "Okabe Rintarou",
- quote: "The organization is watching us!"
+ character: "أوكابي رينتارو",
+ quote: "المنظمة تراقبنا!"
  },
  {
- anime: "Neon Genesis Evangelion",
- character: "Shinji Ikari",
- quote: "I mustn't run away."
+ anime: "إيفانجيليون",
+ character: "شينجي إيكاري",
+ quote: "يجب ألا أهرب."
  },
  {
- anime: "Cowboy Bebop",
- character: "Spike Spiegel",
- quote: "Whatever happens, happens."
+ anime: "كاوبوي بيبوب",
+ character: "سبايك سبيغل",
+ quote: "ما يحدث يحدث."
  },
  {
- anime: "Vinland Saga",
+ anime: "ملحمة فينلاند",
  character: "Thorfinn",
- quote: "I have no enemies."
+ quote: "ليس لي أعداء."
  },
  {
- anime: "Black Clover",
+ anime: "البرسيم الأسود",
  character: "Asta",
- quote: "I'm not done yet!"
+ quote: "لم أنتهِ بعد!"
  },
  {
- anime: "Haikyuu!!",
- character: "Hinata Shoyo",
- quote: "Talent is something you make bloom!"
+ anime: "هايكيو!!",
+ character: "هيناتا شويو",
+ quote: "الموهبة شيء تجعله يزهر!"
  },
  {
- anime: "Kaguya-sama: Love is War",
- character: "Kaguya Shinomiya",
- quote: "How cute."
+ anime: "كاغويا ساما: الحب حرب",
+ character: "كاغويا شينوميا",
+ quote: "يا للطافة."
  },
  {
  anime: "Re:Zero",
- character: "Subaru Natsuki",
- quote: "I love Emilia."
+ character: "سوبارو ناتسكي",
+ quote: "أنا أحب إيميليا."
  },
  {
- anime: "Sword Art Online",
+ anime: "سورد آرت أونلاين",
  character: "Kirito",
- quote: "This is my world."
+ quote: "هذا عالمي."
  },
  {
- anime: "Fairy Tail",
- character: "Natsu Dragneel",
- quote: "We don't die for our friends. We live for them!"
+ anime: "فيري تيل",
+ character: "ناتسو دراغنيل",
+ quote: "لا نموت من أجل أصدقائنا، بل نعيش لأجلهم!"
  },
  {
- anime: "The Quintessential Quintuplets",
- character: "Nakano Itsuki",
- quote: "I'll never forgive you!"
+ anime: "التوائم الخمسة",
+ character: "ناكانو إيتسكي",
+ quote: "لن أسامحك أبدًا!"
  },
  {
- anime: "Dr. Stone",
- character: "Senku Ishigami",
- quote: "Get excited!"
+ anime: "دكتور ستون",
+ character: "سينكو إيشيغامي",
+ quote: "تحمّسوا!"
  },
  {
- anime: "Mob Psycho 100",
+ anime: "موب سايكو 100",
  character: "Mob",
- quote: "I'm not special."
+ quote: "لست مميزًا."
  },
  {
- anime: "One Punch Man",
+ anime: "ون بنش مان",
  character: "Saitama",
- quote: "I'm just a hero for fun."
+ quote: "أنا بطل للتسلية فقط."
  },
  {
- anime: "JoJo's Bizarre Adventure",
- character: "Dio Brando",
+ anime: "مغامرات جوجو العجيبة",
+ character: "ديو براندو",
  quote: "WRYYYYYY!"
  },
  {
  anime: "Konosuba",
- character: "Kazuma Satou",
- quote: "This is the worst!"
+ character: "كازوما ساتو",
+ quote: "هذا الأسوأ!"
  },
  {
  anime: "Overlord",
- character: "Ainz Ooal Gown",
- quote: "Sasuga Ainz-sama!"
+ character: "آينز أول غاون",
+ quote: "كما هو متوقع من آينز ساما!"
  },
  {
- anime: "No Game No Life",
+ anime: "لا لعبة لا حياة",
  character: "Sora",
- quote: "Blank never loses!"
+ quote: "الفراغ لا يخسر أبدًا!"
  },
  {
- anime: "The Rising of the Shield Hero",
- character: "Naofumi Iwatani",
- quote: "I hate this world."
+ anime: "صعود بطل الدرع",
+ character: "ناوفومي إيواتاني",
+ quote: "أكره هذا العالم."
  },
  {
- anime: "That Time I Got Reincarnated as a Slime",
- character: "Rimuru Tempest",
- quote: "I'm not a bad slime!"
+ anime: "ذلك الوقت الذي تجسدت فيه كسلايم",
+ character: "ريمورو تيمبست",
+ quote: "لست سلايمًا شريرًا!"
  },
  {
- anime: "The Promised Neverland",
+ anime: "أرض الميعاد",
  character: "Emma",
- quote: "We'll escape together!"
+ quote: "سنهرب معًا!"
  },
  {
  anime: "Dororo",
  character: "Hyakkimaru",
- quote: "Give me back my body!"
+ quote: "أعيدوا لي جسدي!"
  },
  {
- anime: "Devilman Crybaby",
- character: "Akira Fudo",
- quote: "Humans are the real devils!"
+ anime: "ديفلمان",
+ character: "أكيرا فودو",
+ quote: "البشر هم الشياطين الحقيقيون!"
  },
  {
  anime: "Berserk",
  character: "Guts",
- quote: "I'll keep struggling until I die!"
+ quote: "سأواصل الكفاح حتى أموت!"
  },
  {
- anime: "Hellsing Ultimate",
+ anime: "هيلسينغ",
  character: "Alucard",
- quote: "I'm here to suck your blood!"
+ quote: "جئت لأمتص دمك!"
  },
  {
  anime: "Parasyte",
- character: "Shinichi Izumi",
- quote: "Humans are the real parasites."
+ character: "شينيتشي إيزومي",
+ quote: "البشر هم الطفيليات الحقيقية."
  },
  {
  anime: "Psycho-Pass",
- character: "Shinya Kogami",
- quote: "Justice will prevail!"
+ character: "شينيا كوغامي",
+ quote: "ستنتصر العدالة!"
  },
  {
- anime: "Ghost in the Shell",
- character: "Motoko Kusanagi",
+ anime: "شبح في الصدفة",
+ character: "موتوكو كوساناغي",
  quote: "I'm a cyborg."
  },
  {
  anime: "Akira",
- character: "Tetsuo Shima",
- quote: "I am Tetsuo!"
+ character: "تيتسو شيما",
+ quote: "أنا تيتسو!"
  },
  {
- anime: "Neon Genesis Evangelion",
- character: "Rei Ayanami",
- quote: "I am not a doll."
+ anime: "إيفانجيليون",
+ character: "ري أيانامي",
+ quote: "أنا لست دمية."
  },
  {
  anime: "Clannad",
- character: "Tomoya Okazaki",
- quote: "I hate this town."
+ character: "تومويا أوكازاكي",
+ quote: "أكره هذه المدينة."
  },
  {
- anime: "Angel Beats!",
+ anime: "آنجل بيتس!",
  character: "Otonashi",
- quote: "I must find the meaning of my life."
+ quote: "يجب أن أجد معنى حياتي."
  },
  {
  anime: "Anohana",
@@ -235,64 +235,64 @@ const quotes = [
  quote: "I'm here!"
  },
  {
- anime: "Your Lie in April",
- character: "Kaori Miyazono",
- quote: "I want to shine!"
+ anime: "كذبتك في أبريل",
+ character: "كاوري ميازونو",
+ quote: "أريد أن أتألق!"
  },
  {
- anime: "Violet Evergarden",
- character: "Violet Evergarden",
- quote: "What does 'I love you' mean?"
+ anime: "فيوليت إيفرغاردن",
+ character: "فيوليت إيفرغاردن",
+ quote: "ماذا تعني «أحبك»؟"
  },
  {
- anime: "A Silent Voice",
- character: "Shoya Ishida",
- quote: "I want to live properly."
+ anime: "صوت صامت",
+ character: "شويا إيشيدا",
+ quote: "أريد أن أعيش كما ينبغي."
  },
  {
- anime: "Weathering With You",
- character: "Hodaka Morishima",
- quote: "I want to see the sun!"
+ anime: "طقس معك",
+ character: "هوداكا موريشيما",
+ quote: "أريد أن أرى الشمس!"
  },
  {
- anime: "Your Name",
- character: "Taki Tachibana",
- quote: "I feel like I'm always searching for someone."
+ anime: "اسمك",
+ character: "تاكي تاتشيبانا",
+ quote: "أشعر أنني أبحث دائمًا عن شخص ما."
  },
  {
- anime: "Spirited Away",
- character: "Chihiro Ogino",
- quote: "I have to save my parents!"
+ anime: "المخطوفة",
+ character: "تشيهيرو أوغينو",
+ quote: "يجب أن أنقذ والديّ!"
  },
  {
- anime: "Howl's Moving Castle",
+ anime: "قلعة هاول المتحركة",
  character: "Howl",
- quote: "I see no point in living if I can't be beautiful."
+ quote: "لا معنى للحياة إن لم أكن جميلًا."
  },
  {
- anime: "Princess Mononoke",
+ anime: "الأميرة مونونوكي",
  character: "San",
- quote: "I'm not human!"
+ quote: "أنا لست بشرية!"
  },
  {
- anime: "Grave of the Fireflies",
+ anime: "قبر اليراعات",
  character: "Seita",
- quote: "I'll protect my sister!"
+ quote: "سأحمي أختي!"
  },
  {
- anime: "Perfect Blue",
- character: "Mima Kirigoe",
- quote: "Who am I?"
+ anime: "بيرفكت بلو",
+ character: "ميما كيريغوي",
+ quote: "من أنا؟"
  },
  {
  anime: "Paprika",
  character: "Paprika",
- quote: "Dreams can come true!"
+ quote: "الأحلام تتحقق!"
  }
 ];
 
 const designs = [
- (a, c, q) => `🌸 𝗔𝗡𝗜𝗠𝗘 𝗤𝗨𝗢𝗧𝗘 🌸\n\n"${q}"\n\n—— 𝗕𝘆 ${c} (${a})`,
+ (a, c, q) => `🌸 اقتباس أنمي 🌸\n\n"${q}"\n\n—— ${c} (${a})`,
  (a, c, q) => `✧･ﾟ: *✧･ﾟ:* *:･ﾟ✧*:･ﾟ✧\n\n"${q}"\n\n~ ${c} | ${a} ✧･ﾟ: *✧･ﾟ:*`,
  (a, c, q) => `『 ${a} 』\n\n"${q}"\n\n- ${c}`,
  (a, c, q) => `╔═══ ∘◦ ✾ ◦∘ ═══╗\n\n "${q}"\n\n╚═══ ∘◦ ❂ ◦∘ ═══╝\n\n — ${c} (${a})`,
@@ -330,7 +330,7 @@ module.exports = {
  return message.reply(formatted);
  } catch (error) {
  console.error(error);
- return message.reply("🌸 An error occurred while fetching your quote!");
+ return message.reply("🌸 حدث خطأ أثناء جلب الاقتباس!");
  }
  }
 };

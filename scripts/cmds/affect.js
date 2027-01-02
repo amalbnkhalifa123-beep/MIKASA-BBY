@@ -41,7 +41,7 @@ module.exports = {
 
       // BROKE CHECK Baby
       if (balance < COST) {
-        return message.reply(`‎🎀\n > ${senderName}\n\n` + formatText(`• Baby, You need ${COST} coin to use this command! Use daily /quiz and Other game and come again!`));
+        return message.reply(`‎🎀\n > ${senderName}\n\n` + formatText(`• تحتاج ${COST} عملة لاستخدام هذا الأمر! العب المسابقات وارجع!`));
       }
 
       // Determine Target
@@ -57,7 +57,7 @@ module.exports = {
       } else if (event.type === "message_reply") {
         targetID = event.messageReply.senderID;
       } else {
-        return message.reply(formatText("• Please tag or reply to someone, Baby!"));
+        return message.reply(formatText("• منشن أو رد على شخص!"));
       }
 
       // React with ⏳ Baby
@@ -79,9 +79,9 @@ module.exports = {
 
       const targetName = await usersData.getName(targetID);
       const styledMsg = `‎🎀\n > ${senderName}\n\n` +
-        `• ` + formatText(`Baby, ${targetName} is Affected!`) + `\n` +
-        `• ` + formatText(`Deducted: ${COST}`) + `\n` +
-        `• ` + formatText(`Balance: ${balance - COST} Baby`);
+        `• ` + formatText(`تم تطبيق التأثير على ${targetName}!`) + `\n` +
+        `• ` + formatText(`المخصوم: ${COST}`) + `\n` +
+        `• ` + formatText(`الرصيد: ${balance - COST}`);
 
       await message.reply({
         body: styledMsg,
@@ -92,7 +92,7 @@ module.exports = {
 
     } catch (err) {
       api.setMessageReaction("❌", event.messageID, (err) => {}, true);
-      message.reply(formatText("• Error affecting user, Baby!"));
+      message.reply(formatText("• خطأ أثناء تطبيق التأثير!"));
     }
   }
 };

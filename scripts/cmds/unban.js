@@ -35,14 +35,14 @@ module.exports = {
             // List তৈরি করা
             let listMsg = "";
             bannedThreads.forEach((thread, index) => {
-                const threadName = thread.threadName || "Unknown Group";
-                const reason = thread.reason || "No reason";
+                const threadName = thread.threadName || "مجموعة مجهولة";
+                const reason = thread.reason || "لا يوجد سبب";
                 const bannedAt = thread.bannedAt || "Unknown";
                 
                 listMsg += `${index + 1}. ${threadName}\n`;
                 listMsg += `   📍 ID: ${thread.threadID}\n`;
-                listMsg += `   📛 Reason: ${reason}\n`;
-                listMsg += `   ⏰ Time: ${bannedAt}\n\n`;
+                listMsg += `   📛 السبب: ${reason}\n`;
+                listMsg += `   ⏰ الوقت: ${bannedAt}\n\n`;
             });
 
             // Message পাঠানো
@@ -58,7 +58,7 @@ module.exports = {
 
         } catch (err) {
             console.error("[unban] Error:", err);
-            message.reply("❌ Error fetching banned threads!");
+            message.reply("❌ خطأ في جلب المجموعات المحظورة!");
         }
     },
 
@@ -99,7 +99,7 @@ module.exports = {
 
         } catch (err) {
             console.error("[unban] onReply Error:", err);
-            message.reply("❌ Error unbanning thread!");
+            message.reply("❌ خطأ في رفع الحظر عن المجموعة!");
         }
     }
 };

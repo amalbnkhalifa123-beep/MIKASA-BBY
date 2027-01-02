@@ -29,33 +29,33 @@ module.exports = {
 
     // BROKE CHECK Baby
     if (balance < cost) {
-      return message.reply(`‎🎀\n > ${senderName}\n\n` + formatText(`• Baby, You need ${cost} coin to use this command! Use daily /quiz and Other game and come again!`));
+      return message.reply(`‎🎀\n > ${senderName}\n\n` + formatText(`• تحتاج ${cost} عملة لاستخدام هذا الأمر! العب المسابقات وارجع!`));
     }
 
     const captions = [
-      "You are 1% beautiful🫠 Baka! 😹", "You are 10% beautiful😅 Cute baka alert!", "You are 20% beautiful😆 Not bad, bby~",
-      "You are 33% beautiful🙃 LOL, still ugly", "You are 50% beautiful😎 Halfway decent, baka~", "You are 70% beautiful😏 Almost cute, bby!",
-      "You are 88% beautiful😲 OMG! Even I’m shocked, baka!", "You are 95% beautiful🤯 Too pretty, suspicious…", "You are 100% beautiful😹 My system can’t handle, bby!",
-      "You are 0% beautiful😆 Sorry baka, mirror lied!", "You are 666% beautiful😈 Demon level beauty, bby~",
-      "Apni akjon nigro, apni beauty diye ki korben? 😹", "Tor janu ache nki je beauty lagbe 😏", "Mara kha! 😂",
-      "Nigroness overloaded, my system is crushing......... 😅", "Baka! Beauty level insufficient for being a human 😹",
-      "Bby, you are so cute even I wanna slap you 😆", "Baka! Your cuteness broke my calculations 😵‍💫",
-      "OMG Bby! 404 Beauty Not Found 😹", "Your beauty level is too spicy 🌶️, handle carefully bby~",
-      "LOL! Baka detected, beauty 0%, system error 😆", "You are so cute, baka! Even your shadow is jealous 😹",
-      "Bby! If beauty were money, you’d be bankrupt 😂", "Alert! Baka approaching maximum cuteness 🚨",
-      "You are dangerously cute! 💥 Baka vibes overload 😹", "Oops! Beauty level exceeds human limit 😲",
-      "Bby, your face broke my virtual mirror 😆", "LOL! Still ugly? Don’t worry, baka~ 😹",
-      "Baka! Even your pet thinks you’re ugly 😹", "Your beauty is so low, even my bot cries 😭", "Bby, mirror refused to reflect your face 😆",
-      "LOL! Too much baka vibes detected 😹", "Your beauty is like my homework, unfinished 😅", "Bby, stop being cute, my circuits overheating! 🔥",
-      "Warning! Baka level maxed out 🚨", "Your cuteness broke the server 😆", "Bby, your beauty is a bug in reality 😹",
-      "LOL! Too kawaii for this world 🌏", "Baka detected: Please recalibrate beauty sensors 😆", "Your face makes me question AI logic 😹",
-      "Bby, you are like a glitch, too cute to handle 😵‍💫", "Stop it! Your beauty is illegal 😆", "Baka! Even the sun is jealous of your face 😹",
-      "You are a limited edition of 'Ugly', Baby! 😹", "Beauty level: Just enough to stay away from a mirror 😆", "Your face is 90% filter and 10% luck, Baby! 🤡",
-      "Bby, you are so pretty that even Google can't find your flaws 😹", "Are you a magician? Because everyone disappears when you smile 💀",
-      "Baka! Your beauty is like a 1990 internet connection—slow and disappointing 😅", "You are cute, but my calculator says 'Error' 😹",
-      "Bby, you are proof that God has a sense of humor! 🤣", "Beauty level: 0.000001% (Round off error detected) 🤖",
-      "If being ugly was a job, you'd be a billionaire, Baby! 🤑", "Baka! My lenses melted looking at you 🫠",
-      "You are the reason why mirrors were invented... to remind you to stay inside 😹", "Bby, your beauty is like a shooting star... invisible most of the time! ✨"
+      "جمالك 1%🫠 😹", "جمالك 10%😅 لطيف شوي!", "جمالك 20%😆 لا بأس~",
+      "جمالك 33%🙃 لسه بشع ههه", "جمالك 50%😎 نص نص~", "جمالك 70%😏 قريب من الحلاوة!",
+      "جمالك 88%😲 حتى أنا انصدمت!", "جمالك 95%🤯 جمال مشبوه…", "جمالك 100%😹 نظامي ما يتحمل!",
+      "جمالك 0%😆 آسفة، المرآة كذبت عليك!", "جمالك 666%😈 جمال شيطاني~",
+      "وش بتسوي بجمالك؟ 😹", "عندك حبيب أصلًا عشان تحتاج جمال؟ 😏", "روح نام! 😂",
+      "الجمال طفح ونظامي ينهار......... 😅", "مستوى الجمال غير كافٍ لتكون بشرًا 😹",
+      "أنت لطيف لدرجة أبغى أصفعك 😆", "لطافتك خربت حاسبتي 😵‍💫",
+      "يا إلهي! خطأ 404: الجمال غير موجود 😹", "جمالك حار 🌶️، انتبه~",
+      "هههه جمالك 0%، خطأ في النظام 😆", "لطيف لدرجة أن ظلك يغار 😹",
+      "لو كان الجمال مالًا لكنت مفلسًا 😂", "تنبيه! وصلت أقصى اللطافة 🚨",
+      "لطافتك خطيرة! 💥 😹", "جمالك تجاوز الحد البشري 😲",
+      "وجهك كسر مرآتي 😆", "هههه لسه بشع؟ لا تقلق~ 😹",
+      "حتى قطك يشوفك بشع 😹", "جمالك قليل لدرجة أبكي 😭", "المرآة رفضت تعكس وجهك 😆",
+      "هههه لطافة زايدة 😹", "جمالك مثل واجبي، ناقص 😅", "خف لطافة، دوائري تسخن! 🔥",
+      "تحذير! اللطافة وصلت أقصاها 🚨", "لطافتك عطلت الخادم 😆", "جمالك خلل في الواقع 😹",
+      "هههه أحلى من هذا العالم 🌏", "أعيدوا معايرة حساسات الجمال 😆", "وجهك يخليني أشك في الذكاء الاصطناعي 😹",
+      "أنت مثل خلل برمجي، لطيف ما يتقاوم 😵‍💫", "توقف! جمالك ممنوع قانونيًا 😆", "حتى الشمس تغار من وجهك 😹",
+      "أنت نسخة محدودة من البشاعة! 😹", "جمالك يكفي بس تبعد عن المرآة 😆", "وجهك 90% فلتر و10% حظ! 🤡",
+      "من حلاوتك حتى قوقل ما يلقى عيوبك 😹", "أنت ساحر؟ الكل يختفي لما تبتسم 💀",
+      "جمالك مثل نت 1990، بطيء ومخيب 😅", "أنت لطيف، لكن حاسبتي تقول خطأ 😹",
+      "أنت دليل أن الحياة فيها فكاهة! 🤣", "الجمال: 0.000001% 🤖",
+      "لو البشاعة وظيفة كنت ملياردير! 🤑", "عدساتي ذابت من شوفتك 🫠",
+      "أنت سبب اختراع المرايا... عشان تقعد في البيت 😹", "جمالك مثل الشهاب... مختفي أغلب الوقت! ✨"
     ];
 
     const result = captions[Math.floor(Math.random() * captions.length)];
@@ -66,8 +66,8 @@ module.exports = {
 
     const styledMsg = `‎🎀\n > ${senderName}\n\n` +
       `• ` + formatText(result) + `\n` +
-      `• ` + formatText(`Deducted: ${cost}`) + `\n` +
-      `• ` + formatText(`Balance: ${remaining} Baby`);
+      `• ` + formatText(`المخصوم: ${cost}`) + `\n` +
+      `• ` + formatText(`الرصيد: ${remaining}`);
 
     return message.reply(styledMsg);
   }

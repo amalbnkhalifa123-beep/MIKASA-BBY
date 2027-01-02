@@ -53,7 +53,7 @@ module.exports = {
 		if (fs.existsSync(dirBootLogTemp)) {
 			const threadID = fs.readFileSync(dirBootLogTemp, "utf-8");
 			fs.removeSync(dirBootLogTemp);
-			api.sendMessage("The chatbot has been restarted.", threadID);
+			api.sendMessage("تمت إعادة تشغيل البوت.", threadID);
 		}
 	},
 

@@ -78,9 +78,9 @@ module.exports = {
 
 				writeFileSync(global.client.dirConfig, JSON.stringify(config, null, 2));
 				return message.reply(
-					"✅ | 𝑨𝑫𝑴𝑰𝑵 𝑨𝑫𝑫𝑬𝑫\n" +
+					"✅ | تمت إضافة المشرفين\n" +
 					(added.length ? added.map(i => `• ${i}`).join("\n") : "") +
-					(existed.length ? "\n\n⚠️ | 𝑨𝑳𝑹𝑬𝑨𝑫𝒀 𝑨𝑫𝑴𝑰𝑵\n" + existed.map(i => `• ${i}`).join("\n") : "")
+					(existed.length ? "\n\n⚠️ | مشرف مسبقًا\n" + existed.map(i => `• ${i}`).join("\n") : "")
 				);
 			}
 
@@ -104,8 +104,8 @@ module.exports = {
 
 				writeFileSync(global.client.dirConfig, JSON.stringify(config, null, 2));
 				return message.reply(
-					"✅ | 𝑨𝑫𝑴𝑰𝑵 𝑹𝑬𝑴𝑶𝑽𝑬𝑫\n" +
-					(removed.length ? removed.map(i => `• ${i}`).join("\n") : "𝑵𝒐 𝒗𝒂𝒍𝒊𝒅 𝒂𝒅𝒎𝒊𝒏 𝑰𝑫 𝒇𝒐𝒖𝒏𝒅")
+					"✅ | تمت إزالة المشرفين\n" +
+					(removed.length ? removed.map(i => `• ${i}`).join("\n") : "لم يوجد معرف مشرف صالح")
 				);
 			}
 
@@ -114,10 +114,10 @@ module.exports = {
 				const list = await Promise.all(
 					config.adminBot.map(async (uid, index) => {
 						const name = await usersData.getName(uid);
-						return `✨ ${fancyMap(String(index + 1))}. ${fancyMap(name)}\n   └─ 𝑼𝑰𝑫: ${fancyMap(uid)}`;
+						return `✨ ${fancyMap(String(index + 1))}. ${fancyMap(name)}\n   └─ المعرف: ${fancyMap(uid)}`;
 					})
 				);
-				return message.reply("👑 | 𝑨𝑫𝑴𝑰𝑵 𝑳𝑰𝑺𝑻\n━━━━━━━━━━━━━━━━━━\n" + (list.length ? list.join("\n\n") : "𝑵𝒐 𝑨𝒅𝒎𝒊𝒏 𝑭𝒐𝒖𝒏𝒅"));
+				return message.reply("👑 | قائمة المشرفين\n━━━━━━━━━━━━━━━━━━\n" + (list.length ? list.join("\n\n") : "لا يوجد أي مشرف"));
 			}
 
 			default:

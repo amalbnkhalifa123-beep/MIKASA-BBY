@@ -88,7 +88,7 @@ module.exports = {
 			resetGame(playerID);
 		}
 
-		const introMessage = "Reply box by number\nYou are '❌' and the bot is '⭕'.";
+		const introMessage = "رد برقم المربع\nأنت '❌' والبوت '⭕'.";
 		api.sendMessage(introMessage, event.threadID, event.messageID);
 
 		const boardMessage = displayBoard(games[playerID].board);

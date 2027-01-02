@@ -25,15 +25,15 @@ module.exports = {
  .slice(0, 10);
 
  if (top.length === 0) {
- return message.reply("❌ No math winners yet.");
+ return message.reply("❌ لا يوجد فائزون بعد.");
  }
 
  const leaderboard = top.map((user, i) => {
  const name = user.name || `User ${user.userID?.slice(-4) || "??"}`;
- return `${i + 1}. ${name} – ✅ ${user.data.mathWin} correct`;
+ return `${i + 1}. ${name} – ✅ ${user.data.mathWin} إجابة صحيحة`;
  }).join("\n");
 
- return message.reply(`🏆 Top Math Solvers:\n\n${leaderboard}`);
+ return message.reply(`🏆 أفضل حلالي المسائل:\n\n${leaderboard}`);
  }
 
  // ======= ✅ Random Math Question =======
@@ -57,7 +57,7 @@ module.exports = {
  }
 
  const msg = await message.reply(
- `🧠 Solve this to win 💸 1000$:\n${question} = ?\n⏳ You have 60 seconds!`
+ `🧠 حل المسألة لتربح 💸 1000$:\n${question} = ?\n⏳ لديك 60 ثانية!`
  );
 
  global.GoatBot.onReply.set(msg.messageID, {
@@ -65,7 +65,7 @@ module.exports = {
  author: senderID,
  correctAnswer: answer,
  timeout: setTimeout(() => {
- message.reply(`❌ Time's up! The correct answer was: ${answer}`);
+ message.reply(`❌ انتهى الوقت! الإجابة الصحيحة: ${answer}`);
  global.GoatBot.onReply.delete(msg.messageID);
  }, 60000),
  reward: 1000
@@ -90,9 +90,9 @@ module.exports = {
 
  await usersData.set(event.senderID, userData);
 
- return message.reply(`✅ Correct! You've earned 💸 ${Reply.reward}$`);
+ return message.reply(`✅ صحيح! ربحت 💸 ${Reply.reward}$`);
  } else {
- return message.reply("❌ Incorrect! Try again.");
+ return message.reply("❌ خطأ! حاول مجددًا.");
  }
  }
 };

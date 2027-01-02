@@ -100,7 +100,7 @@ module.exports = {
       const minutesLeft = Math.floor((timeLeft % (60 * 60 * 1000)) / (60 * 1000));
       
       return api.sendMessage(
-        toBoldSerifItalic(`⚠️ YOU HAVE REACHED YOUR LIMIT OF 20 BETS!\n⏰ Reset in: ${hoursLeft}h ${minutesLeft}m`),
+        toBoldSerifItalic(`⚠️ وصلت حدك: 20 رهانًا!\n⏰ يتجدد بعد: ${hoursLeft} ساعة ${minutesLeft} دقيقة`),
         threadID,
         messageID
       );
@@ -109,7 +109,7 @@ module.exports = {
     let betAmount = parseAmount(args[0]);
     if (!betAmount || betAmount <= 0) {
       return api.sendMessage(
-        toBoldSerifItalic("❌ INVALID BET AMOUNT! USAGE: bet 500"),
+        toBoldSerifItalic("❌ مبلغ رهان غير صالح! الاستخدام: رهان 500"),
         threadID,
         messageID
       );
@@ -117,7 +117,7 @@ module.exports = {
 
     if (!userData || userData.money < betAmount) {
       return api.sendMessage(
-        toBoldSerifItalic("💰 INSUFFICIENT BALANCE! YOU HAVE: ") + formatMoney(userData?.money || 0),
+        toBoldSerifItalic("💰 رصيدك لا يكفي! لديك: ") + formatMoney(userData?.money || 0),
         threadID,
         messageID
       );
@@ -125,7 +125,7 @@ module.exports = {
 
     const userEmoji = emojis[Math.floor(Math.random() * emojis.length)];
     const loadingMsg = await api.sendMessage(
-      toBoldSerifItalic("🎰 BETTING ON ") + userEmoji + toBoldSerifItalic(" BABY... 🎀\n💵 AMOUNT: ") + formatMoney(betAmount),
+      toBoldSerifItalic("🎰 الرهان على ") + userEmoji + toBoldSerifItalic("... 🎀\n💵 المبلغ: ") + formatMoney(betAmount),
       threadID,
       messageID
     );
@@ -142,8 +142,8 @@ module.exports = {
     await usersData.set(user, { money: newBalance, data: userData.data });
 
     let resultText = isWin 
-      ? toBoldSerifItalic("✅ YOU WON: ") + formatMoney(betAmount) 
-      : toBoldSerifItalic("❌ YOU LOST: ") + formatMoney(betAmount);
+      ? toBoldSerifItalic("✅ ربحت: ") + formatMoney(betAmount) 
+      : toBoldSerifItalic("❌ خسرت: ") + formatMoney(betAmount);
 
     const finalResult = `
 🎰 ${toBoldSerifItalic("BET RESULT BABY")}

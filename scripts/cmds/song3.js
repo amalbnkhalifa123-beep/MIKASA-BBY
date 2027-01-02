@@ -20,7 +20,7 @@ module.exports = {
   onStart: async function ({ api, event, args }) {
     if (!args.length)
       return api.sendMessage(
-        "❌ Song name missing.",
+        "❌ اسم الأغنية مفقود.",
         event.threadID,
         event.messageID
       );
@@ -35,7 +35,7 @@ module.exports = {
       console.error(err);
       api.setMessageReaction("❌", event.messageID, () => {}, true);
       api.sendMessage(
-        "❌ Failed to play song.",
+        "❌ تعذر تشغيل الأغنية.",
         event.threadID,
         event.messageID
       );
@@ -45,7 +45,7 @@ module.exports = {
 
 async function b(q) {
   const r = await yts(q);
-  if (!r.videos || !r.videos[0]) throw "No result";
+  if (!r.videos || !r.videos[0]) throw "لا توجد نتيجة";
   return r.videos[0];
 }
 

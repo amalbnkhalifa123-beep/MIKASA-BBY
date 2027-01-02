@@ -38,7 +38,7 @@ module.exports = {
       if (balance < COST) {
         return api.sendMessage(
           `‎🎀\n > ${senderName}\n\n` + 
-          formatText(`• Baby, You need ${COST} coin to use this command! Use daily /quiz and Other game and come again!`),
+          formatText(`• تحتاج ${COST} عملة لاستخدام هذا الأمر! العب المسابقات وارجع!`),
           threadID, messageID
         );
       }
@@ -49,7 +49,7 @@ module.exports = {
       }
 
       if (!textInput) {
-        return api.sendMessage(formatText("• Baby, please type something for Anya to say!"), threadID, messageID);
+        return api.sendMessage(formatText("• اكتب ما تريد أن تقوله أنيا!"), threadID, messageID);
       }
 
       api.setMessageReaction("⏳", messageID, (err) => {}, true);
@@ -68,9 +68,9 @@ module.exports = {
       api.setMessageReaction("✅", messageID, (err) => {}, true);
 
       const styledMsg = `‎🎀\n > ${senderName}\n\n` +
-        `• ` + formatText(`Baby, Anya has a message for you!`) + `\n` +
-        `• ` + formatText(`Deducted: ${COST}`) + `\n` +
-        `• ` + formatText(`Balance: ${remaining} Baby`);
+        `• ` + formatText(`أنيا لديها رسالة لك!`) + `\n` +
+        `• ` + formatText(`المخصوم: ${COST}`) + `\n` +
+        `• ` + formatText(`الرصيد: ${remaining}`);
 
       api.sendMessage({
         body: styledMsg,
@@ -81,7 +81,7 @@ module.exports = {
 
     } catch (error) {
       api.setMessageReaction("❌", messageID, (err) => {}, true);
-      api.sendMessage(formatText("• Something went wrong, Baby!"), threadID, messageID);
+      api.sendMessage(formatText("• حدث خطأ!"), threadID, messageID);
     }
   }
 };

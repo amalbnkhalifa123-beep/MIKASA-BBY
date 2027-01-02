@@ -25,7 +25,7 @@ module.exports = {
     const getExp = 121;
 
     if (event.senderID !== author) {
-      return api.sendMessage("𝐓𝐡𝐢𝐬 𝐢𝐬 𝐧𝐨𝐭 𝐲𝐨𝐮𝐫 𝐪𝐮𝐢𝐳 𝐛𝐚𝐛𝐲 >🐸", event.threadID, event.messageID);
+      return api.sendMessage("هذا ليس سؤالك >🐸", event.threadID, event.messageID);
     }
 
     const reply = event.body.trim().toLowerCase();
@@ -42,7 +42,7 @@ module.exports = {
         });
 
         return api.sendMessage(
-          `✅ | Correct answer baby.\nYou have earned ${getCoin} coins and ${getExp} exp.`,
+          `✅ | إجابة صحيحة.\nربحت ${getCoin} عملة و ${getExp} خبرة.`,
           event.threadID,
           event.messageID
         );
@@ -51,7 +51,7 @@ module.exports = {
       }
     } else {
       return api.sendMessage(
-        `❌ | Wrong Answer baby.\nCorrect answer was: ${footballNames.join(" / ")}`,
+        `❌ | إجابة خاطئة.\nالصحيح: ${footballNames.join(" / ")}`,
         event.threadID,
         event.messageID
       );
@@ -61,7 +61,7 @@ module.exports = {
   onStart: async function ({ api, event, usersData }) {
     const obfuscatedAuthor = String.fromCharCode(77, 97, 104, 77, 85, 68); 
     if (module.exports.config.author !== obfuscatedAuthor) {
-      return api.sendMessage("You are not authorized to change the author name.\n", event.threadID, event.messageID);
+      return api.sendMessage("لا يحق لك تغيير اسم المطور.\n", event.threadID, event.messageID);
     }
 
     try {
@@ -82,7 +82,7 @@ module.exports = {
 
       api.sendMessage(
         {
-          body: "A famous footballer has appeared! Guess their name.",
+          body: "ظهر لاعب كرة قدم مشهور! خمن اسمه (بالإنجليزية).",
           attachment: imageStream.data
         },
         event.threadID,
@@ -104,7 +104,7 @@ module.exports = {
       );
     } catch (error) {
       console.error("Error:", error.message);
-      api.sendMessage("🥹error, contact ORVEN.", event.threadID, event.messageID);
+      api.sendMessage("🥹 خطأ، تواصل مع ORVEN.", event.threadID, event.messageID);
     }
   }
 };

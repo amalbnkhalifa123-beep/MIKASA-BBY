@@ -36,7 +36,7 @@ module.exports = {
 
             // BROKE CHECK Baby
             if (balance < COST) {
-                return message.reply(`‎🎀\n > ${senderName}\n\n` + formatText(`• Baby, You need ${COST} coin to use this command! Use daily /quiz and Other game and come again!`));
+                return message.reply(`‎🎀\n > ${senderName}\n\n` + formatText(`• تحتاج ${COST} عملة لاستخدام هذا الأمر! العب المسابقات وارجع!`));
             }
 
             const mention = Object.keys(event.mentions);
@@ -51,10 +51,10 @@ module.exports = {
             } else if (event.type == "message_reply") {
                 targetID = event.messageReply.senderID;
             } else {
-                return message.reply(formatText("• Please tag or reply to someone, Baby!"));
+                return message.reply(formatText("• منشن أو رد على شخص!"));
             }
 
-            if (targetID === senderID) return message.reply(formatText("• You can't kick a ball at yourself, Baby!"));
+            if (targetID === senderID) return message.reply(formatText("• لا يمكنك ركل الكرة على نفسك!"));
 
             api.setMessageReaction("⏳", event.messageID, (err) => {}, true);
 
@@ -68,9 +68,9 @@ module.exports = {
             api.setMessageReaction("✅", event.messageID, (err) => {}, true);
 
             const styledMsg = `‎🎀\n > ${senderName}\n\n` +
-                `• ` + formatText(`${senderName} kicked a ball at ${targetName}!`) + `\n` +
-                `• ` + formatText(`Deducted: ${COST}`) + `\n` +
-                `• ` + formatText(`Balance: ${remaining} Baby`);
+                `• ` + formatText(`${senderName} ركل الكرة على ${targetName}!`) + `\n` +
+                `• ` + formatText(`المخصوم: ${COST}`) + `\n` +
+                `• ` + formatText(`الرصيد: ${remaining}`);
 
             return message.reply({
                 body: styledMsg,
@@ -81,7 +81,7 @@ module.exports = {
 
         } catch (err) {
             api.setMessageReaction("❌", event.messageID, (err) => {}, true);
-            message.reply(formatText("• Something went wrong, Baby!"));
+            message.reply(formatText("• حدث خطأ!"));
         }
     }
 };

@@ -34,7 +34,7 @@ module.exports = {
       const userInfo = await api.getUserInfo(targetID);
       const name = userInfo[targetID].name || "Baby";
 
-      const msgBody = `✨ 𝑯𝒆𝒚 ${name}, 𝒀𝑶𝑼𝑹 𝑰𝑵𝑻𝑹𝑶 𝑭𝑶𝑹𝑴 𝑰𝑺 𝑯𝑬𝑹𝑬, 𝑩𝑨𝑩𝒀! 💖`;
+      const msgBody = `✨ أهلًا ${name}، هذه استمارة تعريفك! 💖`;
 
       // এখানে event.messageID এর বদলে replyMessageID ব্যবহার করা হয়েছে বেবি
       await api.sendMessage(
@@ -47,7 +47,7 @@ module.exports = {
       );
     } catch (err) {
       console.error(err);
-      api.sendMessage("⚠️ 𝑺𝑶𝑴𝑬𝑻𝑯𝑰𝑵𝑮 𝑾𝑬𝑵𝑻 𝑾𝑹𝑶𝑵𝑮, 𝑩𝑨𝑩𝒀!", event.threadID);
+      api.sendMessage("⚠️ حدث خطأ ما!", event.threadID);
     }
   }
 };

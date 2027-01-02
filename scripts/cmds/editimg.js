@@ -35,7 +35,7 @@ module.exports = {
 
       // BROKE CHECK Baby
       if (balance < COST) {
-        return api.sendMessage(`‎🎀\n > ${senderName}\n\n` + fancy(`• Baby, You need ${COST} coins to use this AI tool! Use daily /quiz and other games to earn more and come back, Baby!`), event.threadID);
+        return api.sendMessage(`‎🎀\n > ${senderName}\n\n` + fancy(`• تحتاج ${COST} عملة لاستخدام هذه الأداة! العب المسابقات لتكسب المزيد!`), event.threadID);
       }
 
       let imageUrl = event.messageReply?.attachments?.[0]?.url || null;
@@ -46,7 +46,7 @@ module.exports = {
       }
 
       if (!imageUrl || !prompt) {
-        return api.sendMessage(`‎🎀\n > ${senderName}\n\n` + fancy("• Please provide both a prompt and an image (link or reply), Baby!"), event.threadID);
+        return api.sendMessage(`‎🎀\n > ${senderName}\n\n` + fancy("• اكتب وصفًا وأرفق صورة (رابط أو رد)!"), event.threadID);
       }
 
       api.setMessageReaction("⏳", event.messageID, () => {}, true);
@@ -56,7 +56,7 @@ module.exports = {
       const apiRes = await axios.get(apiUrl);
       if (!apiRes.data || !apiRes.data.result) {
         api.setMessageReaction("❌", event.messageID, () => {}, true);
-        return api.sendMessage(fancy("• API error, try again later Baby!"), event.threadID);
+        return api.sendMessage(fancy("• خطأ في الخدمة، حاول لاحقًا!"), event.threadID);
       }
 
       const finalImageUrl = apiRes.data.result;
@@ -81,9 +81,9 @@ module.exports = {
         api.setMessageReaction("✅", event.messageID, () => {}, true);
 
         const successMsg = `‎🎀\n > ${senderName}\n\n` +
-          `• ` + fancy(`Image edited successfully with V2!`) + `\n` +
-          `• ` + fancy(`Deducted: ${COST} Coins`) + `\n` +
-          `• ` + fancy(`Balance: ${remaining} Baby`);
+          `• ` + fancy(`تم تعديل الصورة (الإصدار 2)!`) + `\n` +
+          `• ` + fancy(`المخصوم: ${COST} عملة`) + `\n` +
+          `• ` + fancy(`الرصيد: ${remaining}`);
 
         api.sendMessage(
           {
@@ -101,7 +101,7 @@ module.exports = {
     } catch (err) {
       console.error(err);
       api.setMessageReaction("❌", event.messageID, () => {}, true);
-      api.sendMessage(fancy("• Something went wrong during editing, Baby!"), event.threadID);
+      api.sendMessage(fancy("• حدث خطأ أثناء التعديل!"), event.threadID);
     }
   }
 };

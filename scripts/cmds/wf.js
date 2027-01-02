@@ -29,7 +29,7 @@ module.exports = {
           imgRes.pipe(file);
           file.on("finish", () => {
             message.reply({
-              body: "💘 𝗬𝗼𝘂𝗿 𝗔𝗻𝗶𝗺𝗲 𝗪𝗮𝗶𝗳𝘂",
+              body: "💘 وايفو الأنمي الخاصة بك",
               attachment: fs.createReadStream(filePath)
             });
           });

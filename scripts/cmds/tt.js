@@ -28,15 +28,15 @@ module.exports = {
   run: async function({ message, args }) {
     try {
       const query = args.join(" ").trim();
-      if (!query) return message.reply("⚠️ Please enter a search keyword!");
+      if (!query) return message.reply("⚠️ اكتب كلمة البحث!");
 
-      await message.reply(`🔍 Searching for "${query}"...`);
+      await message.reply(`🔍 البحث عن "${query}"...`);
       
       const apiUrl = `https://azadx69x-all-apis-top.vercel.app/api/tiktok?query=${encodeURIComponent(query)}`;
       const { data } = await axios.get(apiUrl);
 
       if (!data?.data || !data.data.length) {
-        return message.reply("❌ No video found!");
+        return message.reply("❌ لا يوجد فيديو!");
       }
       
       const videos = data.data.slice(0, 10);
@@ -53,21 +53,21 @@ module.exports = {
         
         await message.reply({
           body:
-`🎞️ Title: ${video.title}
-👤 Creator: ${video.author}
-🏷️ Hashtags: ${hashtags}
-❤️ Likes: ${video.stats.likes} | 💬 Comments: ${video.stats.comments} | 🔁 Shares: ${video.stats.shares}`,
+`🎞️ العنوان: ${video.title}
+👤 الناشر: ${video.author}
+🏷️ الوسوم: ${hashtags}
+❤️ الإعجابات: ${video.stats.likes} | 💬 التعليقات: ${video.stats.comments} | 🔁 المشاركات: ${video.stats.shares}`,
           attachment: fs.createReadStream(filePath),
         });
 
         fs.unlinkSync(filePath);
       });
 
-      writer.on("error", () => message.reply("❌ Error downloading video!"));
+      writer.on("error", () => message.reply("❌ خطأ في تحميل الفيديو!"));
 
     } catch (err) {
       console.error("TikTok error:", err);
-      return message.reply("❌ Error fetching video!");
+      return message.reply("❌ خطأ في جلب الفيديو!");
     }
   }
 };

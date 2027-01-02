@@ -1,0 +1,156 @@
+# index.js
+Goat.newVersionDetected=أنت تستخدم الإصدار %1 وأحدث إصدار هو %2. يرجى التحديث بكتابة هذا الأمر في الطرفية: %3
+Goat.autoRestart1=سيعاد تشغيل البوت تلقائياً بعد %1
+Goat.autoRestart2=سيعاد تشغيل البوت تلقائياً حسب الجدولة: %1
+Goat.googleApiTokenExpired=انتهت صلاحية رمز تحديث Google API أو تم إلغاؤه، احصل على رمز جديد من https://developers.google.com/oauthplayground/
+
+# bot/login/login.js
+login.currentlyLogged=جارٍ تسجيل الدخول
+login.notFoundDirAccount=تعذر العثور على الملف %1
+login.loginToken=تسجيل الدخول برمز الوصول
+login.loginCookieString=تسجيل الدخول بنص الكوكيز
+login.loginCookieNetscape=تسجيل الدخول بكوكيز Netscape
+login.loginCookieArray=تسجيل الدخول بمصفوفة الكوكيز
+login.loginPassword=تسجيل الدخول بالبريد وكلمة المرور...
+login.accountError=يرجى إدخال رمز الصلاحيات الكاملة بصيغة %1 أو الكوكيز كنص %2 أو كمصفوفة:\n[\n  { name: %3, value: %4 },\n  { name: %5, value: %6 }\n]\n أو\n[\n  { key: %3, value: %4 },\n  { key: %5, value: %6 }\n]\nفي الملف %7
+login.cannotFindAccount=لم يتم العثور على حساب فيسبوك، اختر أحد الخيارات التالية (أدخل الرقم أو استخدم الأسهم ثم Enter):
+login.chooseAccount=تسجيل الدخول بالبريد وكلمة المرور
+login.chooseToken=تسجيل الدخول برمز الصلاحيات الكاملة
+login.chooseCookieString=تسجيل الدخول بنص الكوكيز
+login.chooseCookieArray=تسجيل الدخول بمصفوفة الكوكيز
+login.loginWith=اخترت %1
+login.inputEmail=> أدخل بريد حساب فيسبوك (أو المعرف) أو رقم الهاتف:
+login.inputPassword=> أدخل كلمة المرور:
+login.input2FA=> أدخل رمز التحقق بخطوتين (اتركه فارغاً إن لم يكن مفعلاً):
+login.inputToken=> أدخل رمز الصلاحيات الكاملة (يبدأ بـ EAAAA):
+login.inputCookieString=> أدخل نص الكوكيز:
+login.inputCookieArray=> أدخل مصفوفة الكوكيز:
+login.refreshCookie=جارٍ تحديث الكوكيز...
+login.refreshCookieError=حدث خطأ أثناء تحديث الكوكيز
+login.refreshCookieSuccess=تم تحديث الكوكيز، أعد تشغيل البوت لاستخدامها
+login.refreshCookieWarning=فعّلت التحديث التلقائي للكوكيز دون ضبط البريد وكلمة المرور في config.json
+login.tokenError=الرمز غير صالح أو منتهي. أدخل رمز الصلاحيات الكاملة بصيغة %1 في الملف %2
+login.cookieError=الكوكيز غير صالحة أو منتهية.
+login.loginPasswordError=حدث خطأ عند تسجيل الدخول بالبريد وكلمة المرور من config.json
+login.loginSuccess=تم تسجيل الدخول بنجاح
+login.loginError=حدث خطأ أثناء تسجيل الدخول
+login.openDashboardSuccess=تم فتح صفحة إدارة البوت
+login.openDashboardError=حدث خطأ عند فتح صفحة إدارة البوت
+login.changeGbanData=تم تغيير البيانات، لا يمكن تشغيل البوت حالياً
+login.errorNoti=حدث خطأ عند جلب الرسالة
+login.refreshFbstateSuccess=تم تحديث الملف %1
+login.refreshFbstateError=حدث خطأ عند تحديث الملف %1
+login.youAreBanned=تم حظرك من مشروع Goat-Bot
+login.runBot=تم تشغيل البوت، بدأ استقبال رسائل المستخدمين
+login.notLoggedIn=حدث خطأ، يرجى فحص حساب فيسبوك
+login.callBackError=حدث خطأ في استدعاء listenMqtt
+login.userBanned=تم حظرك من استخدام البوت!!
+login.checkGbanError=حدث خطأ أثناء فحص الحظر العام، حدّث المصدر (اكتب: node update)
+login.gbanMessage=تم حظرك من مشروع Goat-Bot بتاريخ %1 بسبب: %2\n» الوقت: %3
+login.gbanMessageToDate=تم حظرك من مشروع Goat-Bot بتاريخ %1 بسبب: %2\n» الوقت: %3\n» حتى: %4
+login.gbanAdminMessage=تم حظر المستخدم %1 من مشروع Goat-Bot بتاريخ %2 بسبب: %3
+login.openServerUptimeSuccess=🚀 تم فتح خادم التشغيل المستمر: %1
+login.openServerUptimeError=حدث خطأ، تعذر فتح خادم التشغيل المستمر
+login.restartListenMessage=تم تفعيل إعادة تشغيل ListenMQTT كل %1
+login.stopRestartListenMessage=تم إيقاف إعادة تشغيل ListenMQTT
+login.restartListenMessageError=حدث خطأ عند إعادة تشغيل ListenMQTT
+login.restartListenMessage2=تمت إعادة تشغيل ListenMQTT
+login.refreshCookieAfter=سيتم تحديث الكوكيز بعد %1
+login.listenMqttClose=تم إغلاق ListenMQTT
+login.listenMqttCloseByUser=أغلق المستخدم ListenMQTT
+login.retryCheckLiveCookie=إعادة محاولة فحص الكوكيز... %1
+login.startBotSuccess=تم تشغيل البوت، بدأ استقبال رسائل المستخدمين
+
+version.tooOldVersion=إصدار Goat-Bot قديم جداً، حدّث بكتابة: %1 في الطرفية
+
+# bot/custom.js
+custom.refreshedFb_dtsg=تم تحديث fb_dtsg و jazoest
+custom.refreshedFb_dtsgError=حدث خطأ عند تحديث fb_dtsg و jazoest
+
+# bot/login/loadData.js
+loadData.loadThreadDataSuccess=تم تحميل بيانات %1 مجموعة!
+loadData.loadUserDataSuccess=تم تحميل بيانات %1 مستخدم!
+loadData.refreshingThreadData=جارٍ تحديث معلومات المجموعات...
+loadData.refreshThreadDataSuccess=تم تحديث معلومات %1 مجموعة!
+loadData.refreshThreadDataError=حدث خطأ أثناء تحديث معلومات المجموعات!
+
+# bot/login/loadScripts.js
+loadScripts.loadScriptsError=حدث خطأ أثناء تحميل ملفات %1:
+loadScripts.loadScriptsNotMatchOrigin=ملفات %1 لا تطابق الأصلية في مشروع github، تأكد أنها موثوقة:
+loadScripts.NOT_FOUND=غير موجود في المصدر الأصلي:
+loadScripts.NOT_MATCH=لا يطابق المصدر الأصلي:
+
+# bot/login/socketIO.js
+socketIO.connected=تم الاتصال بخادم socket.io
+socketIO.error=حدث خطأ عند الاتصال بخادم socket.io
+
+# bot/handler/handlerCheckData.js
+handlerCheckData.cantCreateThread=تعذر حفظ المجموعة ذات المعرف '%1' في قاعدة البيانات!
+handlerCheckData.cantCreateUser=تعذر حفظ المستخدم ذي المعرف '%1' في قاعدة البيانات!
+
+# bot/handler/handlerEvents.js
+handlerEvents.onlyVipUser=📛 أمر {pn} لأعضاء VIP فقط يا حلو!
+handlerEvents.userBanned=🎀 أنت محظور من استخدام ميكاسا بيبي!\n» السبب: %1\n» الوقت: %2\n» معرف المستخدم: %3
+handlerEvents.threadBanned=🎀 هذه المجموعة محظورة من استخدام ميكاسا بيبي!\n» السبب: %1\n» الوقت: %2\n» معرف المجموعة: %3
+handlerEvents.onlyAdminBox=🎀 حالياً لا يمكن استخدام ميكاسا بيبي إلا لمشرفي المجموعة!
+handlerEvents.onlyAdminBot=📛 حالياً لا يمكن استخدام ميكاسا بيبي إلا لمشرفي البوت!
+handlerEvents.commandNotFound=🎀 الأمر "%1" غير موجود، اكتب %2أوامر لعرض كل الأوامر!
+handlerEvents.commandNotFound2=🎀 هذا الأمر غير موجود، اكتب %1أوامر لعرض كل الأوامر!
+handlerEvents.commandSyntaxError=🎀 طريقة كتابة الأمر خاطئة، اكتب %1أوامر %2 لعرض التفاصيل!
+handlerEvents.onlyAdmin=📛 الأمر "%1" لمشرفي المجموعة فقط!
+handlerEvents.onlyAdminToUseOnReply=📛 الرد على الأمر "%1" لمشرفي المجموعة فقط!
+handlerEvents.onlyAdminToUseOnReaction=📛 التفاعل مع الأمر "%1" لمشرفي المجموعة فقط!
+handlerEvents.onlyAdminBot2=📛 الأمر "%1" لمشرفي البوت فقط!
+handlerEvents.onlyAdminBot2ToUseOnReply=📛 الرد على الأمر "%1" لمشرفي البوت فقط!
+handlerEvents.onlyAdminBot2ToUseOnReaction=📛 التفاعل مع الأمر "%1" لمشرفي البوت فقط!
+handlerEvents.waitingForCommand=⏱ انتظر قليلاً، حاول بعد %1 ثانية!
+handlerEvents.errorOccurred=📛 [ %1 ]\nحدث خطأ في الأمر "%2"\n\n%3
+handlerEvents.errorOccurred2=📛 [ %1 ]\nحدث خطأ أثناء تنفيذ onChat في الأمر "%2"\n\n%3
+handlerEvents.errorOccurred3=📛 [ %1 ]\nحدث خطأ أثناء تنفيذ الرد في الأمر "%2"\n\n%3
+handlerEvents.errorOccurred4=📛 [ %1 ]\nحدث خطأ أثناء تنفيذ التفاعل في الأمر "%2"\n\n%3
+handlerEvents.errorOccurred5=📛 [ %1 ]\nحدث خطأ أثناء تنفيذ الحدث "%2"\n\n%3
+handlerEvents.errorOccurred6=📛 [ %1 ]\nحدث خطأ أثناء تنفيذ onEvent في "%2"\n\n%3
+handlerEvents.errorOccurred7=📛 [ %1 ]\nحدث خطأ أثناء تنفيذ onAnyEvent في "%2"\n\n%3
+handlerEvents.cannotFindCommandName=📛 تعذر معرفة الأمر الخاص بهذا الرد!
+handlerEvents.cannotFindCommand=📛 تعذر العثور على الأمر "%1" لتنفيذ هذا الرد!
+
+# bot/autoUptime.js
+autoUptime.autoUptimeTurnedOn=تم تشغيل وضع التشغيل المستمر
+
+# database/controller/index.js
+indexController.connectingMongoDB=جارٍ الاتصال بقاعدة بيانات MONGODB
+indexController.connectMongoDBSuccess=تم الاتصال بقاعدة بيانات mongodb!
+indexController.connectMongoDBError=حدث خطأ عند الاتصال بقاعدة Mongodb:
+indexController.connectingMySQL=جارٍ الاتصال بقاعدة بيانات SQLITE
+indexController.connectMySQLSuccess=تم الاتصال بقاعدة بيانات SQLITE!
+indexController.connectMySQLError=حدث خطأ عند الاتصال بقاعدة SQLITE:
+
+# updater.js
+updater.updateTooFast=انتظر 5 دقائق على الأقل بعد آخر تعديل قبل التحديث، بقي %1 دقيقة و %2 ثانية
+updater.latestVersion=أنت تستخدم أحدث إصدار
+updater.cantFindVersion=إصدارك غير معروف (%1)، افحص ملف package.json
+updater.newVersions=يوجد %1 إصدار جديد، جارٍ التحديث...
+updater.updateSuccess=تم التحديث بنجاح%1
+updater.configChanged=تغير الملف %1، يرجى مراجعة config.json
+updater.installingPackages=جارٍ تثبيت حزم البوت...
+updater.installSuccess=تم تثبيت الحزم، أعد تشغيل البوت لاستخدام الإصدار الجديد
+updater.backupSuccess=تم حفظ نسخة من الملفات المعدلة في المجلد %1
+updater.restartToApply=. أعد تشغيل البوت لتطبيق الإصدار الجديد
+updater.skipFile=يوجد إصدار جديد من الملف %1 لكنك تخطيته بالتعليق %2 داخله
+
+# dashboard/routes/verifyfbid.js
+verifyfbid.sendCode=رمز التحقق الخاص بك:\n%1\nالرمز صالح لمدة %2 دقيقة
+
+# utils.js
+utils.errorOccurred=❌ حدث خطأ:\n\n%1
+
+# for command
+command.restartedBot=تمت إعادة تشغيل البوت
+
+# dashboard/app.js
+app.googleApiRefreshTokenExpired=انتهت صلاحية رمز تحديث Google API، احصل على رمز جديد من https://developers.google.com/oauthplayground/
+app.tooManyRequests=طلبات كثيرة خلال دقيقة، حاول لاحقاً.
+app.notPermissionChangeFbstate=ليست لديك صلاحية تغيير fbstate!
+app.notFoundFbstate=أدخل fbstate!
+app.changedFbstateSuccess=تم تغيير fbstate!
+app.serverError=خطأ في الخادم، حاول لاحقاً!

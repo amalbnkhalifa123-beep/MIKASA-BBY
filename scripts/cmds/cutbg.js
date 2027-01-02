@@ -31,7 +31,7 @@ module.exports = {
  } 
  // No valid image source found
  else {
- return api.sendMessage("⚠️ Please reply to an image or provide an image URL to remove background.", event.threadID);
+ return api.sendMessage("⚠️ رد على صورة أو أرسل رابطها لإزالة الخلفية.", event.threadID);
  }
 
  // Download the image
@@ -65,18 +65,18 @@ module.exports = {
  
  // Send result
  api.sendMessage({
- body: "✅ Background removed successfully!",
+ body: "✅ تمت إزالة الخلفية!",
  attachment: response.data
  }, event.threadID, event.messageID);
  
  } catch (e) {
  console.error("Cutout Pro Error:", e);
- let errorMessage = "⚠️ An error occurred while processing the image.";
+ let errorMessage = "⚠️ حدث خطأ أثناء معالجة الصورة.";
  
  if (e.response?.status === 429) {
- errorMessage = "⚠️ API rate limit exceeded. Please try again later.";
+ errorMessage = "⚠️ تجاوزت حد الطلبات، حاول لاحقًا.";
  } else if (e.code === "ECONNABORTED") {
- errorMessage = "⚠️ The request took too long. Please try again with a smaller image.";
+ errorMessage = "⚠️ استغرق الطلب وقتًا طويلًا، جرب صورة أصغر.";
  }
  
  api.sendMessage(errorMessage, event.threadID);

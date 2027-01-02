@@ -217,7 +217,8 @@ function formatNumber(number) {
 		throw new Error('The first argument (number) must be a number');
 
 	number = Number(number);
-	return number.toLocaleString(regionCode || "en-US");
+	// Arabic replies keep Western digits so users can type them back.
+	return number.toLocaleString(regionCode == "ar" ? "ar-u-nu-latn" : regionCode || "en-US");
 }
 
 function getExtFromAttachmentType(type) {

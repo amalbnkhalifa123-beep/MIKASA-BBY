@@ -37,7 +37,7 @@ module.exports = {
         const info = await threadsData.get(event.threadID);
         const members = (info.members || []).map(m => m.userID);
         const filtered = members.filter(id => id !== event.senderID);
-        if (!filtered.length) return message.reply("No one available to send on the train!");
+        if (!filtered.length) return message.reply("لا يوجد أحد لإرساله في القطار!");
         targetUID = filtered[Math.floor(Math.random() * filtered.length)];
       }
 
@@ -52,7 +52,7 @@ module.exports = {
       const COST = 500;
       const userData = (await usersData.get(event.senderID)) || { money: 0 };
       if (!userData.money || userData.money < COST) {
-        return message.reply(`Ayy senpai… You need ${COST} coins to send someone on the train!`);
+        return message.reply(`سينباي… تحتاج ${COST} عملة لإرسال أحد في القطار!`);
       }
 
       // Deduct coins
@@ -72,13 +72,13 @@ module.exports = {
       fs.writeFileSync(filePath, Buffer.from(img));
 
       // 10️⃣ Anime-style text
-      const text = `🚂💨 Mikasa Express Departure!
+      const text = `🚂💨 انطلق قطار ميكاسا!
 
-${senderName} just sent ${targetName} flying on the train~  
-Hold tight, baka! 😼💗
+${senderName} أرسل ${targetName} طائرًا على القطار~  
+تمسك يا باكا! 😼💗
 
-💸 ${COST} coins deducted  
-💳 Remaining: ${remaining}`;
+💸 خُصم ${COST} عملة  
+💳 المتبقي: ${remaining}`;
 
       // 11️⃣ Send reply
       await message.reply({
@@ -90,7 +90,7 @@ Hold tight, baka! 😼💗
 
     } catch (err) {
       console.log("TRAIN COMMAND ERROR:", err);
-      message.reply("Something went wrong while generating the train image.");
+      message.reply("حدث خطأ أثناء إنشاء صورة القطار.");
     }
   }
 };

@@ -25,7 +25,7 @@ module.exports = {
       const balance = user.money || 0;
 
       if (balance < COST) {
-        return replyText(`Senpai… RIP costs ${COST} coins!\nYour balance: ${balance} coins`);
+        return replyText(`سينباي… الأمر يكلف ${COST} عملة!\nرصيدك: ${balance} عملة`);
       }
 
       // Determine target
@@ -39,7 +39,7 @@ module.exports = {
       } else if (["r", "rnd", "random"].includes((args[0] || "").toLowerCase())) {
         const info = await api.getThreadInfo(event.threadID);
         const candidates = (info.participantIDs || []).filter(id => id !== api.getCurrentUserID());
-        if (!candidates.length) return replyText("No one available to RIP!");
+        if (!candidates.length) return replyText("لا يوجد أحد!");
         target = candidates[Math.floor(Math.random() * candidates.length)];
       } else {
         target = sender;
@@ -59,7 +59,7 @@ module.exports = {
         avatarBuf = await getFbAvatarBuffer(target);
       } catch (e) {
         await usersData.set(sender, { ...user, money: balance });
-        return replyText("Failed to load avatar. Coins refunded.");
+        return replyText("تعذر تحميل الصورة. أعيدت العملات.");
       }
 
       // Generate RIP image
@@ -68,7 +68,7 @@ module.exports = {
         img = await new DIG.Rip().getImage(avatarBuf);
       } catch (e) {
         await usersData.set(sender, { ...user, money: balance });
-        return replyText("RIP image generation failed. Coins refunded.");
+        return replyText("فشل إنشاء الصورة. أعيدت العملات.");
       }
 
       const tmpDir = path.join(__dirname, "tmp");
@@ -79,20 +79,20 @@ module.exports = {
 
       // Replies
       const repliesSelf = [
-        `${senderName} RIP’d themselves…`,
-        `${senderName} couldn’t handle it anymore…`,
-        `${senderName} used RIP on self!`
+        `${senderName} دفن نفسه…`,
+        `${senderName} ما عاد يتحمل…`,
+        `${senderName} استخدم RIP على نفسه!`
       ];
 
       const repliesOther = [
-        `${senderName} sent ${targetName} straight to the grave!`,
-        `${targetName} has been RIP’d by ${senderName}!`,
-        `${senderName} used RIP on ${targetName}!`
+        `${senderName} أرسل ${targetName} إلى القبر مباشرة!`,
+        `${targetName} دفنه ${senderName}!`,
+        `${senderName} استخدم RIP على ${targetName}!`
       ];
 
       const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
       const body = (target === sender ? pick(repliesSelf) : pick(repliesOther)) +
-        `\n\n${COST} coins deducted\nRemaining balance: ${remaining} coins`;
+        `\n\nخُصم ${COST} عملة\nالرصيد المتبقي: ${remaining} عملة`;
 
       return api.sendMessage(
         {
@@ -108,7 +108,7 @@ module.exports = {
 
     } catch (err) {
       console.log("RIP COMMAND ERROR:", err);
-      return replyText("Something went wrong while generating RIP.");
+      return replyText("حدث خطأ أثناء إنشاء الصورة.");
     }
   },
 };

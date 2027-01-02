@@ -50,11 +50,11 @@ module.exports = {
 			for (const [userId, messageCount] of topUsers) {
 				const userInfo = await api.getUserInfo(userId);
 				const userName = userInfo[userId].name;
-				userList.push(`╔═══════════╗\n『${userName}』 \nSent ${messageCount} messages \n╚═══════════╝`);
+				userList.push(`╔═══════════╗\n『${userName}』 \nأرسل ${messageCount} رسالة \n╚═══════════╝`);
 			}
 
 
-			const messageText = `𝗕𝗲𝗿𝗼𝗷𝗴𝗮𝗿 𝗺𝗮𝗻𝘅𝗲𝘆 𝗵𝗲𝗿𝘂 💁‍♀️:\n${userList.join('\n')}`;
+			const messageText = `الأعضاء الأكثر نشاطًا 💁‍♀️:\n${userList.join('\n')}`;
 			api.sendMessage({ body: messageText, mentions: [{ tag: senderId, id: senderId, type: "user" }] }, threadId);
 
 		} catch (error) {

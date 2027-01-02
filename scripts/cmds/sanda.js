@@ -78,7 +78,7 @@ module.exports = {
 
       await message.reply(
         {
-          body: `🤣 ${name} is now a real Lizard (Sanda)! 🦥`,
+          body: `🤣 ${name} صار ضبًا حقيقيًا الآن! 🦥`,
           attachment: fs.createReadStream(outPath)
         },
         () => {
@@ -88,7 +88,7 @@ module.exports = {
 
     } catch (err) {
       console.error("SANDA ERROR:", err);
-      message.reply("❌ Error occurred, please try again later.");
+      message.reply("❌ حدث خطأ، حاول لاحقًا.");
     }
   }
 };

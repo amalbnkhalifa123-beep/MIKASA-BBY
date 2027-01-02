@@ -63,7 +63,7 @@ module.exports = {
       });
     } catch (error) {
       console.error(error);
-      message.reply("An error occurred while fetching commands.");
+      message.reply("حدث خطأ أثناء جلب الأوامر.");
     }
   },
 
@@ -77,17 +77,17 @@ module.exports = {
     const commandID = parseInt(args[0], 10);
 
     if (isNaN(commandID) || !commands.some(cmd => cmd.id === commandID)) {
-      message.reply("Invalid input.\nPlease provide a valid command ID.");
+      message.reply("إدخال غير صالح.\nأدخل معرف أمر صحيح.");
       return;
     }
 
     const selectedCommand = commands.find(cmd => cmd.id === commandID);
 
     let replyMessage = `
-    𝗜𝗗:${selectedCommand.id}
-    𝗖𝗠𝗗:${selectedCommand.cmdName}
-    𝗖𝗢𝗗𝗘:${selectedCommand.codeLink}
-    𝗜𝗡𝗙𝗢:${selectedCommand.description}`;
+    المعرف:${selectedCommand.id}
+    الأمر:${selectedCommand.cmdName}
+    الكود:${selectedCommand.codeLink}
+    معلومات:${selectedCommand.description}`;
 
     message.reply(replyMessage);
     global.GoatBot.onReply.delete(event.messageID);

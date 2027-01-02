@@ -56,21 +56,21 @@ module.exports = {
         try {
           info = await api.getThreadInfo(event.threadID);
         } catch {
-          return message.reply("⚠️ Cannot read group members here.");
+          return message.reply("⚠️ تعذر قراءة أعضاء المجموعة.");
         }
 
         const members = (info.participantIDs || []).filter(
           id => id !== senderID && id !== api.getCurrentUserID()
         );
         if (!members.length)
-          return message.reply("Nyaa~ No one available to slap!");
+          return message.reply("نياا~ لا يوجد أحد لصفعه!");
 
         targetID = members[Math.floor(Math.random() * members.length)];
       }
 
       if (!targetID) return message.reply(getLang("noTarget"));
       if (targetID === senderID)
-        return message.reply("Ara ara… you can't slap yourself! baka~ (>///<)");
+        return message.reply("آرا آرا… لا يمكنك صفع نفسك! باكا~ (>///<)");
 
       /* ===== Deduct coins AFTER target confirmed ===== */
       await usersData.set(senderID, { ...user, money: user.money - COST });
@@ -87,7 +87,7 @@ module.exports = {
         avatar2 = await getFbAvatarBuffer(targetID);
       } catch (err) {
         await usersData.set(senderID, { ...user, money: user.money }); // refund
-        return message.reply("❌ Failed to load avatars. Coins refunded.");
+        return message.reply("❌ تعذر تحميل الصور. أعيدت العملات.");
       }
 
       /* ===== Generate image ===== */
@@ -96,7 +96,7 @@ module.exports = {
         img = await new DIG.Batslap().getImage(avatar1, avatar2);
       } catch (err) {
         await usersData.set(senderID, { ...user, money: user.money }); // refund
-        return message.reply("❌ Image generation failed. Coins refunded.");
+        return message.reply("❌ فشل إنشاء الصورة. أعيدت العملات.");
       }
 
       const filePath = path.join(tmpDir, `${senderID}_${targetID}_batslap.png`);
@@ -110,17 +110,17 @@ module.exports = {
 
       /* ===== Sender-POV replies ===== */
       const animeReplies = [
-        `Nyaa~ I just slapped ${targetName}! ✨`,
-        `Hehe~ I smashed ${targetName} with a batslap 😼`,
-        `Baka! I used BATSLAAP on ${targetName}! 💥`,
-        `Sugoi~ My slap landed perfectly on ${targetName}! ⚡`
+        `نياا~ صفعت ${targetName}! ✨`,
+        `هيهي~ حطمت ${targetName} بصفعة باتمان 😼`,
+        `باكا! استخدمت صفعة باتمان على ${targetName}! 💥`,
+        `سوغوي~ صفعتي أصابت ${targetName} تمامًا! ⚡`
       ];
       const reply = animeReplies[Math.floor(Math.random() * animeReplies.length)];
 
       /* ===== Send ===== */
       return message.reply(
         {
-          body: `${reply}\n💸 ${COST} coins deducted!\n💳 Remaining: ${remaining} coins`,
+          body: `${reply}\n💸 خُصم ${COST} عملة!\n💳 المتبقي: ${remaining} عملة`,
           attachment: fs.createReadStream(filePath)
         },
         () => {
@@ -130,7 +130,7 @@ module.exports = {
 
     } catch (err) {
       console.error("SLAP COMMAND ERROR:", err);
-      return message.reply("Uwuuu~ Something went wrong (>_<)💦");
+      return message.reply("أووو~ حدث خطأ (>_<)💦");
     }
   }
 };

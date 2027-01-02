@@ -25,7 +25,7 @@ module.exports = {
     // ---- Check balance ----
     let user = await usersData.get(senderID);
     let balance = user.money || 0;
-    if (balance < COST) return api.sendMessage(`❌ Senpai, you need **${COST} coins** to get a pickup line! 💸\nYour balance: ${balance}`, event.threadID);
+    if (balance < COST) return api.sendMessage(`❌ سينباي، تحتاج **${COST} عملة** للحصول على غزل! 💸\nرصيدك: ${balance}`, event.threadID);
 
     // Deduct coins
     await usersData.set(senderID, { ...user, money: balance - COST });
@@ -35,11 +35,11 @@ module.exports = {
     try {
       const response = await axios.get("https://api.popcat.xyz/pickuplines");
       const { pickupline } = response.data;
-      const message = `💘 Nyaa~ ${pickupline}\n💸 Coins deducted: ${COST}\n💳 Remaining: ${remaining}`;
+      const message = `💘 نياا~ ${pickupline}\n💸 المخصوم: ${COST}\n💳 المتبقي: ${remaining}`;
       return api.sendMessage(message, event.threadID);
     } catch (error) {
       console.error(error);
-      return api.sendMessage("❌ Failed to fetch pickup line!", event.threadID);
+      return api.sendMessage("❌ تعذر جلب الغزل!", event.threadID);
     }
   },
 };

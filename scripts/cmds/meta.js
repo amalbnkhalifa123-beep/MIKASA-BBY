@@ -17,7 +17,7 @@ module.exports = {
     const userMessage = args.join(" ");
 
     if (!userMessage) {
-      return message.reply("Please provide a message to start chatting with the AI.");
+      return message.reply("اكتب رسالة لبدء الدردشة مع الذكاء الاصطناعي.");
     }
 
     const senderID = event.senderID;
@@ -47,19 +47,19 @@ module.exports = {
               }
           });
       } else {
-          await message.reply("AI responded successfully, but the message was empty. Please try again.");
+          await message.reply("رد الذكاء الاصطناعي برسالة فارغة، حاول مجددًا.");
       }
 
     } catch (error) {
-      let errorMsg = "An unknown error occurred while contacting the AI.";
+      let errorMsg = "خطأ غير معروف أثناء الاتصال بالذكاء الاصطناعي.";
       
       if (error.response) {
-          errorMsg = `API Error: Status ${error.response.status}. The server may be unavailable.`;
+          errorMsg = `خطأ في الخدمة: الحالة ${error.response.status}. قد يكون الخادم غير متاح.`;
       } else if (error.code === 'ECONNABORTED') {
-          errorMsg = "Request timed out. The AI took too long to respond.";
+          errorMsg = "انتهت المهلة، تأخر الرد كثيرًا.";
       }
 
-      await message.reply(`❌ AI Command Failed\n\nError: ${errorMsg}`);
+      await message.reply(`❌ فشل الأمر\n\nالخطأ: ${errorMsg}`);
     }
   },
 
@@ -97,19 +97,19 @@ module.exports = {
               }
           });
       } else {
-          await message.reply("AI responded successfully, but the message was empty. Please try again.");
+          await message.reply("رد الذكاء الاصطناعي برسالة فارغة، حاول مجددًا.");
       }
 
     } catch (error) {
-      let errorMsg = "An unknown error occurred while contacting the AI.";
+      let errorMsg = "خطأ غير معروف أثناء الاتصال بالذكاء الاصطناعي.";
       
       if (error.response) {
-          errorMsg = `API Error: Status ${error.response.status}. The server may be unavailable.`;
+          errorMsg = `خطأ في الخدمة: الحالة ${error.response.status}. قد يكون الخادم غير متاح.`;
       } else if (error.code === 'ECONNABORTED') {
-          errorMsg = "Request timed out. The AI took too long to respond.";
+          errorMsg = "انتهت المهلة، تأخر الرد كثيرًا.";
       }
 
-      await message.reply(`❌ AI Command Failed\n\nError: ${errorMsg}`);
+      await message.reply(`❌ فشل الأمر\n\nالخطأ: ${errorMsg}`);
     }
   }
 };

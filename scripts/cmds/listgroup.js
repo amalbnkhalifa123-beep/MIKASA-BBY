@@ -58,18 +58,18 @@ module.exports = {
 
       if (!activeGroups.length)
         return api.sendMessage(
-          this.fonts.title("❌ I'm not currently in any groups."),
+          this.fonts.title("❌ لست في أي مجموعة حاليًا."),
           event.threadID,
           event.messageID
         );
 
-      let msg = this.fonts.title("📋 ACTIVE BOT GROUPS\n\n");
+      let msg = this.fonts.title("📋 مجموعات البوت النشطة\n\n");
       activeGroups.forEach((g, i) => {
         msg += `${i + 1}. ${this.fonts.title(g.name || "Unnamed Group")}\n`;
       });
 
       msg += this.fonts.title(
-        "\n↩️ Reply with index number(s) (e.g., 1 3 5) to leave those group(s)"
+        "\n↩️ رد بالأرقام (مثال: 1 3 5) لمغادرة تلك المجموعات"
       );
 
       api.sendMessage(
@@ -90,7 +90,7 @@ module.exports = {
     } catch (err) {
       console.error(err);
       api.sendMessage(
-        this.fonts.title("❌ Failed to load group list."),
+        this.fonts.title("❌ تعذر تحميل قائمة المجموعات."),
         event.threadID,
         event.messageID
       );
@@ -111,7 +111,7 @@ module.exports = {
 
     if (!indexes.length)
       return api.sendMessage(
-        this.fonts.title("❌ Invalid index."),
+        this.fonts.title("❌ رقم غير صالح."),
         event.threadID,
         event.messageID
       );
@@ -120,19 +120,19 @@ module.exports = {
     for (const i of indexes) {
       const g = Reply.groups[i];
       if (!g) {
-        results.push(this.fonts.title(`❌ Invalid index: ${i + 1}`));
+        results.push(this.fonts.title(`❌ رقم غير صالح: ${i + 1}`));
         continue;
       }
       try {
         await api.removeUserFromGroup(api.getCurrentUserID(), g.threadID);
-        results.push(this.fonts.title(`✅ Left: ${g.name}`));
+        results.push(this.fonts.title(`✅ غادرت: ${g.name}`));
       } catch {
-        results.push(this.fonts.title(`❌ Failed: ${g.name}`));
+        results.push(this.fonts.title(`❌ فشل: ${g.name}`));
       }
     }
 
     api.editMessage(
-      this.fonts.title("📤 LEAVE RESULT\n\n") + results.join("\n"),
+      this.fonts.title("📤 نتيجة المغادرة\n\n") + results.join("\n"),
       Reply.editMsgID
     );
   }

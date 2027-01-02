@@ -38,13 +38,13 @@ module.exports = {
     const COST = 500;
     let userData = await usersData.get(senderID) || {};
     let money = userData.money || 0;
-    if (money < COST) return api.sendMessage(`💸 You need ${COST} coins! Your balance: ${money}`, threadID, messageID);
+    if (money < COST) return api.sendMessage(`💸 تحتاج ${COST} عملة! رصيدك: ${money}`, threadID, messageID);
 
     // Deduct coins
     await usersData.set(senderID, { ...userData, money: money - COST });
     const remaining = money - COST;
 
-    if (!args[0]) return api.sendMessage("Enter text to put on board!", threadID, messageID);
+    if (!args[0]) return api.sendMessage("اكتب نصًا لوضعه على اللوحة!", threadID, messageID);
     const text = args.join(" ");
 
     const tmpDir = path.join(__dirname, "cache");
@@ -85,13 +85,13 @@ module.exports = {
       fs.writeFileSync(pathImg, buffer);
 
       await api.sendMessage({
-        body: `✅ Board written successfully!\n💳 Coins deducted: ${COST}\n💰 Remaining: ${remaining}`,
+        body: `✅ تمت الكتابة على اللوحة!\n💳 المخصوم: ${COST}\n💰 المتبقي: ${remaining}`,
         attachment: fs.createReadStream(pathImg)
       }, threadID, () => fs.unlinkSync(pathImg), messageID);
 
     } catch (err) {
       console.error("MARK CMD ERROR:", err.stack || err.message);
-      api.sendMessage("Something went wrong creating the board image 😅", threadID, messageID);
+      api.sendMessage("حدث خطأ أثناء إنشاء الصورة 😅", threadID, messageID);
     }
   }
 };

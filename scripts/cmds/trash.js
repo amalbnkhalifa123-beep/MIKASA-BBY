@@ -31,7 +31,7 @@ module.exports = {
       members = members.filter(id => id !== senderID && id !== api.getCurrentUserID());
 
       if (members.length === 0) {
-        return message.reply("Nyaa~ no one available for trashing 😿");
+        return message.reply("نياا~ لا يوجد أحد لرميه 😿");
       }
 
       targetID = members[Math.floor(Math.random() * members.length)];
@@ -59,7 +59,7 @@ module.exports = {
 
     if (balance < cost) {
       return message.reply(
-        `💸 Senpai needs **${cost} coins** but only has **${balance}** 😿`
+        `💸 السينباي يحتاج **${cost} عملة** وليس لديه إلا **${balance}** 😿`
       );
     }
 
@@ -77,10 +77,10 @@ module.exports = {
 
       await message.reply({
         body:
-`🗑️✨ **Trash Mode Activated!**
-Senpai threw **${targetName}** straight into the trash bin 😼🖤
-💰 Coins Deducted: **${cost}**
-💳 Remaining Balance: **${remaining}**`,
+`🗑️✨ **وضع القمامة!**
+السينباي رمى **${targetName}** في سلة المهملات 😼🖤
+💰 المخصوم: **${cost}**
+💳 الرصيد المتبقي: **${remaining}**`,
         attachment: fs.createReadStream(filePath)
       });
 
@@ -88,7 +88,7 @@ Senpai threw **${targetName}** straight into the trash bin 😼🖤
 
     } catch (err) {
       console.log(err);
-      message.reply("Uwu~ could not generate trash image 😿");
+      message.reply("أوو~ تعذر إنشاء صورة القمامة 😿");
     }
   }
 };

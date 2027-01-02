@@ -25,7 +25,7 @@ module.exports = {
     const obfuscatedAuthor = String.fromCharCode(77, 97, 104, 77, 85, 68);
     if (module.exports.config.author !== obfuscatedAuthor) {
       return api.sendMessage(
-        "❌ | You are not authorized to use this command.",
+        "❌ | لا يحق لك استخدام هذا الأمر.",
         threadID,
         messageID
       );
@@ -45,16 +45,16 @@ module.exports = {
 
     if (args[0]?.toLowerCase() === "list") {
       return api.sendMessage(
-        `🎨 Available colors:\n${Object.entries(colorMap)
+        `🎨 الألوان المتاحة:\n${Object.entries(colorMap)
           .map(([short, full]) => `${short} → ${full}`)
-          .join("\n")}\n\nDefault is white if not specified.`,
+          .join("\n")}\n\nالافتراضي أبيض.`,
         threadID,
         messageID
       );
     }
 
     if (!event.messageReply || !event.messageReply.attachments || !event.messageReply.attachments[0].url) {
-      return api.sendMessage("Please reply to an image.", threadID, messageID);
+      return api.sendMessage("رد على صورة.", threadID, messageID);
     }
 
     const imageUrl = event.messageReply.attachments[0].url;
@@ -67,7 +67,7 @@ module.exports = {
       color = colorMap[color.toLowerCase()] || "white";
     }
 
-    if (!text) return api.sendMessage("Please provide text to write.", threadID, messageID);
+    if (!text) return api.sendMessage("اكتب النص المطلوب.", threadID, messageID);
 
     const cacheDir = path.join(__dirname, "cache");
     await fs.ensureDir(cacheDir);
@@ -75,7 +75,7 @@ module.exports = {
 
     try {
       const baseApi = await mahmhd();
-      if (!baseApi) return api.sendMessage("⚠️ | Remote API unavailable — try again later.", threadID, messageID);
+      if (!baseApi) return api.sendMessage("⚠️ | الخدمة غير متاحة، حاول لاحقًا.", threadID, messageID);
 
       const apiUrl = `${baseApi}/api/write?imageUrl=${encodeURIComponent(imageUrl)}&text=${encodeURIComponent(text)}&color=${encodeURIComponent(color)}`;
       const response = await axios.get(apiUrl, { responseType: "arraybuffer", timeout: 20000 });
@@ -90,7 +90,7 @@ module.exports = {
       );
     } catch {
       try { fs.existsSync(tempPath) && fs.unlinkSync(tempPath); } catch {}
-      api.sendMessage("🥹error, contact ORVEN", threadID, messageID);
+      api.sendMessage("🥹خطأ، تواصل مع ORVEN", threadID, messageID);
     }
   }
 };

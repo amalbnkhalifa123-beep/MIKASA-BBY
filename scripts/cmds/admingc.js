@@ -41,17 +41,17 @@ module.exports = {
       const participants = threadInfo.participantIDs;
 
       if (participants.includes(event.senderID)) {
-        const msg = fontStyle("Hey Baby, you're already in the group! Check your requests or spam folder if you can't find it.");
+        const msg = fontStyle("أنت في المجموعة مسبقًا! إن لم تجدها فافحص الطلبات أو الرسائل المزعجة.");
         api.sendMessage(msg, event.threadID, event.messageID);
         api.setMessageReaction("⚠", event.messageID, (err) => {}, true);
       } else {
         await api.addUserToGroup(event.senderID, threadID);
-        const msg = fontStyle("Welcome to the family, Baby! I've added you to the group chat successfully.");
+        const msg = fontStyle("أهلًا بك في العائلة! تمت إضافتك إلى المجموعة.");
         api.sendMessage(msg, event.threadID, event.messageID);
         api.setMessageReaction("🖤", event.messageID, (err) => {}, true);
       }
     } catch (error) {
-      const msg = fontStyle("Sorry Baby, I couldn't add you. Make sure I'm an admin in that group first!");
+      const msg = fontStyle("آسفة، لم أستطع إضافتك. تأكد أنني مشرفة في تلك المجموعة أولًا!");
       api.sendMessage(msg, event.threadID, event.messageID);
       api.setMessageReaction("🤍", event.messageID, (err) => {}, true);
     }

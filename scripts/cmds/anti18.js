@@ -45,17 +45,17 @@ const imageLinks = [
 ];
 
 const warningMessages = [
- "বন্ধু😭 ভালো হয়ে যা!😞",
- "বসে যা ভাই🥲 লজ্জা কর!🫣",
- "ভাই এটা কী বললি!😓 একটু শান্ত হ🙏",
- "তোকে কি এসব শেখায় কেউ?😠 দয়া করে থাম🙏",
- "ভালো কথা বল 🙃 নয়তো ব্লক করবো🚫",
- "ভাই প্লিজ এসব বাদ দে😭 সম্মান রাখ😞",
- "তোকে নিয়ে মায়া লাগে রে ভাই🥺 ভদ্র হ🥲",
- "দোস্ত, এসব বলা লাগে?😐 একটু ভদ্রতা শেখ🧠",
- "তুই কি রিয়েল লাইফেও এমন?😑",
- "বাহ! Vocabulary ১৮+ ছাড়া খালি?🤦",
- "দয়া করে একটু ভদ্র হও🙏 আমি কষ্ট পাই😢"
+ "صديقي😭 صير مؤدب!😞",
+ "اقعد يا أخي🥲 استحِ!🫣",
+ "إيش قلت يا أخي!😓 اهدأ شوي🙏",
+ "أحد يعلمك هالكلام؟😠 لو سمحت توقف🙏",
+ "قل كلام طيب 🙃 وإلا بحظرك🚫",
+ "أرجوك اترك هالكلام😭 حافظ على الاحترام😞",
+ "والله حزنت عليك🥺 كن مؤدبًا🥲",
+ "صاحبي، لازم هالكلام؟😐 تعلم شوية أدب🧠",
+ "أنت هكذا في الواقع أيضًا؟😑",
+ "ما شاء الله! ما عندك مفردات غير +18؟🤦",
+ "لو سمحت كن مؤدبًا🙏 أنا أنزعج😢"
 ];
 
 const downloadedImages = [];
@@ -81,21 +81,21 @@ module.exports = {
   const subCmd = args[0]?.toLowerCase();
 
   if (!subCmd) {
-   const status = globalData[key] === true ? "🟢 ON" : "🔴 OFF";
-   return message.reply(`🔐 Anti-18+ Mode is currently: ${status}`);
+   const status = globalData[key] === true ? "🟢 ON" : "🔴 متوقف";
+   return message.reply(`🔐 وضع مكافحة +18 حاليًا: ${status}`);
   }
 
   if (subCmd === "on") {
    globalData[key] = true;
-   return message.reply("✅ Anti-18+ detection is now ON.");
+   return message.reply("✅ تم تشغيل مكافحة +18.");
   }
 
   if (subCmd === "off") {
    globalData[key] = false;
-   return message.reply("❌ Anti-18+ detection is now OFF.");
+   return message.reply("❌ تم إيقاف مكافحة +18.");
   }
 
-  return message.reply("⚠️ Invalid usage. Use: +anti18 on / off");
+  return message.reply("⚠️ استخدام خاطئ. اكتب: !مكافحة18 تشغيل / إيقاف");
  },
 
  onChat: async function ({ event, message, globalData }) {

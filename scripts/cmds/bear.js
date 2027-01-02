@@ -24,12 +24,12 @@ module.exports = {
       res.pipe(file);
       file.on("finish", () => {
         message.reply({
-          body: "🐻 𝗥𝗮𝗻𝗱𝗼𝗺 𝗕𝗲𝗮𝗿 𝗜𝗺𝗮𝗴𝗲",
+          body: "🐻 صورة دب عشوائية",
           attachment: fs.createReadStream(filePath)
         });
       });
     }).on("error", () => {
-      message.reply("❌ 𝗙𝗮𝗶𝗹𝗲𝗱 𝘁𝗼 𝗴𝗲𝘁 𝗯𝗲𝗮𝗿 𝗶𝗺𝗮𝗴𝗲.");
+      message.reply("❌ تعذر جلب صورة الدب.");
     });
   }
 };

@@ -23,7 +23,7 @@ module.exports = {
       // ==== Balance check ====
       const user = (await usersData.get(sender)) || { money: 0 };
       if (user.money < COST) {
-        return message.reply(`💸 Senpai… you need ${COST} coins!\n💰 Your balance: ${user.money} coins`);
+        return message.reply(`💸 سينباي… تحتاج ${COST} عملة!\n💰 رصيدك: ${user.money} عملة`);
       }
 
       // Deduct coins
@@ -38,7 +38,7 @@ module.exports = {
       else if (["r", "rnd", "random"].includes(args[0]?.toLowerCase())) {
         const threadInfo = await api.getThreadInfo(event.threadID);
         const ids = (threadInfo.participantIDs || []).filter(id => id !== sender && id !== (api.getCurrentUserID?.() || null));
-        if (!ids.length) return message.reply("No one found for random mode~");
+        if (!ids.length) return message.reply("لم أجد أحدًا للوضع العشوائي~");
         target = ids[Math.floor(Math.random() * ids.length)];
       } else {
         target = sender; // blank = self
@@ -59,14 +59,14 @@ module.exports = {
 
       // ==== Anime-style lines ====
       const animeLines = [
-        `⚠️ ${targetName} is now officially WANTED!`,
-        `🔥 ${targetName} has a bounty on their head!`,
-        `🚨 Alert! ${targetName} is the most wanted person!`,
-        `💥 ${targetName} has been marked dangerous!`,
-        `🌪️ ${targetName} just got a WANTED poster!`
+        `⚠️ ${targetName} صار مطلوبًا رسميًا!`,
+        `🔥 على رأس ${targetName} مكافأة!`,
+        `🚨 تنبيه! ${targetName} هو المطلوب الأول!`,
+        `💥 تم تصنيف ${targetName} خطيرًا!`,
+        `🌪️ صدر ملصق مطلوب لـ ${targetName}!`
       ];
 
-      const replyText = `${animeLines[Math.floor(Math.random() * animeLines.length)]}\n\n💸 ${COST} coins deducted\n💳 Remaining: ${remaining} coins`;
+      const replyText = `${animeLines[Math.floor(Math.random() * animeLines.length)]}\n\n💸 خُصم ${COST} عملة\n💳 المتبقي: ${remaining} عملة`;
 
       // ==== Send message ====
       await message.reply({
@@ -78,7 +78,7 @@ module.exports = {
 
     } catch (err) {
       console.log("WANTED COMMAND ERROR:", err);
-      message.reply("Something went wrong while generating wanted poster.");
+      message.reply("حدث خطأ أثناء إنشاء ملصق المطلوب.");
     }
   }
 };

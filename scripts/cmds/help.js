@@ -16,6 +16,8 @@ const commandsAr = require("../../languages/commands.ar.json");
 const categoriesAr = require("../../languages/categories.ar.json");
 const categoryTitle = (name) => categoriesAr[name.toLowerCase()] || name.toUpperCase();
 
+const arabic = require("../../languages/arabic");
+
 const { getPrefix } = global.utils;
 const { commands, aliases } = global.GoatBot;
 
@@ -29,7 +31,7 @@ module.exports = {
     shortDescription: { en: "عرض الأوامر أو تفاصيلها." },
     longDescription: { en: "عرض جميع الأوامر حسب الأقسام أو تفاصيل أمر محدد." },
     category: "box chat",
-    guide: { en: "{pn} [command name]" },
+    guide: { en: "{pn} [اسم الأمر]" },
     priority: 1,
   },
 
@@ -67,7 +69,7 @@ module.exports = {
         const cmds = categories[categoryName].sort();
         msg += `╭─  ${categoryTitle(categoryName)}  ─╮\n`;
         for (let i = 0; i < cmds.length; i += 3) {
-          const row = cmds.slice(i, i + 3).map(x => `⭔ ${boldFont(x)}`).join("   ");
+          const row = cmds.slice(i, i + 3).map(x => `⭔ ${arabic.arabicName(x)}`).join("   ");
           msg += `│ ${row}\n`;
         }
         msg += "╰────────────────────╯\n\n";
@@ -77,7 +79,7 @@ module.exports = {
       const totalCommands = commands.size || 0;
       msg += `╭─────✰[ إحصائيات البوت ]\n`;
       msg += `│ عدد الأوامر: [${totalCommands}]\n`;
-      msg += `│ الاستخدام: ${prefix}help [command]\n`;
+      msg += `│ الاستخدام: ${prefix}أوامر [اسم الأمر]\n`;
       msg += `│ آخر تحديث: ${botInfo.lastUpdate}\n`;
       msg += "╰────────────✰\n\n";
 
@@ -86,7 +88,7 @@ module.exports = {
       msg += "╰────────────✰\n\n";
 
       msg += `╭───✦ نصائح سريعة ✦───╮\n`;
-      msg += `│ • اكتب ${prefix}help [cmd] لعرض التفاصيل\n`;
+      msg += `│ • اكتب ${prefix}أوامر [اسم الأمر] لعرض التفاصيل\n`;
       msg += `│ • البوت يتحدّث بشكل دوري\n`;
       msg += "╰────────────✰";
 
@@ -106,7 +108,7 @@ module.exports = {
 
     // ─── Specific command info ───
     const commandName = args[0].toLowerCase();
-    const command = commands.get(commandName) || commands.get(aliases.get(commandName));
+    const command = commands.get(commandName) || commands.get(aliases.get(commandName)) || commands.get(arabic.findCommandName(commandName));
     if (!command) return message.reply(`⚠️ الأمر "${commandName}" غير موجود.`);
 
     const c = command.config;
@@ -114,14 +116,14 @@ module.exports = {
     const desc = ar.d || c.longDescription?.en || "لا يوجد وصف.";
     const rawGuide = ar.g || c.guide?.en;
     const guide = typeof rawGuide === "string"
-      ? rawGuide.replace(/{pn}|{p}{n}/g, `${prefix}${c.name}`).replace(/{p}|{prefix}/g, prefix).replace(/{n}/g, c.name)
+      ? rawGuide.replace(/{pn}|{p}{n}/g, `${prefix}${arabic.arabicName(c.name)}`).replace(/{p}|{prefix}/g, prefix).replace(/{n}/g, arabic.arabicName(c.name))
       : "لا يوجد دليل استخدام.";
     const roleText = convertRole(c.role);
 
     // Command info box with bot version
     const response = [
       `╭───✦ معلومات الأمر ✦───╮`,
-      `│ الاسم: ${boldFont(c.name)}`,
+      `│ الاسم: ${arabic.arabicName(c.name)} (${c.name})`,
       "├── معلومات",
       `│ الوصف: ${desc}`,
       `│ المطور: ${botInfo.developer}`,

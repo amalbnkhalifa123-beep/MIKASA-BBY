@@ -34,7 +34,7 @@ module.exports = {
 
       // UPDATED BROKE CHECK Baby
       if (balance < COST) {
-        return message.reply(`‎🎀\n > ${senderName}\n\n` + formatText(`• Baby, You need ${COST} coins to use this command! Use daily /quiz and other games to earn more and come back, Baby!`));
+        return message.reply(`‎🎀\n > ${senderName}\n\n` + formatText(`• تحتاج ${COST} عملة لاستخدام هذا الأمر! العب المسابقات لتكسب المزيد!`));
       }
 
       // Determine target Baby
@@ -42,7 +42,7 @@ module.exports = {
       if (args[0] && ["r", "rnd", "random"].includes(args[0].toLowerCase())) {
         const threadInfo = await api.getThreadInfo(event.threadID);
         const participants = threadInfo.participantIDs.filter(id => id != senderID && id != api.getCurrentUserID());
-        if (participants.length === 0) return message.reply(formatText("• No one else is here to join the revolution, Baby!"));
+        if (participants.length === 0) return message.reply(formatText("• لا يوجد أحد ينضم للثورة!"));
         uid = participants[Math.floor(Math.random() * participants.length)];
       } else if (Object.keys(event.mentions).length > 0) {
         uid = Object.keys(event.mentions)[0];
@@ -73,9 +73,9 @@ module.exports = {
       api.setMessageReaction("✅", event.messageID, (err) => {}, true);
 
       const styledMsg = `‎🎀\n > ${senderName}\n\n` +
-        `• ` + formatText(`Baby, Revolution started for @${targetName}!`) + `\n` +
-        `• ` + formatText(`Deducted: ${COST}`) + `\n` +
-        `• ` + formatText(`Balance: ${remaining} Baby`);
+        `• ` + formatText(`بدأت الثورة من أجل @${targetName}!`) + `\n` +
+        `• ` + formatText(`المخصوم: ${COST}`) + `\n` +
+        `• ` + formatText(`الرصيد: ${remaining}`);
 
       await message.reply({
         body: styledMsg,
@@ -88,7 +88,7 @@ module.exports = {
     } catch (err) {
       api.setMessageReaction("❌", event.messageID, (err) => {}, true);
       console.error(err);
-      message.reply(formatText("• Something went wrong with the revolution, Baby!"));
+      message.reply(formatText("• حدث خطأ!"));
     }
   }
 };

@@ -43,9 +43,9 @@ module.exports = {
 
     try {
       const ptth = await kshitiz(one, two, mentionName);
-      return message.reply({ body: "Check out this rizz, Baby!", attachment: fs.createReadStream(ptth) });
+      return message.reply({ body: "شوف هذا الغزل!", attachment: fs.createReadStream(ptth) });
     } catch (err) {
-      return message.reply("Failed to generate the rizz image.");
+      return message.reply("تعذر إنشاء صورة الغزل.");
     }
   }
 };
@@ -103,6 +103,6 @@ async function fetchPickupLine() {
     const response = await axios.get('https://vinuxd.vercel.app/api/pickup');
     return response.data.pickup;
   } catch (error) {
-    return "Are you a keyboard? Because you're just my type.";
+    return "هل أنت لوحة مفاتيح؟ لأنك من نوعي المفضل.";
   }
 }

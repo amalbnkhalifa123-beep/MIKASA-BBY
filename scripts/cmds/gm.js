@@ -46,7 +46,7 @@ module.exports = {
 
  const betAmount = 500;
  if (userData.money < betAmount) {
- return message.reply(animeText("❌ 𝙔𝙤𝙪 𝙣𝙚𝙚𝙙 500 𝙘𝙤𝙞𝙣𝙨 𝙩𝙤 𝙥𝙡𝙖𝙮! 𝙋𝙡𝙚𝙖𝙨𝙚 𝙩𝙤𝙥 𝙪𝙥~ 💸"));
+ return message.reply(animeText("❌ تحتاج 500 عملة للعب! اشحن رصيدك~ 💸"));
  }
 
  const board = Array(9).fill(false);
@@ -56,7 +56,7 @@ module.exports = {
  const initialImage = await createBoardImage(board, []);
  const imagePath = await saveImageToCache(initialImage);
  const sentMessage = await message.reply({ 
- body: animeText("🎉 𝓛𝓮𝓽'𝓼 𝓼𝓽𝓪𝓻𝓽! 𝓕𝓲𝓷𝓭 𝓪𝓵𝓵 3 𝓰𝓸𝓲𝓷𝓰 𝓶𝓮𝓻𝓻𝔂 𝓼𝓱𝓲𝓹𝓼 𝓲𝓷 9 𝓫𝓸𝓱𝓼! 𝓨𝓸𝓾'𝓿𝓮 6 𝓰𝓾𝓮𝓼𝓼𝓮𝓼! 🚢✨"),
+ body: animeText("🎉 هيا نبدأ! اعثر على سفن ميري الثلاث في 9 خانات! لديك 6 محاولات! 🚢✨"),
  attachment: fs.createReadStream(imagePath)
  });
 
@@ -73,7 +73,7 @@ module.exports = {
 
  } catch (error) {
  console.error("Error in command:", error);
- message.reply(animeText("💔 𝓢𝓸𝓶𝓮𝓽𝓱𝓲𝓷𝓰 𝔀𝓮𝓷𝓽 𝔀𝓻𝓸𝓷𝓰... 𝓟𝓵𝓮𝓪𝓼𝓮 𝓽𝓻𝔂 𝓪𝓰𝓪𝓲𝓷~ ❌"));
+ message.reply(animeText("💔 حدث خطأ... حاول مجددًا~ ❌"));
  }
  },
 
@@ -88,7 +88,7 @@ module.exports = {
 
  const guess = parseInt(args[0]);
  if (isNaN(guess) || guess < 1 || guess > 9 || guesses.includes(guess)) {
- return message.reply(animeText("❌ 𝓟𝓵𝓮𝓪𝓼𝓮 𝓹𝓻𝓸𝓿𝓲𝓭𝓮 𝓪 𝓿𝓪𝓵𝓲𝓭 𝓪𝓷𝓭 𝓾𝓷𝓾𝓼𝓮𝓭 𝓰𝓾𝓮𝓼𝓼 𝓫𝓮𝓽𝔀𝓮𝓮𝓷 1 𝓪𝓷𝓭 9~"));
+ return message.reply(animeText("❌ أدخل تخمينًا صحيحًا غير مستخدم بين 1 و 9~"));
  }
 
  const newGuesses = [...guesses, guess];
@@ -97,21 +97,21 @@ module.exports = {
  const newShipCount = hit ? shipCount - 1 : shipCount;
 
  if (hit) {
- await message.reply(animeText("💥 𝙔𝙤𝙪'𝙫𝙚 𝙝𝙞𝙩 𝙖 𝙜𝙤𝙞𝙣𝙜 𝙢𝙚𝙧𝙧𝙮! 𝙆𝙖𝙯𝙤𝙠𝙪 𝙥𝙤𝙬𝙚𝙧! ⚡"));
+ await message.reply(animeText("💥 أصبت سفينة ميري! قوة كازوكو! ⚡"));
  } else {
- await message.reply(animeText("🌊 𝙈𝙞𝙨𝙨𝙚𝙙! 𝙆𝙖𝙯𝙤𝙠𝙪 𝙜𝙤𝙩 𝙖𝙬𝙖𝙮~ 💨"));
+ await message.reply(animeText("🌊 أخطأت! كازوكو هرب~ 💨"));
  }
 
  if (newShipCount === 0) {
  await usersData.set(uid, { money: userData.money + 10000 });
  global.GoatBot.onReply.delete(event.messageReply.messageID);
- return message.reply(animeText("🎊 𝓒𝓸𝓷𝓰𝓻𝓪𝓽𝓾𝓵𝓪𝓽𝓲𝓸𝓷𝓼! 𝓨𝓸𝓾 𝓯𝓸𝓾𝓷𝓭 𝓪𝓵𝓵 𝓶𝓮𝓻𝓻𝔂 𝓼𝓱𝓲𝓹𝓼 𝓪𝓷𝓭 𝔀𝓸𝓷 𝟣𝟢,𝟢𝟢𝟢 𝓬𝓸𝓲𝓷𝓼! ✨💰"));
+ return message.reply(animeText("🎊 مبروك! وجدت كل السفن وربحت 10,000 عملة! ✨💰"));
  }
 
  if (newRemainingGuesses === 0 && newShipCount > 0) {
  await usersData.set(uid, { money: userData.money - betAmount });
  global.GoatBot.onReply.delete(event.messageReply.messageID);
- return message.reply(animeText("💔 𝓖𝓪𝓶𝓮 𝓸𝓿𝓮𝓻! 𝓨𝓸𝓾 𝓻𝓾𝓷 𝓸𝓾𝓽 𝓸𝓯 𝓰𝓾𝓮𝓼𝓼𝓮𝓼. 𝓟𝓪𝔂 𝓾𝓹 𝓽𝓸 500 𝓬𝓸𝓲𝓷𝓼... 𝓑𝓮𝓽𝓽𝓮𝓻 𝓵𝓾𝓬𝓴 𝓷𝓮𝔁𝓽 𝓽𝓲𝓶𝓮! ❌"));
+ return message.reply(animeText("💔 انتهت اللعبة! نفدت محاولاتك. ادفع 500 عملة... حظًا أوفر! ❌"));
  }
 
  const updatedImage = await createBoardImage(board, newGuesses);

@@ -11,23 +11,23 @@ module.exports = {
  const choices = ["rock", "paper", "scissors"];
  const userChoice = args[0];
  if (!userChoice || !choices.includes(userChoice.toLowerCase())) {
- return message.reply("Please choose either rock, paper or scissors!");
+ return message.reply("اختر حجر أو ورقة أو مقص!");
  }
 
  const botChoice = choices[Math.floor(Math.random() * choices.length)];
 
- message.reply(`You chose ${userChoice}. I chose ${botChoice}.`);
+ message.reply(`اخترت ${userChoice}. وأنا اخترت ${botChoice}.`);
 
  if (userChoice.toLowerCase() === botChoice) {
- message.reply("It's a tie!");
+ message.reply("تعادل! ⚖️");
  } else if (
  (userChoice.toLowerCase() === "rock" && botChoice === "scissors") ||
  (userChoice.toLowerCase() === "paper" && botChoice === "rock") ||
  (userChoice.toLowerCase() === "scissors" && botChoice === "paper")
  ) {
- message.reply("Congratulations! You won!");
+ message.reply("مبروك! فزت!");
  } else {
- message.reply("I win! Better luck next time!");
+ message.reply("أنا فزت! حظًا أوفر المرة القادمة!");
  }
  },
 };module.exports = {
@@ -43,15 +43,15 @@ module.exports = {
  const choices = ["✊", "✋", "✌️"];
  const userChoice = args[0];
  if (!userChoice || !choices.includes(userChoice)) {
- return message.reply("Please choose either ✊, ✋, or ✌️!");
+ return message.reply("اختر ✊ أو ✋ أو ✌️!");
  }
 
  const botChoice = choices[Math.floor(Math.random() * choices.length)];
 
- message.reply(`You chose ${userChoice}. I chose ${botChoice}.`);
+ message.reply(`اخترت ${userChoice}. وأنا اخترت ${botChoice}.`);
 
  if (userChoice === botChoice) {
- message.reply("It's a tie! ⚖️");
+ message.reply("تعادل! ⚖️");
  } else if (
  (userChoice === "✊" && botChoice === "✌️") ||
  (userChoice === "✋" && botChoice === "✊") ||

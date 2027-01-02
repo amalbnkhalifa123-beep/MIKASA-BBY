@@ -18,7 +18,7 @@ module.exports = {
     const senderID = event.senderID;
 
     const loadingMessage = await message.reply({
-      body: "Loading random lyrical video... Please wait! 🕐",
+      body: "جارٍ تحميل فيديو كلمات عشوائي... انتظر! 🕐",
     });
 
     const link = [
@@ -268,7 +268,7 @@ module.exports = {
 
     if (senderID !== null) {
       message.reply({
-        body: 'ENJOY..🤍',
+        body: "استمتع..🤍",
         attachment: await global.utils.getStreamFromURL(randomVideo),
       });
 

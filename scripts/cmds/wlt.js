@@ -64,8 +64,8 @@ module.exports = {
 				}));
 				writeFileSync(global.client.dirConfig, JSON.stringify(config, null, 2));
 				return message.reply(
-					(notAdminIds.length > 0 ? getLang("added", notAdminIds.length, getNames.filter(({ tid }) => notAdminIds.includes(tid)).map(({ tid, name }) => `├‣ 𝚃𝙷𝚁𝙴𝙰𝙳 𝙽𝙰𝙼𝙴: ${name}\n╰‣ 𝚃𝙷𝚁𝙴𝙰𝙳 𝙸𝙳: ${tid}`).join("\n")) : "")
-					+ (authorIds.length > 0 ? getLang("alreadyAdmin", authorIds.length, authorIds.map(tid => `╰‣ 𝚃𝙷𝚁𝙴𝙰𝙳 𝙸𝙳: ${tid}`).join("\n")) : "")
+					(notAdminIds.length > 0 ? getLang("added", notAdminIds.length, getNames.filter(({ tid }) => notAdminIds.includes(tid)).map(({ tid, name }) => `├‣ اسم المجموعة: ${name}\n╰‣ المعرف: ${tid}`).join("\n")) : "")
+					+ (authorIds.length > 0 ? getLang("alreadyAdmin", authorIds.length, authorIds.map(tid => `╰‣ المعرف: ${tid}`).join("\n")) : "")
 				);
 			}
 			case "remove":
@@ -93,8 +93,8 @@ const threadName = d.threadName || "Not found";
 				}));
 				writeFileSync(global.client.dirConfig, JSON.stringify(config, null, 2));
 				return message.reply(
-					(authorIds.length > 0 ? getLang("removed", authorIds.length, getNames.map(({ tid, name }) => `├‣ 𝚃𝙷𝚁𝙴𝙰𝙳 𝙽𝙰𝙼𝙴: ${name}\n╰‣ 𝚃𝙷𝚁𝙴𝙰𝙳 𝙸𝙳: ${tid}`).join("\n")) : "")
-					+ (notAdminIds.length > 0 ? getLang("notAdmin", notAdminIds.length, notAdminIds.map(tid => `╰‣ 𝚃𝙷𝚁𝙴𝙰𝙳 𝙸𝙳: ${tid}`).join("\n")) : "")
+					(authorIds.length > 0 ? getLang("removed", authorIds.length, getNames.map(({ tid, name }) => `├‣ اسم المجموعة: ${name}\n╰‣ المعرف: ${tid}`).join("\n")) : "")
+					+ (notAdminIds.length > 0 ? getLang("notAdmin", notAdminIds.length, notAdminIds.map(tid => `╰‣ المعرف: ${tid}`).join("\n")) : "")
 				);
 			}
 			case "list":
@@ -104,7 +104,7 @@ const threadName = d.threadName || "Not found";
 	const threadName = t.threadName || "Unfetched";
 					return { tid, name: threadName };
 				}));
-				return message.reply(getLang("listAdmin", getNames.map(({ tid, name }) => `├‣ 𝚃𝙷𝚁𝙴𝙰𝙳 𝙽𝙰𝙼𝙴: ${name}\n├‣ 𝚃𝙷𝚁𝙴𝙰𝙳 𝙸𝙳: ${tid}`).join("\n")));
+				return message.reply(getLang("listAdmin", getNames.map(({ tid, name }) => `├‣ اسم المجموعة: ${name}\n├‣ المعرف: ${tid}`).join("\n")));
 			}
 			case "mode":
 			case "m":

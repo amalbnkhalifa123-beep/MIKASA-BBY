@@ -1,5 +1,5 @@
 const sendWaiting = true; // enable or disable sending "images in progress, please wait...";
-const textWaiting = "Image initialization, please wait a moment";
+const textWaiting = "جارٍ تجهيز الصورة، انتظر لحظة";
 const fonts = "/cache/Play-Bold.ttf";
 const downfonts = "https://drive.google.com/u/0/uc?id=1uni8AiYk7prdrC7hgAmezaGTMH5R8gW8&export=download";
 const fontsLink = 20;

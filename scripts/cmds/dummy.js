@@ -33,11 +33,11 @@ module.exports = {
 
       // UPDATED BROKE MESSAGE Baby
       if (balance < COST) {
-        return message.reply(`‎🎀\n > ${senderName}\n\n` + fancy(`• Baby, You need ${COST} coins to use this command! Use daily /quiz and other games to earn more and come back, Baby!`));
+        return message.reply(`‎🎀\n > ${senderName}\n\n` + fancy(`• تحتاج ${COST} عملة لاستخدام هذا الأمر! العب المسابقات لتكسب المزيد!`));
       }
 
       if (args.length === 0)
-        return message.reply(`‎🎀\n > ${senderName}\n\n` + fancy("• Please provide text for the image, Baby!"));
+        return message.reply(`‎🎀\n > ${senderName}\n\n` + fancy("• اكتب نصًا للصورة!"));
 
       let bgColor = "000000"; 
       let textArgs = args;
@@ -54,7 +54,7 @@ module.exports = {
       }
 
       if (textArgs.length === 0)
-        return message.reply(fancy("• Please provide text before the background color, Baby!"));
+        return message.reply(fancy("• اكتب النص قبل لون الخلفية!"));
 
       const text = encodeURIComponent(textArgs.join(" "));
       const imageUrl = `https://dummyimage.com/600x300/${bgColor}/fff&text=${text}`;
@@ -71,9 +71,9 @@ module.exports = {
           await usersData.set(senderID, { ...userData, money: remaining });
 
           const successMsg = `‎🎀\n > ${senderName}\n\n` +
-            `• ` + fancy(`Dummy image generated!`) + `\n` +
-            `• ` + fancy(`Deducted: ${COST} Coins`) + `\n` +
-            `• ` + fancy(`Balance: ${remaining} Baby`);
+            `• ` + fancy(`تم إنشاء الصورة!`) + `\n` +
+            `• ` + fancy(`المخصوم: ${COST} عملة`) + `\n` +
+            `• ` + fancy(`الرصيد: ${remaining}`);
 
           message.reply({
             body: successMsg,
@@ -86,7 +86,7 @@ module.exports = {
 
     } catch (e) {
       console.error(e);
-      message.reply(fancy("• Failed to generate image, Baby!"));
+      message.reply(fancy("• تعذر إنشاء الصورة!"));
     }
   }
 };

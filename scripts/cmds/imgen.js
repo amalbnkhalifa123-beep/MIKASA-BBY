@@ -24,7 +24,7 @@ module.exports = {
     let prompt = args.join(" ");
 
     if (!prompt || !/^[\x00-\x7F]*$/.test(prompt)) {
-        return message.reply("❌ Please provide a valid English prompt to generate an image.");
+        return message.reply("❌ أدخل وصفًا بالإنجليزية لتوليد صورة.");
     }
 
     message.reaction("⏳", event.messageID);
@@ -41,7 +41,7 @@ module.exports = {
 
       // Check if the response status is not 200 (OK)
       if (imageDownloadResponse.status !== 200) {
-           throw new Error(`API request failed with status code ${imageDownloadResponse.status}.`);
+           throw new Error(`فشل الطلب برمز الحالة ${imageDownloadResponse.status}.`);
       }
       
       const cacheDir = path.join(__dirname, 'cache');
@@ -64,26 +64,26 @@ module.exports = {
 
       message.reaction("✅", event.messageID);
       await message.reply({
-        body: `Imagen3 image generated ✨`,
+        body: `تم توليد الصورة ✨`,
         attachment: fs.createReadStream(tempFilePath)
       });
 
     } catch (error) {
       message.reaction("❌", event.messageID);
       
-      let errorMessage = "An error occurred during image generation.";
+      let errorMessage = "حدث خطأ أثناء توليد الصورة.";
       if (error.response) {
          if (error.response.status === 404) {
-             errorMessage = "API Endpoint not found (404).";
+             errorMessage = "الخدمة غير موجودة (404).";
          } else {
-             errorMessage = `HTTP Error: ${error.response.status}`;
+             errorMessage = `خطأ HTTP: ${error.response.status}`;
          }
       } else if (error.code === 'ETIMEDOUT') {
-         errorMessage = `Generation timed out. Try a simpler prompt or check API status.`;
+         errorMessage = `انتهت مهلة التوليد. جرب وصفًا أبسط.`;
       } else if (error.message) {
          errorMessage = `${error.message}`;
       } else {
-         errorMessage = `Unknown error.`;
+         errorMessage = `خطأ غير معروف.`;
       }
 
       console.error("Imagen3 Command Error:", error);

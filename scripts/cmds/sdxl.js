@@ -18,15 +18,15 @@ module.exports = {
   onStart: async function ({ message, args, api, event }) {
     const obfuscatedAuthor = String.fromCharCode(114, 101, 100, 119, 97, 110);
     if (this.config.author !== obfuscatedAuthor) {
-      return api.sendMessage("You are not authorized to change the author name.", event.threadID, event.messageID);
+      return api.sendMessage("لا يحق لك تغيير اسم المطور.", event.threadID, event.messageID);
     }
 
     const prompt = args.join(" ");
     if (!prompt) {
-      return api.sendMessage("❌ | You need to provide a prompt.", event.threadID);
+      return api.sendMessage("❌ | يجب كتابة وصف.", event.threadID);
     }
 
-    api.sendMessage("🔄 | Generating your image, please wait...", event.threadID, event.messageID);
+    api.sendMessage("🔄 | جارٍ توليد صورتك، انتظر...", event.threadID, event.messageID);
 
     try {
       const sdxlApiUrl = `http://65.109.80.126:20511/api/sdxl?prompt=${encodeURIComponent(prompt)}`;
@@ -43,7 +43,7 @@ module.exports = {
 
       const stream = fs.createReadStream(imagePath);
       message.reply({
-        body: `✅ | Here is your generated image for: "${prompt}"`,
+        body: `✅ | تفضل الصورة المولدة لـ: "${prompt}"`,
         attachment: stream,
       }, () => {
         fs.unlinkSync(imagePath);
@@ -51,7 +51,7 @@ module.exports = {
 
     } catch (error) {
       console.error("Error:", error);
-      message.reply("❌ | An error occurred while generating the image. Please try again later.");
+      message.reply("❌ | حدث خطأ أثناء توليد الصورة، حاول لاحقًا.");
     }
   }
 };

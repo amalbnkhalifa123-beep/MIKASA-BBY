@@ -17,11 +17,11 @@ module.exports = {
   onStart: async function ({ api, args, message, event}) {
     try {
       if (args.length === 0) {
-        message.reply("Please provide a city/state name.");
+        message.reply("اكتب اسم مدينة أو ولاية.");
         return;
       }
 
-      const botName = 'Mikasa Baby'; // add your bot name to show it in canvas image';
+      const botName = "ميكاسا بيبي"; // add your bot name to show it in canvas image';
 
       const cityName = args.join(" ");
       message.reaction("⏰", event.messageID);
@@ -29,7 +29,7 @@ module.exports = {
       const response = await axios.get(apiUrl);
 
       if (!response.data.city) {
-        message.reply("City not found. Please check the spelling [don't use Direct 'country' name, use your city or state name ]");
+        message.reply("المدينة غير موجودة. تحقق من الإملاء (اكتب المدينة أو الولاية وليس اسم الدولة)");
         return;
       }
 
@@ -42,19 +42,19 @@ module.exports = {
         canvas_img
       } = response.data;
 
-      const ramadanInfo = "🌙 Ramadan Timings 🕌\n" +
-        "❏ City: " + city + "\n" +
-        "❏ Date: " + today.date + "\n" +
-        "❏ Hijri Date: " + hijriDate + "\n" +
-        "❏ Current Time: " + localTime + "\n\n" +
+      const ramadanInfo = "🌙 أوقات رمضان 🕌\n" +
+        "❏ المدينة: " + city + "\n" +
+        "❏ التاريخ: " + today.date + "\n" +
+        "❏ التاريخ الهجري: " + hijriDate + "\n" +
+        "❏ الوقت الآن: " + localTime + "\n\n" +
         "Today's:\n" +
-        "❏ Sahr: " + today.sahr + "\n" +
-        "❏ Iftar: " + today.iftar + "\n\n" +
-        "Tomorrow:\n" +
-        "❏ Date: " + tomorrow.date + "\n" +
-        "❏ Sahr: " + tomorrow.sahr + "\n" +
-        "❏ Iftar: " + tomorrow.iftar + "\n\n" +
-        "❏ Note: 1 minute preventative difference in Sehri (-1 min) & Iftar (+1 min)";
+        "❏ السحور: " + today.sahr + "\n" +
+        "❏ الإفطار: " + today.iftar + "\n\n" +
+        "غدًا:\n" +
+        "❏ التاريخ: " + tomorrow.date + "\n" +
+        "❏ السحور: " + tomorrow.sahr + "\n" +
+        "❏ الإفطار: " + tomorrow.iftar + "\n\n" +
+        "❏ ملاحظة: احتياط دقيقة في السحور (-1) والإفطار (+1)";
 
       const stream = await getStreamFromURL(canvas_img);
 
@@ -68,7 +68,7 @@ module.exports = {
 
     } catch (error) {
       console.error(error);
-      message.reply("City not found. Please check the spelling [don't use Direct 'country' name, use your city or state name ]");
+      message.reply("المدينة غير موجودة. تحقق من الإملاء (اكتب المدينة أو الولاية وليس اسم الدولة)");
     }
   }
 };

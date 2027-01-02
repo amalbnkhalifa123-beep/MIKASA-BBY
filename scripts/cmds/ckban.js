@@ -16,7 +16,7 @@ module.exports = {
       const obfuscatedAuthor = String.fromCharCode(77, 97, 104, 77, 85, 68);
       if (this.config.author !== obfuscatedAuthor) {
         return api.sendMessage(
-          "You are not authorized to change the author name.\n\nPlease author fix name to work with this cmd",
+          "لا يحق لك تغيير اسم المطور.\n\nأعد اسم المطور ليعمل الأمر",
           event.threadID,
           event.messageID
         );
@@ -24,32 +24,32 @@ module.exports = {
 
       const checkImageURL = "https://i.ibb.co/2ntpM69/image.jpg";
 
-      const checkMessage = await message.reply("Checking media ban 🐤");
+      const checkMessage = await message.reply("جارٍ فحص حظر الوسائط 🐤");
 
       try {
         const attachment = await global.utils.getStreamFromURL(checkImageURL);
 
         if (!attachment) {
-          throw new Error("Failed to create attachment. Stream is null or undefined.");
+          throw new Error("تعذر إنشاء المرفق.");
         }
 
         await message.reply(
           {
-            body: "Media not banned ✅",
+            body: "الوسائط غير محظورة ✅",
             attachment: attachment
           },
           async (error, info) => {
             if (info) {
-              await api.editMessage("✅ The bot's media is not banned.", checkMessage.messageID);
+              await api.editMessage("✅ وسائط البوت غير محظورة.", checkMessage.messageID);
             } else {
-              message.reply("❌ The bot's media has been moye moye.");
-              throw new Error("Media may be blocked, message did not send correctly.");
+              message.reply("❌ وسائط البوت راحت فيها.");
+              throw new Error("قد تكون الوسائط محظورة، الرسالة لم تُرسل بشكل صحيح.");
             }
           }
         );
       } catch (error) {
         console.error("Error encountered:", error.message || error);
-        await api.editMessage("❌ The bot's media has been banned or an error occurred.", checkMessage.messageID);
+        await api.editMessage("❌ وسائط البوت محظورة أو حدث خطأ.", checkMessage.messageID);
       }
     } catch (outerError) {
       console.error("Outer error encountered:", outerError.message || outerError);

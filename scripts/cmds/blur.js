@@ -39,7 +39,7 @@ module.exports = {
 
       // BROKE CHECK Baby
       if (balance < COST) {
-        return message.reply(`‎🎀\n > ${senderName}\n\n` + formatText(`• Baby, You need ${COST} coin to use this command! Use /quiz to earn more!`));
+        return message.reply(`‎🎀\n > ${senderName}\n\n` + formatText(`• تحتاج ${COST} عملة لاستخدام هذا الأمر! العب المسابقات لتكسب المزيد!`));
       }
 
       let imageUrl;
@@ -59,7 +59,7 @@ module.exports = {
           if (lv >= 1 && lv <= 100) blurLevel = lv;
         }
       } else {
-        return message.reply(formatText("• Baby, please reply to an image or provide a link!"));
+        return message.reply(formatText("• رد على صورة أو أرسل رابطها!"));
       }
 
       api.setMessageReaction("⏳", event.messageID, () => {}, true);
@@ -74,10 +74,10 @@ module.exports = {
       api.setMessageReaction("✅", event.messageID, () => {}, true);
 
       const styledMsg = `‎🎀\n > ${senderName}\n\n` +
-        `• ` + formatText(`Baby, Image Blurred Successfully!`) + `\n` +
-        `• ` + formatText(`Blur Level: ${blurLevel}%`) + `\n` +
-        `• ` + formatText(`Deducted: ${COST}`) + `\n` +
-        `• ` + formatText(`Balance: ${remaining} Baby`);
+        `• ` + formatText(`تم تضبيب الصورة!`) + `\n` +
+        `• ` + formatText(`درجة الضبابية: ${blurLevel}%`) + `\n` +
+        `• ` + formatText(`المخصوم: ${COST}`) + `\n` +
+        `• ` + formatText(`الرصيد: ${remaining}`);
 
       message.reply({
         body: styledMsg,
@@ -86,7 +86,7 @@ module.exports = {
 
     } catch (e) {
       api.setMessageReaction("❌", event.messageID, () => {}, true);
-      message.reply(formatText("• Something went wrong, Baby!"));
+      message.reply(formatText("• حدث خطأ!"));
     }
   }
 };

@@ -75,9 +75,9 @@ module.exports = {
     const betAmount = parseShorthand(betInput);
 
     if (isNaN(betAmount) || betAmount <= 0) 
-      return message.reply("⚠️ 𝐄𝐍𝐓𝐄𝐑 𝐀 𝐕𝐀𝐋𝐈𝐃 𝐀𝐌𝐎𝐔𝐍𝐓.");
+      return message.reply("⚠️ أدخل مبلغًا صحيحًا.");
     if (userData.money < betAmount) 
-      return message.reply("💰 𝐍𝐎𝐓 𝐄𝐍𝐎𝐔𝐆𝐇 𝐁𝐀𝐋𝐀𝐍𝐂𝐄.");
+      return message.reply("💰 الرصيد لا يكفي.");
 
     // Bot rolls dice automatically
     const diceNum = Math.floor(Math.random() * 6) + 1;
@@ -89,12 +89,12 @@ module.exports = {
     await usersData.set(user, userData);
 
     const resultMsg = `
-🎲 𝐘𝐎𝐔𝐑 𝐃𝐈𝐂𝐄: ${diceNum}
-🤖 𝐑𝐎𝐋𝐋𝐄𝐃: ${rolledDice}
+🎲 نردك: ${diceNum}
+🤖 النتيجة: ${rolledDice}
 
-${isWin ? ` 𝐘𝐎𝐔 𝐖𝐎𝐍 ${formatMoney(betAmount)}!` : ` 𝐘𝐎𝐔 𝐋𝐎𝐒𝐓 ${formatMoney(betAmount)}.`}
+${isWin ? ` ربحت ${formatMoney(betAmount)}!` : ` خسرت ${formatMoney(betAmount)}.`}
 
- 𝐁𝐀𝐋𝐀𝐍𝐂𝐄: ${formatMoney(userData.money)}
+ الرصيد: ${formatMoney(userData.money)}
 `;
 
     return message.reply(resultMsg.trim());

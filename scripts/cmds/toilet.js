@@ -40,7 +40,7 @@ module.exports = {
 
     // No target
     if (!targetUID) {
-      return message.reply("Baka senpai! 😾 Tag someone, reply or use r/random!");
+      return message.reply("سينباي يا باكا! 😾 منشن أو رد على شخص أو استخدم r/random!");
     }
 
     const name = await usersData.getName(targetUID);
@@ -50,7 +50,7 @@ module.exports = {
     const userData = await usersData.get(event.senderID);
 
     if (!userData.money || userData.money < cost) {
-      return message.reply(`Senpai… 😿 You need ${cost} coins for toilet flush!`);
+      return message.reply(`سينباي… 😿 تحتاج ${cost} عملة لسحب السيفون!`);
     }
 
     await usersData.set(event.senderID, { money: userData.money - cost });
@@ -74,12 +74,12 @@ module.exports = {
     await toilet.writeAsync(savePath);
 
     const text = 
-`🚽💥 Toilet Flush Activated!
+`🚽💥 تم تشغيل السيفون!
 
-Senpai just dropped **${name}** into the holy toilet bowl 😼
+السينباي رمى **${name}** في المرحاض المقدس 😼
 
-💸 Coins used: ${cost}
-💳 Remaining: ${remaining}`;
+💸 المستخدم: ${cost}
+💳 المتبقي: ${remaining}`;
 
     await message.reply({
       body: text,

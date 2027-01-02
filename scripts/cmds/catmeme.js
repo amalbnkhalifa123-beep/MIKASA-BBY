@@ -34,11 +34,11 @@ module.exports = {
 
       // BROKE CHECK Baby
       if (balance < COST) {
-        return message.reply(`‎🎀\n > ${senderName}\n\n` + formatText(`• Baby, You need ${COST} coin to use this command! Use /quiz to earn more Baby!`));
+        return message.reply(`‎🎀\n > ${senderName}\n\n` + formatText(`• تحتاج ${COST} عملة لاستخدام هذا الأمر! العب المسابقات لتكسب المزيد!`));
       }
 
       if (args.length === 0) {
-        return message.reply(formatText("• Please provide some text for the cat, Baby!"));
+        return message.reply(formatText("• اكتب نصًا للقطة!"));
       }
 
       api.setMessageReaction("⏳", event.messageID, (err) => {}, true);
@@ -71,9 +71,9 @@ module.exports = {
       api.setMessageReaction("✅", event.messageID, (err) => {}, true);
 
       const styledMsg = `‎🎀\n > ${senderName}\n\n` +
-        `• ` + formatText(`Baby, Your cat meme is ready!`) + `\n` +
-        `• ` + formatText(`Deducted: ${COST}`) + `\n` +
-        `• ` + formatText(`Balance: ${remaining} Baby`);
+        `• ` + formatText(`ميم القطة جاهز!`) + `\n` +
+        `• ` + formatText(`المخصوم: ${COST}`) + `\n` +
+        `• ` + formatText(`الرصيد: ${remaining}`);
 
       await message.reply({
         body: styledMsg,
@@ -85,7 +85,7 @@ module.exports = {
     } catch (e) {
       api.setMessageReaction("❌", event.messageID, (err) => {}, true);
       console.error(e);
-      message.reply(formatText("• Failed to fetch the cat meme, Baby!"));
+      message.reply(formatText("• تعذر جلب ميم القطة!"));
     }
   }
 };

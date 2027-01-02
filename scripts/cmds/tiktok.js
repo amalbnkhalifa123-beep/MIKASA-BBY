@@ -18,7 +18,7 @@ module.exports = {
   onStart: async function ({ api, event, args }) {
     const query = args.join(" ");
     if (!query)
-      return api.sendMessage("🌀 | Type a keyword!\nExample: /tiktok sakura haruka", event.threadID, event.messageID);
+      return api.sendMessage("🌀 | اكتب كلمة بحث!\nمثال: /tiktok sakura haruka", event.threadID, event.messageID);
  
     try {
       api.setMessageReaction("⌛️", event.messageID, event.threadID, () => {});
@@ -32,7 +32,7 @@ module.exports = {
  
       if (!data || data.length === 0) {
         try { api.setMessageReaction("❌️", event.messageID, event.threadID, () => {}); } catch {}
-        return api.sendMessage("❌ | No TikTok videos found!", event.threadID, event.messageID);
+        return api.sendMessage("❌ | لا توجد فيديوهات تيك توك!", event.threadID, event.messageID);
       }
  
       const allResults = Array.isArray(data) ? data.slice(0, 30) : [];
@@ -42,7 +42,7 @@ module.exports = {
     } catch (err) {
       console.error("Fetch error:", err?.message || err);
       try { api.setMessageReaction("❌️", event.messageID, event.threadID, () => {}); } catch {}
-      api.sendMessage("⚠️ | Failed to fetch TikTok results. Try again later.", event.threadID, event.messageID);
+      api.sendMessage("⚠️ | تعذر جلب نتائج تيك توك، حاول لاحقًا.", event.threadID, event.messageID);
     }
   },
  
@@ -54,12 +54,12 @@ module.exports = {
  
       try { api.setMessageReaction("⌛️", event.messageID, event.threadID, () => {}); } catch {}
  
-      if (body === "next") {
+      if (body === "next" || body === "التالي") {
         const nextPage = Reply.page + 1;
         const maxPage = Math.ceil(Reply.results.length / 10);
         if (nextPage > maxPage) {
           try { api.setMessageReaction("❌️", event.messageID, event.threadID, () => {}); } catch {}
-          return api.sendMessage("⚠️ | No more results!", event.threadID, event.messageID);
+          return api.sendMessage("⚠️ | لا توجد نتائج أخرى!", event.threadID, event.messageID);
         }
  
         try { api.unsendMessage(Reply.resultMsgID); } catch {}
@@ -70,14 +70,14 @@ module.exports = {
       const choice = parseInt(body);
       if (isNaN(choice) || choice < 1 || choice > 10) {
         try { api.setMessageReaction("❌️", event.messageID, event.threadID, () => {}); } catch {}
-        return api.sendMessage("⚠️ | Reply a number (1–10) or 'next'.", event.threadID, event.messageID);
+        return api.sendMessage("⚠️ | رد برقم (1–10) أو 'التالي'.", event.threadID, event.messageID);
       }
  
       const index = (Reply.page - 1) * 10 + (choice - 1);
       const selected = Reply.results[index];
       if (!selected) {
         try { api.setMessageReaction("❌️", event.messageID, event.threadID, () => {}); } catch {}
-        return api.sendMessage("❌ | Invalid choice!", event.threadID, event.messageID);
+        return api.sendMessage("❌ | اختيار غير صالح!", event.threadID, event.messageID);
       }
  
       try { api.unsendMessage(Reply.resultMsgID); } catch {}
@@ -100,7 +100,7 @@ module.exports = {
             if (err) {
               console.error("Send video error:", err);
               try { api.setMessageReaction("❌️", event.messageID, event.threadID, () => {}); } catch {}
-              api.sendMessage("❌ | Failed to send video.", event.threadID, event.messageID);
+              api.sendMessage("❌ | تعذر إرسال الفيديو.", event.threadID, event.messageID);
             }
           },
           event.messageID
@@ -108,12 +108,12 @@ module.exports = {
       } catch (err2) {
         console.error("Download/send error:", err2?.message || err2);
         try { api.setMessageReaction("❌️", event.messageID, event.threadID, () => {}); } catch {}
-        api.sendMessage("❌ | Failed to download or send TikTok video.", event.threadID, event.messageID);
+        api.sendMessage("❌ | تعذر تحميل أو إرسال فيديو تيك توك.", event.threadID, event.messageID);
       }
     } catch (err) {
       console.error("onReply error:", err);
       try { api.setMessageReaction("❌️", event.messageID, event.threadID, () => {}); } catch {}
-      api.sendMessage("⚠️ | Something went wrong while replying!", event.threadID, event.messageID);
+      api.sendMessage("⚠️ | حدث خطأ أثناء الرد!", event.threadID, event.messageID);
     }
   }
 };
@@ -122,13 +122,13 @@ async function sendPage(api, event, allResults, page, query) {
   const end = start + 10;
   const pageResults = allResults.slice(start, end);
  
-  let message = `🎵 𝗧𝗶𝗸𝗧𝗼𝗸 𝗥𝗲𝘀𝘂𝗹𝘁𝘀 (${query}) - Page ${page}\n\n`;
+  let message = `🎵 نتائج تيك توك (${query}) - صفحة ${page}\n\n`;
   const attachments = [];
  
   for (let i = 0; i < pageResults.length; i++) {
     const v = pageResults[i];
     const shortTitle = v && v.title ? (v.title.length > 45 ? v.title.slice(0, 45) + "..." : v.title) : "Untitled";
-    message += `${i + 1}. 🎬 ${shortTitle}\n👁️ ${v.views || 0} views\n\n`;
+    message += `${i + 1}. 🎬 ${shortTitle}\n👁️ ${v.views || 0} مشاهدة\n\n`;
  
     try {
       const imgPath = path.join(__dirname, `cache_tt_${event.senderID}_${page}_${i}.jpg`);
@@ -140,7 +140,7 @@ async function sendPage(api, event, allResults, page, query) {
     }
   }
  
-  message += "👉 Reply with a number (1–10) to download.\n➡️ Type 'next' for more results.";
+  message += "👉 رد برقم (1–10) للتحميل.\n➡️ اكتب 'التالي' للمزيد.";
  
   return new Promise((resolve) => {
     api.sendMessage(
@@ -150,7 +150,7 @@ async function sendPage(api, event, allResults, page, query) {
         if (err) {
           console.error("sendPage error:", err);
           try { api.setMessageReaction("❌️", event.messageID, event.threadID, () => {}); } catch {}
-          api.sendMessage("⚠️ | Failed to send results.", event.threadID, event.messageID);
+          api.sendMessage("⚠️ | تعذر إرسال النتائج.", event.threadID, event.messageID);
           attachments.forEach((att) => {
             try { fs.unlinkSync(att.path); } catch {}
           });

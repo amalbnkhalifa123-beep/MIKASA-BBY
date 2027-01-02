@@ -5,7 +5,7 @@ module.exports.config = {
   author: "Saif",
   usePrefix: true,
   description: { 
-      en: "Kick spammers automatically (admins are safe)."
+      en: "طرد المزعجين تلقائيًا (المشرفون محميون)."
   },
   category: "box chat",
   guide: { en:"[on/off]"},
@@ -45,7 +45,7 @@ module.exports.onChat = async ({ api, event, usersData, commandName }) => {
         if (err) return console.error(err);
 
         api.sendMessage({
-          body: `${await usersData.getName(senderID)} has been removed for spamming.\nUser ID: ${senderID}\nReact on this message to add them again.`
+          body: `تم طرد ${await usersData.getName(senderID)} بسبب الإزعاج.\nالمعرف: ${senderID}\nتفاعل مع هذه الرسالة لإعادته.`
         }, threadID, (error, infoMsg) => {
           if (!error) {
             global.GoatBot.onReaction.set(infoMsg.messageID, { 
@@ -78,16 +78,16 @@ module.exports.onReaction = async ({ api, event, Reaction, threadsData, usersDat
 
     const admins = adminIDs.map(a => (typeof a === "object" ? a.id : a));
     if (approvalMode === true && !admins.includes(botID)){
-      msg += `Successfully added ${await usersData.getName(uid)} to approval list.`;
+      msg += `تمت إضافة ${await usersData.getName(uid)} إلى قائمة الموافقة.`;
       await api.unsendMessage(messageID);
     }
     else{
-      msg += `Successfully added ${await usersData.getName(uid)} to this group.`;
+      msg += `تمت إضافة ${await usersData.getName(uid)} إلى المجموعة.`;
       await api.unsendMessage(messageID);
     }
   }
   catch (err) {
-    msg += `Failed to add ${await usersData.getName(uid)} to this group.`;
+    msg += `تعذرت إضافة ${await usersData.getName(uid)} إلى المجموعة.`;
   }
   console.log(msg);
 };
@@ -97,17 +97,17 @@ module.exports.onStart = async ({ api, event, args }) => {
     case "on":
       if (!global.antispam) global.antispam = new Map();
       global.antispam.set(event.threadID, { users: {} });
-      api.sendMessage("✅ Spam kick has been turned ON for this Group.", event.threadID, event.messageID);
+      api.sendMessage("✅ تم تشغيل طرد المزعجين في هذه المجموعة.", event.threadID, event.messageID);
       break;
     case "off":
       if (global.antispam && global.antispam.has(event.threadID)) {
         global.antispam.delete(event.threadID);
-        api.sendMessage("❌ Spam kick has been turned OFF for this Group.", event.threadID, event.messageID);
+        api.sendMessage("❌ تم إيقاف طرد المزعجين في هذه المجموعة.", event.threadID, event.messageID);
       } else {
-        api.sendMessage("⚠️ Spam kick is not active in this Group.", event.threadID, event.messageID);
+        api.sendMessage("⚠️ طرد المزعجين غير مفعل في هذه المجموعة.", event.threadID, event.messageID);
       }
       break;
     default:
-      api.sendMessage("Please use:\n- 'on' to activate\n- 'off' to deactivate the Spam kick.", event.threadID, event.messageID);
+      api.sendMessage("استخدم:\n- 'on' أو 'تشغيل' للتفعيل\n- 'off' أو 'ايقاف' للإيقاف.", event.threadID, event.messageID);
   }
 };
